@@ -1,0 +1,28 @@
+{
+ "id": "micro-para-6",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Parasitology",
+ "draft": false,
+ "title_tag": "Cestodes",
+ "h1": "Cestodes",
+ "lede": "tapeworm ที่เป็น adult ในลำไส้ และที่ร้ายกว่านั้นคือระยะ larva ที่ไปอยู่ในสมอง ตา ตับและปอด · Taenia, cysticercosis, Diphyllobothrium, Echinococcus, Hymenolepis และ Dipylidium · อ่านจาก Murray บท 76",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 76 Cestodes"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Parasitology"],
+  "title": "Cestodes",
+  "src": "Murray 9e Ch 76",
+  "desc": "โครงร่างของ tapeworm คือ scolex, proglottid และ strobila, กฎที่ว่า larva นอกลำไส้ร้ายกว่า adult ในลำไส้, ตารางเทียบ Taenia solium กับ Taenia saginata ทั้ง hooklet, ขนาด proglottid และจำนวน uterine branch, cysticercosis กับสามทางที่คนกิน egg เข้าไปรวมถึงการขย้อน proglottid, Diphyllobothrium latum กับการแย่ง vitamin B12, sparganosis จากการพอกเนื้อกบและงู, unilocular hydatid cyst ของ Echinococcus granulosus กับข้อห้ามเจาะดูด, alveolar cyst ของ Echinococcus multilocularis ที่เลียน carcinoma และมีอัตราตาย 70% และ Hymenolepis กับ Dipylidium caninum ที่มาจาก flea ของสัตว์เลี้ยง",
+  "ch": "Murray Ch 76",
+  "sort": 31,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

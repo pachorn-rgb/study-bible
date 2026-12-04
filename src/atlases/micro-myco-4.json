@@ -1,0 +1,28 @@
+{
+ "id": "micro-myco-4",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Mycology",
+ "draft": false,
+ "title_tag": "Opportunistic mycoses",
+ "h1": "Opportunistic mycoses",
+ "lede": "fungus ที่อยู่กับเราโดยไม่ก่อโรค จนกระทั่งกำแพงป้องกันถูกเจาะหรือ immunity พัง · Candida, Cryptococcus, Aspergillus, Mucormycetes และ Pneumocystis · อ่านจาก Murray บท 65 และ 66",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 65 Opportunistic Mycoses และ Ch 66 Fungal and Fungal-Like Infections of Unusual or Uncertain Etiology"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Mycology"],
+  "title": "Opportunistic mycoses",
+  "src": "Murray 9e Ch 65–66",
+  "desc": "ปัจจัยเสี่ยงที่เปิดประตูให้ fungus ฉวยโอกาส, Candida ห้า species หลักกับ germ tube ที่แยก Candida albicans และ Candida glabrata ที่สร้าง pseudohyphae ไม่ได้, Cryptococcus neoformans เทียบ Cryptococcus gattii กับ capsule ที่เห็นด้วย India ink และการตรวจ antigen, Aspergillus ที่ hyphae กว้างสม่ำเสมอและแตกแขนงมุม 45 องศาแบบก้าวหน้า พร้อมสเปกตรัมตั้งแต่ allergic bronchopulmonary aspergillosis ถึง aspergilloma และ invasive aspergillosis ที่รุกล้ำหลอดเลือด, Mucormycetes ที่ hyphae กว้างเกิน 10 μm แทบไม่มี septum และแตกแขนงมุมฉาก, hyaline mold อย่าง Fusarium ที่ blood culture เป็นบวกถึง 75% และ Pneumocystis jirovecii ที่เพาะไม่ขึ้น",
+  "ch": "Murray Ch 65–66",
+  "sort": 25,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

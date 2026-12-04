@@ -1,5 +1,63 @@
 [
  {
+  "v": "6.128",
+  "date": "2026-12-04",
+  "th": [
+   "Parasitology ครบแล้ว — เพิ่ม atlas สุดท้ายคือ Arthropods",
+   "ตารางรวม vector ทั้งหมดกับ pathogen และโรคที่มันพา ตั้งแต่ Ixodes tick ถึง triatomid bug",
+   "สี่กลไกที่ arthropod ก่อโรค คือเป็น vector, กัด, ฉีดพิษ และก่อ allergic reaction",
+   "ตารางเทียบ black widow กับ brown recluse spider, ตารางเทียบ louse สามตัว และตารางเทียบ myiasis สามแบบ",
+   "scabies พร้อมวิธีขูด skin ที่ถูกต้อง, tick paralysis กับวิธีเอา tick ออก และ Romaña sign",
+   "บท Microbiology จบครบทั้ง bacteriology, virology, mycology และ parasitology"
+  ]
+ },
+ {
+  "v": "6.126",
+  "date": "2026-12-04",
+  "th": [
+   "เพิ่ม atlas Cestodes — tapeworm ทั้งกลุ่ม พร้อมกฎที่ว่าระยะ larva นอกลำไส้ร้ายกว่า adult ในลำไส้",
+   "ตารางเทียบ Taenia solium กับ Taenia saginata ทั้ง hooklet บน scolex, ขนาด proglottid และจำนวน uterine branch ที่ใช้แยกสองตัวนี้",
+   "cysticercosis แยกเป็นหัวข้อของตัวเอง รวมสามทางที่คนกิน egg เข้าไป และเหตุที่อาการกำเริบเมื่อ larva ตาย",
+   "Diphyllobothrium latum กับการแย่ง vitamin B12, sparganosis, unilocular เทียบ alveolar hydatid cyst",
+   "ตารางเทียบ Hymenolepis nana, Hymenolepis diminuta และ Dipylidium caninum"
+  ]
+ },
+ {
+  "v": "6.125",
+  "date": "2026-12-04",
+  "th": [
+   "เพิ่ม atlas Trematodes — fluke ทั้งกลุ่ม ตั้งแต่ Fasciolopsis buski ถึง schistosome",
+   "ตารางรวม trematode ที่สำคัญทางการแพทย์ พร้อม intermediate host, biologic vector และ reservoir host ของแต่ละตัว",
+   "จุดที่สอบถามบ่อย: Fasciola hepatica ต้องใช้ triclabendazole ไม่ใช่ praziquantel ทั้งที่ egg แยกจาก Fasciolopsis buski ไม่ได้",
+   "ตารางเทียบ schistosome สามตัว ทั้งตำแหน่งของ adult worm, รูป egg, ชื่อโรค และสิ่งส่งตรวจที่พบ egg",
+   "Katayama syndrome, clay pipestem fibrosis, squamous cell carcinoma ของ bladder และ cercarial dermatitis"
+  ]
+ },
+ {
+  "v": "6.124",
+  "date": "2026-12-04",
+  "th": [
+   "เพิ่ม atlas Blood and tissue protozoa — Plasmodium ห้า species, hypnozoite, Babesia, Toxoplasma, Leishmania, Trypanosoma และ amoeba ที่อยู่อิสระ",
+   "เพิ่ม atlas Nematodes — Enterobius, Ascaris, Trichuris, hookworm สองตัว, Strongyloides, larva migrans, Trichinella, filaria ทั้งกลุ่ม, Onchocerca และ guinea worm",
+   "ตารางรวม nematode ที่สำคัญทางการแพทย์ พร้อมชื่อสามัญ ชื่อโรค และทางที่ larva เข้าตัวคนของแต่ละตัว",
+   "ตารางเทียบ Ancylostoma duodenale กับ Necator americanus ทั้ง mouthpart และปริมาณเลือดที่เสียต่อ worm หนึ่งตัวต่อวัน",
+   "ตารางเทียบ larva migrans สี่แบบ — visceral, ocular, neural และ cutaneous — กับ host ตามธรรมชาติและ tissue ที่ larva ไปถึง",
+   "กฎทางคลินิกที่ย้ำไว้: คัดกรอง Strongyloides ก่อนให้ immunosuppressive therapy และรักษา ascariasis ก่อนใน mixed infection"
+  ]
+ },
+ {
+  "v": "6.122",
+  "date": "2026-12-04",
+  "th": [
+   "Mycology ครบแล้ว — เพิ่ม atlas Systemic mycoses caused by dimorphic fungi และ Opportunistic mycoses",
+   "dimorphic fungi: blastomycosis, coccidioidomycosis, histoplasmosis, paracoccidioidomycosis และ talaromycosis พร้อมตารางเทียบการวินิจฉัยทั้งห้าโรค",
+   "opportunistic: Candida, Cryptococcus, Aspergillus, Mucormycetes, hyaline mold อย่าง Fusarium, Pneumocystis jirovecii และกลุ่มที่เพาะไม่ขึ้น",
+   "ตารางเทียบ hyphae ของ Aspergillus กับ Mucormycetes ที่ใช้แยกกันใน tissue",
+   "เริ่มบท Parasitology — atlas แรกคือ Parasite biology, diagnosis and antiparasitic drugs ครอบคลุม supergroup, กลไกก่อโรค, การเก็บสิ่งส่งตรวจและกลุ่มยาทั้งหมด",
+   "เพิ่ม atlas Intestinal and urogenital protozoa — Entamoeba, Giardia, Dientamoeba, Trichomonas, Neobalantidium และ coccidia ในลำไส้"
+  ]
+ },
+ {
   "v": "6.118",
   "date": "2026-11-23",
   "th": [

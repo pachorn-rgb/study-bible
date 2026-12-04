@@ -1,0 +1,28 @@
+{
+ "id": "micro-para-5",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Parasitology",
+ "draft": false,
+ "title_tag": "Trematodes",
+ "h1": "Trematodes",
+ "lede": "fluke ที่ต้องอาศัย snail ก่อนถึงคน · Fasciolopsis, Fasciola, Clonorchis, Paragonimus และ schistosome ทั้งสาม species · อ่านจาก Murray บท 75",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 75 Trematodes"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Parasitology"],
+  "title": "Trematodes",
+  "src": "Murray 9e Ch 75",
+  "desc": "โครงร่างของ fluke กับ sucker สองอันและ operculum, กฎที่ว่า intermediate host ตัวแรกเป็น mollusk เสมอ, ลำดับ miracidium ถึง metacercaria, Fasciolopsis buski จาก water chestnut, Fasciola hepatica ที่ไชผ่าน liver capsule จนเกิด liver rot และตอบสนองต่อ triclabendazole ไม่ใช่ praziquantel, Clonorchis sinensis กับ adenocarcinoma ของ bile duct, Paragonimus westermani กับ rusty sputum และการแยกจาก tuberculosis, สี่ข้อที่ schistosome ต่างจาก fluke อื่น, gynecophoral canal, Katayama syndrome, clay pipestem fibrosis, Schistosoma haematobium กับ squamous cell carcinoma ของ bladder และ cercarial dermatitis",
+  "ch": "Murray Ch 75",
+  "sort": 30,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

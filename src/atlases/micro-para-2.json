@@ -1,0 +1,28 @@
+{
+ "id": "micro-para-2",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Parasitology",
+ "draft": false,
+ "title_tag": "Intestinal and urogenital protozoa",
+ "h1": "Intestinal and urogenital protozoa",
+ "lede": "protozoa ที่เข้าทางปากแล้วอยู่ในลำไส้ กับตัวเดียวที่เข้าทางเพศสัมพันธ์ · Entamoeba, Giardia, Trichomonas, Neobalantidium และกลุ่ม coccidia · อ่านจาก Murray บท 72",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 72 Intestinal and Urogenital Protozoa"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Parasitology"],
+  "title": "Intestinal and urogenital protozoa",
+  "src": "Murray 9e Ch 72",
+  "desc": "วงจรสองระยะของ amoeba คือ trophozoite กับ cyst, ตารางแยก Entamoeba histolytica จาก Entamoeba coli ด้วย chromatin ที่ขอบ nucleus, karyosome, เม็ดเลือดแดงที่ถูกกลืนและปลายของ chromatoidal bar, flask-shaped ulcer กับ liver abscess ที่หนองสีช็อกโกแลต, สี่ species ที่เคยถูกเรียกรวมว่า Entamoeba histolytica, Giardia duodenalis กับ ventral sucking disk และ cyst ที่ทน chlorine, Dientamoeba fragilis ที่อาจเดินทางในไข่ pinworm, Trichomonas vaginalis ที่มีแต่ระยะ trophozoite, Neobalantidium coli ที่มี cytostome และ coccidia ในลำไส้ทั้งสี่สกุลที่ต้องย้อม acid-fast",
+  "ch": "Murray Ch 72",
+  "sort": 27,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

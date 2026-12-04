@@ -1,7 +1,7 @@
 /* Med Study Bible service worker.
    To publish an update: change VERSION (any new string). Installed apps
    download the new files in the background and show "New version" banner. */
-const VERSION = "6.118";
+const VERSION = "6.128";
 const CACHE = "bible-" + VERSION;
 const FONT_CACHE = "bible-fonts";
 const FILES = [
@@ -181,7 +181,25 @@ const FILES = [
  "micro/micro-myco-1.html",
  "thumbs/micro-myco-1.jpg",
  "micro/micro-myco-2.html",
- "thumbs/micro-myco-2.jpg"
+ "thumbs/micro-myco-2.jpg",
+ "micro/micro-myco-3.html",
+ "thumbs/micro-myco-3.jpg",
+ "micro/micro-myco-4.html",
+ "thumbs/micro-myco-4.jpg",
+ "micro/micro-para-1.html",
+ "thumbs/micro-para-1.jpg",
+ "micro/micro-para-2.html",
+ "thumbs/micro-para-2.jpg",
+ "micro/micro-para-3.html",
+ "thumbs/micro-para-3.jpg",
+ "micro/micro-para-4.html",
+ "thumbs/micro-para-4.jpg",
+ "micro/micro-para-5.html",
+ "thumbs/micro-para-5.jpg",
+ "micro/micro-para-6.html",
+ "thumbs/micro-para-6.jpg",
+ "micro/micro-para-7.html",
+ "thumbs/micro-para-7.jpg"
 ];
 /* figure images (renal/img/**) are cached the first time they are viewed, so installing stays light */
 self.addEventListener("install", e => {

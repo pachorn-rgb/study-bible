@@ -1,0 +1,28 @@
+{
+ "id": "micro-para-1",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Parasitology",
+ "draft": false,
+ "title_tag": "Parasite biology, diagnosis and antiparasitic drugs",
+ "h1": "Parasite biology, diagnosis and antiparasitic drugs",
+ "lede": "สิ่งมีชีวิตที่เป็น eukaryote เหมือนเรา จึงหายาฆ่ามันโดยไม่ทำร้ายเราได้ยาก · การจัดกลุ่ม, กลไกก่อโรค, การเก็บสิ่งส่งตรวจที่ถูกวิธี และกลุ่มยาทั้งหมด · อ่านจาก Murray บท 67, 68, 70 และ 71",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 67 Parasitic Classification Structure and Replication, Ch 68 Pathogenesis of Parasitic Diseases, Ch 70 Laboratory Diagnosis of Parasitic Disease และ Ch 71 Antiparasitic Agents"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Parasitology"],
+  "title": "Parasite biology, diagnosis and antiparasitic drugs",
+  "src": "Murray 9e Ch 67, 68, 70, 71",
+  "desc": "ภาระโรคของ parasite ทั่วโลก, supergroup ที่แทนที่การแบ่งแบบเดิม, ความต่างทางสัณฐานและการสืบพันธุ์ของ amoeba ciliate sporozoa nematode trematode และ cestode, ทางเข้าของ parasite แต่ละตัว, adhesin ของ Entamoeba histolytica และ Duffy antigen ที่อธิบายว่าทำไม Plasmodium vivax แทบไม่มีในแอฟริกาตะวันตก, อุณหภูมิที่กำหนดว่า Leishmania ตัวไหนลงอวัยวะใน, จำนวนอุจจาระสามครั้งที่ตรวจพบ 100%, การเก็บเทปใสหา pinworm, thick เทียบ thin blood film และเวลาที่ควรเจาะเลือดหา microfilaria กับกลุ่มยาต้าน parasite ทุกกลุ่มพร้อมกลไก",
+  "ch": "Murray Ch 67–71",
+  "sort": 26,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

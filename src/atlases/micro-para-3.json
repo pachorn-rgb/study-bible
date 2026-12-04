@@ -1,0 +1,28 @@
+{
+ "id": "micro-para-3",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Parasitology",
+ "draft": false,
+ "title_tag": "Blood and tissue protozoa",
+ "h1": "Blood and tissue protozoa",
+ "lede": "protozoa ที่แมลงพาเข้ามาในเลือด หรือที่เข้าไปอยู่ในเซลล์ของ tissue · Plasmodium, Babesia, Toxoplasma, Leishmania, Trypanosoma และ amoeba ที่อยู่อิสระ · อ่านจาก Murray บท 73",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 73 Blood and Tissue Protozoa"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Parasitology"],
+  "title": "Blood and tissue protozoa",
+  "src": "Murray 9e Ch 73",
+  "desc": "ห้า species ของ Plasmodium กับชื่อโรคของแต่ละตัว, hypnozoite ที่มีเฉพาะ Plasmodium vivax กับ Plasmodium ovale, เหตุที่ฟิล์มเลือดของ Plasmodium falciparum มีแต่ ring form กับ gametocyte รูปเสี้ยว, accolé position, cerebral malaria และ blackwater fever, Babesia ที่ให้รูป tetrad และรุนแรงในผู้ที่ตัดม้าม, Toxoplasma gondii กับแมวที่เป็นแหล่งรังจำเป็น, Leishmania สี่รูปโรคกับ sandfly, African เทียบ American trypanosomiasis พร้อม Winterbottom sign กับ Romaña sign และ amoeba ที่อยู่อิสระซึ่งก่อ primary amebic meningoencephalitis",
+  "ch": "Murray Ch 73",
+  "sort": 28,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

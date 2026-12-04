@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#0B0D11"><link rel="apple-touch-icon" href="../icons/icon-180.png">
+<script src="../app.js" defer></script>
+<title>Parasite biology, diagnosis and antiparasitic drugs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../design/sb.css">
+<link rel="stylesheet" href="../atlas/atlas.css">
+<link rel="stylesheet" href="../atlas/micro.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="sb-hero">
+    <div class="sb-eyebrow">Microbiology · Parasitology</div>
+    <h1>Parasite biology, diagnosis and antiparasitic drugs</h1>
+    <p class="sb-lede">สิ่งมีชีวิตที่เป็น eukaryote เหมือนเรา จึงหายาฆ่ามันโดยไม่ทำร้ายเราได้ยาก · การจัดกลุ่ม, กลไกก่อโรค, การเก็บสิ่งส่งตรวจที่ถูกวิธี และกลุ่มยาทั้งหมด · อ่านจาก Murray บท 67, 68, 70 และ 71</p>
+    <div class="sb-sources"><span class="sb-src"><i class="murray">Mu</i>Murray Medical Microbiology 9e · Ch 67 Parasitic Classification Structure and Replication, Ch 68 Pathogenesis of Parasitic Diseases, Ch 70 Laboratory Diagnosis of Parasitic Disease และ Ch 71 Antiparasitic Agents</span></div>
+    <div class="pstats" id="pstats"></div>
+  </header>
+  <div class="mbar"><button class="ar" type="button" id="mprev" aria-label="Previous topic">‹</button><button class="open" type="button" id="mopen" aria-label="Open contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><small id="mgrp"></small><b id="mtop"></b></span></button><button class="ar" type="button" id="mnext" aria-label="Next topic">›</button></div>
+  <div class="shell">
+  <aside class="side toc" id="side" aria-label="Contents"></aside>
+  <main><div id="flow"></div><nav class="steps" id="steps" aria-label="Chapters"></nav></main>
+  </div>
+</div>
+<div class="drawer" id="drawer" hidden><div class="pane toc" id="dpane" role="dialog" aria-modal="true" aria-label="Contents"></div><div class="dim" id="ddim"></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><div class="bar"><b id="lbt"></b><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="lbx" aria-label="Close">✕</button></div><div class="sc" id="lbsc"><img id="lbi" alt=""></div></div>
+<script>const ATLAS={"id": "micro-para-1", "kind": "patho", "sys": "Microbiology", "root": "Microbiology", "mmh": "map", "mapT": "Topic map", "leg": false, "drugs": false};</script>
+<script src="../atlas/core.js"></script>
+<script>
+/* ---------------------------------------------------------------------
+   Microbiology drawing helpers.
+   Everything here draws the real thing: membranes have leaflets, walls are
+   woven, cytoplasm has grain. Nothing here draws a captioned box.
+   --------------------------------------------------------------------- */
+
+/* deterministic pseudo-random — same picture on every reload */
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+
+/* closed seeded wobble — periodic over 2π so blobs always shut cleanly */
+function mwobC(seed, amp = 1) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28];
+  return a => amp * (Math.sin(a * 3 + p[0]) * .55 + Math.sin(a * 5 + p[1]) * .3 + Math.sin(a * 7 + p[2]) * .15);
+}
+
+/* open seeded wobble for baselines */
+function mwob(seed, amp = 1) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28];
+  return t => amp * (Math.sin(t / 47 + p[0]) * .6 + Math.sin(t / 23 + p[1]) * .28 + Math.sin(t / 11 + p[2]) * .12);
+}
+
+/* an organic cell outline — never a perfect ellipse */
+function mblob(cx, cy, rx, ry, seed, wob = .055, n = 72) {
+  const w = mwobC(seed); let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 + w(a) * wob;
+    d += (i ? "L" : "M") + (cx + Math.cos(a) * rx * k).toFixed(1) + "," + (cy + Math.sin(a) * ry * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* a rod with rounded caps and a living outline */
+function mrod(cx, cy, len, rad, seed, wob = .05, n = 76) {
+  const w = mwobC(seed), h = Math.max(0, len / 2 - rad); let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 + w(a) * wob;
+    const x = Math.cos(a), y = Math.sin(a);
+    d += (i ? "L" : "M") + (cx + x * rad * k + (x > 0 ? h : -h)).toFixed(1) + "," + (cy + y * rad * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* grain: the texture that stops a fill looking like plastic */
+function mgrain(x, y, w, h, n, seed, cls = "m-gr", rad = .8) {
+  const q = rng(seed); let b = "";
+  for (let i = 0; i < n; i++)
+    b += `<circle class="${cls}" cx="${(x + q() * w).toFixed(1)}" cy="${(y + q() * h).toFixed(1)}" r="${(rad * (.45 + q())).toFixed(2)}"/>`;
+  return b;
+}
+
+/* grain clipped to a path — for cytoplasm inside a cell */
+function mgrainIn(id, path, x, y, w, h, n, seed, cls = "m-gr", rad = .8) {
+  return `<clipPath id="${id}"><path d="${path}"/></clipPath>`
+    + `<g clip-path="url(#${id})">${mgrain(x, y, w, h, n, seed, cls, rad)}</g>`;
+}
+
+/* ---------------------------------------------------------------------
+   Phospholipid bilayer along a baseline yf(x).
+   up/down decide which leaflet the tails point from; this is drawn as
+   heads and tails, never as a coloured band.
+   --------------------------------------------------------------------- */
+function mbil(x0, x1, yf, o = {}) {
+  const h = o.h || 15, step = o.step || 8.2, hr = o.hr || 3.05,
+    core = o.core || "m-core", head = o.head || "m-head", tail = o.tail || "m-tail";
+  const N = Math.max(2, Math.round((x1 - x0) / step));
+  let top = "", bot = "";
+  for (let i = 0; i <= N; i++) { const x = x0 + (x1 - x0) * i / N, y = yf(x); top += (i ? "L" : "M") + x.toFixed(1) + "," + (y - h / 2).toFixed(1); }
+  for (let i = N; i >= 0; i--) { const x = x0 + (x1 - x0) * i / N, y = yf(x); bot += "L" + x.toFixed(1) + "," + (y + h / 2).toFixed(1); }
+  let b = `<path class="${core}" d="${top + bot}Z"/>`;
+  for (let x = x0 + step / 2; x < x1; x += step) {
+    const y = yf(x), ty = y - h / 2 + hr * .92, by = y + h / 2 - hr * .92;
+    b += `<circle class="${head}" cx="${x.toFixed(1)}" cy="${ty.toFixed(1)}" r="${hr}"/>`
+      + `<circle class="${head}" cx="${x.toFixed(1)}" cy="${by.toFixed(1)}" r="${hr}"/>`;
+    const inT = ty + hr * .8, inB = by - hr * .8, mid = (inT + inB) / 2;
+    b += `<path class="${tail}" d="M${(x - 1.15).toFixed(1)},${inT.toFixed(1)} Q${(x - 2.1).toFixed(1)},${mid.toFixed(1)} ${(x - 1.15).toFixed(1)},${(mid - .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x + 1.15).toFixed(1)},${inT.toFixed(1)} Q${(x + 2.1).toFixed(1)},${mid.toFixed(1)} ${(x + 1.15).toFixed(1)},${(mid - .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x - 1.15).toFixed(1)},${inB.toFixed(1)} Q${(x - 2.1).toFixed(1)},${mid.toFixed(1)} ${(x - 1.15).toFixed(1)},${(mid + .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x + 1.15).toFixed(1)},${inB.toFixed(1)} Q${(x + 2.1).toFixed(1)},${mid.toFixed(1)} ${(x + 1.15).toFixed(1)},${(mid + .6).toFixed(1)}"/>`;
+  }
+  return b;
+}
+
+/* ---------------------------------------------------------------------
+   Woven peptidoglycan: glycan strands running across, peptide bridges
+   linking them. rows = how many layers thick.
+   --------------------------------------------------------------------- */
+function mpgl(x0, x1, yf, rows, gap, seed, o = {}) {
+  const w = mwob(seed, o.amp === undefined ? 1.6 : o.amp), q = rng(seed + 11);
+  const strand = (y0, cls) => {
+    let d = ""; for (let x = x0; x <= x1; x += 6) d += (x === x0 ? "M" : "L") + x.toFixed(1) + "," + (yf(x) + y0 + w(x)).toFixed(1);
+    return `<path class="${cls}" d="${d}"/>`;
+  };
+  let b = "";
+  for (let r = 0; r < rows; r++) {
+    const y0 = r * gap;
+    b += strand(y0, r % 2 ? "m-gly2" : "m-gly");
+    if (r < rows - 1) for (let x = x0 + 7 + q() * 9; x < x1 - 5; x += 15 + q() * 11) {
+      const ya = yf(x) + y0 + w(x), yb = yf(x) + y0 + gap + w(x);
+      const dx = (q() - .5) * 5;
+      b += `<path class="m-pep" d="M${x.toFixed(1)},${ya.toFixed(1)} L${(x + dx).toFixed(1)},${yb.toFixed(1)}"/>`;
+    }
+  }
+  return b;
+}
+
+/* teichoic acid: a beaded strand threading out through the wall */
+function mteic(x, yTop, yBot, seed, beads) {
+  const q = rng(seed); let d = `M${x},${yBot}`, b = "";
+  const n = beads || Math.max(3, Math.round((yBot - yTop) / 9));
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, y = yBot + (yTop - yBot) * t, xx = x + Math.sin(t * 7 + q() * 2) * 2.4;
+    d += ` L${xx.toFixed(1)},${y.toFixed(1)}`;
+    b += `<circle class="m-teicb" cx="${xx.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5"/>`;
+  }
+  return `<path class="m-teic" d="${d}"/>` + b;
+}
+
+/* LPS: core sugars then a waving O-antigen chain of beads */
+function mlps(x, y, seed, len) {
+  const q = rng(seed); let d = `M${x},${y}`, b = "";
+  const n = len || 7;
+  for (let i = 1; i <= n; i++) {
+    const yy = y - i * 6.4, xx = x + Math.sin(i * .9 + q() * 3) * 3.6;
+    d += ` L${xx.toFixed(1)},${yy.toFixed(1)}`;
+    b += `<circle class="${i <= 2 ? "m-oantib" : "m-oantib"}" cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="${i <= 2 ? 2.1 : 1.6}"/>`;
+  }
+  return `<path class="m-oanti" d="${d}"/>` + b;
+}
+
+/* mycolic acids: very long tails packed shoulder to shoulder */
+function mmyco(x0, x1, yBase, hgt, seed, step) {
+  const q = rng(seed); let b = "";
+  for (let x = x0; x < x1; x += (step || 5.2)) {
+    const k = .8 + q() * .4, h = hgt * k, bend = (q() - .5) * 4;
+    b += `<path class="m-myco" d="M${x.toFixed(1)},${yBase} C${(x + bend).toFixed(1)},${(yBase - h * .45).toFixed(1)} ${(x - bend).toFixed(1)},${(yBase - h * .7).toFixed(1)} ${(x + bend * .6).toFixed(1)},${(yBase - h).toFixed(1)}"/>`;
+  }
+  return b;
+}
+
+/* a label on a thin leader line with a dot at the thing it names */
+function mlead(px, py, tx, ty, s, o = {}) {
+  if (!ST.labels) return "";
+  const a = o.a || (tx < px ? "end" : "start");
+  return `<path class="m-lead" d="M${px},${py} L${tx},${ty}"/>`
+    + `<circle class="m-dot" cx="${px}" cy="${py}" r="1.9"/>`
+    + T(tx + (a === "end" ? -5 : 5), ty + 4, s, { a, c: o.c || "s" });
+}
+
+/* plain label, respecting the Labels toggle */
+const mL = (x, y, s, o) => ST.labels ? T(x, y, s, o) : "";
+
+/* a leader line carrying two short lines of text — long labels never fit */
+function mlead2(px, py, tx, ty, lines, o = {}) {
+  if (!ST.labels) return "";
+  const a = o.a || (tx < px ? "end" : "start"), dx = a === "end" ? -5 : 5;
+  let b = `<path class="m-lead" d="M${px},${py} L${tx},${ty}"/>`
+    + `<circle class="m-dot" cx="${px}" cy="${py}" r="1.9"/>`;
+  lines.forEach((l, i) => { b += T(tx + dx, ty + 4 + i * 15, l, { a, c: i ? "s m" : (o.c || "bh") }) });
+  return b;
+}
+
+/* a closed, lobed loop — what a relaxed circular chromosome actually looks like */
+function mloop(cx, cy, R, seed, lob = .3, n = 220, sq = .8) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28]; let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2;
+    const k = 1 + lob * (Math.sin(a * 3 + p[0]) * .5 + Math.sin(a * 5 + p[1]) * .32 + Math.sin(a * 8 + p[2]) * .18);
+    d += (i ? "L" : "M") + (cx + Math.cos(a) * R * k).toFixed(1) + "," + (cy + Math.sin(a) * R * sq * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* a tailed phage, drawn with its facets, striated sheath and fibres */
+function mphage(cx, cy, s = 1) {
+  const R = 44 * s, hy = cy - 4 * s; let b = "";
+  const V = [...Array(6)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + Math.cos(a) * R, hy + Math.sin(a) * R] });
+  b += `<path class="m-head" d="M${V.map(v => v[0].toFixed(1) + "," + v[1].toFixed(1)).join(" L")}Z"/>`;
+  [0, 2, 4].forEach(i => { b += `<path class="m-face" d="M${cx},${hy} L${V[i][0].toFixed(1)},${V[i][1].toFixed(1)}"/>` });
+  /* the genome, coiled inside the head */
+  b += `<path class="m-pdna" d="${mloop(cx, hy, R * .42, 9, .34, 120, .9)}"/>`;
+  const ty = hy + R, L = 52 * s, w = 9 * s;
+  b += `<rect class="m-tail" x="${cx - w - 3}" y="${ty - 2}" width="${(w + 3) * 2}" height="${6 * s}" rx="2"/>`
+    + `<rect class="m-tail" x="${cx - w}" y="${ty + 5 * s}" width="${w * 2}" height="${L}" rx="2"/>`;
+  for (let i = 1; i * 7 * s < L; i++) b += `<path class="m-face" d="M${cx - w},${(ty + 5 * s + i * 7 * s).toFixed(1)} L${cx + w},${(ty + 5 * s + i * 7 * s).toFixed(1)}"/>`;
+  const by = ty + 5 * s + L;
+  b += `<rect class="m-tail" x="${cx - w - 6}" y="${by}" width="${(w + 6) * 2}" height="${6 * s}" rx="3"/>`;
+  [-1, 1].forEach(sg => {
+    b += `<path class="m-fib" d="M${cx + sg * (w + 4)},${by + 6 * s} q${sg * 12 * s},${10 * s} ${sg * 8 * s},${24 * s}"/>`
+      + `<path class="m-fib" d="M${cx + sg * (w + 1)},${by + 6 * s} q${sg * 20 * s},${6 * s} ${sg * 24 * s},${18 * s}"/>`;
+  });
+  return b;
+}
+
+/* ---------------------------------------------------------------------
+   A skin cross-section. Layers are drawn with their own texture — corneum
+   flakes, granular cells, collagen bundles, fat lobules — so a lesion can
+   be placed at the depth it actually occupies.
+   Returns {y:{corn,gran,spin,basal,derm,subq,fasc,musc,bot}} for callers.
+   --------------------------------------------------------------------- */
+function mskin(x0, x1, y0, o = {}) {
+  const sc = o.scale || 1, w = x1 - x0;
+  const y = { top: y0, corn: y0 + 14 * sc, gran: y0 + 24 * sc, spin: y0 + 52 * sc, derm: y0 + 128 * sc, subq: y0 + 182 * sc, fasc: y0 + 194 * sc, bot: y0 + 230 * sc };
+  const wv = mwob(o.seed || 3, 2.4), q = rng((o.seed || 3) + 31);
+  const band = (a, b, cls) => {
+    let d = `M${x0},${a(x0)}`; for (let x = x0; x <= x1; x += 6) d += `L${x.toFixed(1)},${a(x).toFixed(1)}`;
+    for (let x = x1; x >= x0; x -= 6) d += `L${x.toFixed(1)},${b(x).toFixed(1)}`;
+    return `<path class="${cls}" d="${d}Z"/>`;
+  };
+  const f = v => x => v + wv(x);
+  let b = band(f(y.top), f(y.corn), "m-corn") + band(f(y.corn), f(y.gran), "m-gran")
+    + band(f(y.gran), f(y.spin), "m-spin") + band(f(y.spin), f(y.derm), "m-derm")
+    + band(f(y.derm), f(y.subq), "m-subq") + band(f(y.subq), f(y.fasc), "m-fasc")
+    + band(f(y.fasc), f(y.bot), "m-musc");
+  /* corneum: flattened, overlapping squames */
+  for (let x = x0 + 4; x < x1; x += 13) {
+    const yy = y.top + wv(x) + 4 + (q() * 5);
+    b += `<path class="m-kera" d="M${x.toFixed(1)},${yy.toFixed(1)} q${6},${-1.6} ${12},0"/>`;
+  }
+  /* granular + spinous: polygonal keratinocytes, flatter nearer the surface */
+  for (let yy = y.corn + 5; yy < y.spin - 2; yy += 9)
+    for (let x = x0 + 6 + (yy % 2 ? 6 : 0); x < x1 - 4; x += 15)
+      b += `<path class="m-kcell" d="${mblob(x, yy + wv(x), 7, 3.6, Math.round(x + yy), .12, 14)}"/>`;
+  /* dermis: collagen bundles running with the surface */
+  for (let i = 0; i < 26; i++) {
+    const yy = y.spin + 6 + q() * (y.derm - y.spin - 10), x = x0 + q() * (w - 60), L = 30 + q() * 60;
+    b += `<path class="m-coll" d="M${x.toFixed(1)},${(yy + wv(x)).toFixed(1)} q${(L / 2).toFixed(0)},${(q() * 7 - 3.5).toFixed(1)} ${L.toFixed(0)},0"/>`;
+  }
+  /* subcutis: fat lobules */
+  for (let x = x0 + 14; x < x1 - 8; x += 29)
+    b += `<path class="m-fat" d="${mblob(x, (y.derm + y.subq) / 2 + wv(x), 14, 11, Math.round(x), .1, 20)}"/>`;
+  return { b, y, wv };
+}
+
+/* a hair follicle sunk into the dermis, with its shaft */
+function mfoll(x, y, depth, wv, o = {}) {
+  const w = o.w || 9, bulb = o.bulb || 13;
+  let b = `<path class="m-foll" d="M${x - w},${(y.top + wv(x)).toFixed(1)} L${x - w},${y.derm - bulb} q0,${bulb} ${w},${bulb} q${w},0 ${w},${-bulb} L${x + w},${(y.top + wv(x)).toFixed(1)} Z"/>`;
+  if (o.hair !== false) b += `<path class="m-hair" d="M${x},${y.derm - 6} L${x},${y.top + wv(x) - (o.out || 16)}"/>`;
+  return b;
+}
+
+/* a blood agar plate seen from above, with one hemolysis pattern per sector */
+function magar(cx, cy, R, sectors, seed = 5) {
+  const q = rng(seed);
+  let b = `<circle class="m-agar" cx="${cx}" cy="${cy}" r="${R}"/>`;
+  sectors.forEach(([cls, ang], i) => {
+    const a0 = ang - Math.PI * 2 / sectors.length / 2, a1 = ang + Math.PI * 2 / sectors.length / 2;
+    const px = cx + Math.cos(ang) * R * .52, py = cy + Math.sin(ang) * R * .52;
+    for (let k = 0; k < 5; k++) {
+      const aa = a0 + (a1 - a0) * (.2 + q() * .6), rr = R * (.3 + q() * .45);
+      const x = cx + Math.cos(aa) * rr, y = cy + Math.sin(aa) * rr;
+      if (cls) b += `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(cls === "m-beta" ? 11 : 8).toFixed(1)}"/>`;
+      b += `<circle class="m-col" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.6 + q()).toFixed(1)}"/>`;
+    }
+  });
+  return b;
+}
+
+/* a pair of kidney-bean diplococci, flat faces together — the Neisseria look */
+function mdiplo(cx, cy, r, seed, rot = 0, cls = "m-body2") {
+  let out = "";
+  [-1, 1].forEach((sg, i) => {
+    const w = mwobC(seed + i * 7); let d = "";
+    for (let k = 0; k <= 56; k++) {
+      const a = k / 56 * Math.PI * 2, c = Math.cos(a);
+      /* flatten, then dish in, the face that meets the partner */
+      const flat = 1 - .34 * Math.max(0, sg * c) - .12 * Math.pow(Math.max(0, sg * c), 3);
+      const rr = r * flat * (1 + w(a) * .05);
+      d += (k ? "L" : "M") + (cx + sg * r * .96 + Math.cos(a) * rr).toFixed(1) + "," + (cy + Math.sin(a) * rr * 1.04).toFixed(1);
+    }
+    out += `<path class="${cls}" d="${d}Z"/>`
+      + `<ellipse class="m-in" cx="${(cx + sg * r * 1.05).toFixed(1)}" cy="${(cy + r * .16).toFixed(1)}" rx="${(r * .5).toFixed(1)}" ry="${(r * .54).toFixed(1)}"/>`
+      + `<ellipse class="m-hi" cx="${(cx + sg * r * 1.18).toFixed(1)}" cy="${(cy - r * .36).toFixed(1)}" rx="${(r * .24).toFixed(1)}" ry="${(r * .2).toFixed(1)}"/>`;
+  });
+  return rot ? `<g transform="rotate(${rot} ${cx} ${cy})">${out}</g>` : out;
+}
+
+/* a neutrophil: multilobed nucleus, granular cytoplasm */
+function mpmn(cx, cy, r, seed) {
+  const q = rng(seed);
+  const body = mblob(cx, cy, r, r * .92, seed, .07);
+  let b = `<path class="m-body" style="fill:color-mix(in srgb,#8d8578 9%,var(--sb-surface));stroke:color-mix(in srgb,var(--sb-ink) 26%,var(--sb-surface));stroke-width:1.6" d="${body}"/>`
+    + mgrainIn("pmn" + seed, body, cx - r, cy - r, r * 2, r * 2, 120, seed + 3, "m-gr", .9);
+  /* three or four lobes on a ring, joined by thin bridges */
+  const n = 3 + Math.round(q()), pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + q() * .6, rr = r * (.4 + q() * .12);
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .9]);
+  }
+  pts.forEach(([x, y], i) => {
+    const [x2, y2] = pts[(i + 1) % n];
+    b += `<path class="m-cap" style="stroke-dasharray:none;stroke-width:5;stroke:color-mix(in srgb,#6B4FC8 34%,var(--sb-surface));fill:none" d="M${x.toFixed(1)},${y.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}"/>`;
+  });
+  pts.forEach(([x, y], i) => {
+    b += `<path class="m-cap" style="stroke-dasharray:none;fill:color-mix(in srgb,#6B4FC8 22%,var(--sb-surface));stroke:color-mix(in srgb,#6B4FC8 46%,var(--sb-surface));stroke-width:1.3" d="${mblob(x, y, r * .3, r * .26, seed + i * 5, .16)}"/>`;
+  });
+  return b;
+}
+
+Object.assign(S,{mu:'<b class="sbb murray">Mu</b>'});
+Object.assign(GN,{a:"Classification",b:"Pathogenesis",c:"Laboratory diagnosis",d:"Antiparasitic agents"});
+
+/* ===================================================================
+ Parasite classification, pathogenesis, laboratory diagnosis and
+ antiparasitic agents — Murray ch 67, 68, 70 and 71.
+ =================================================================== */
+
+SEC.push({id:"para-burden",k:"a",t:"How big the problem is",mm:"Burden",leg:[],
+draw:()=>tbl(["Infection","Estimated number infected","Deaths per year"],[
+ ["Ascariasis","800 ล้าน","4,500"],
+ ["Malaria","มากกว่า 500 ล้าน","2.5 ล้าน"],
+ ["Hookworm","400 ล้าน","—"],
+ ["Trichuriasis","400 ล้าน","0"],
+ ["Schistosomiasis","290 ล้าน","5,500"],
+ ["Lymphatic filariasis","44 ล้าน","0"],
+ ["Onchocerciasis","17.7 ล้าน โดยตาบอด 270,000","0"],
+ ["Chagas disease","9.4 ล้าน","10,600"],
+ ["Leishmaniasis","4 ล้าน","62,500"],
+ ["African trypanosomiasis","20,000","6,900"]]),
+notes:()=>`<h3>Why a doctor anywhere needs this</h3><ul>
+ <li><b>medical parasitology คือการศึกษาสัตว์ไม่มีกระดูกสันหลังที่ก่อ disease ในคนและสัตว์อื่นได้</b> ${S.mu}</li>
+ <li>ข้อโต้แย้งที่ Murray ตั้งไว้: <b>แม้ disease parasite มักถูกมองว่าเป็น disease เขตร้อนและจึงไม่สำคัญต่อแพทย์ในประเทศเขตอบอุ่นที่พัฒนาแล้ว แต่ชัดว่าโลกเล็กลงมาก และความรู้เรื่อง disease parasite ของแพทย์จำเป็น</b> ${S.mu}</li>
+ <li>สามกลุ่มที่ทำให้มันใกล้ตัว: <b>นักท่องเที่ยว มิชชันนารีและอาสาสมัครที่ไปทำงานระยะ drug วในพื้นที่ห่างไกล · ผู้ลี้ภัยจากประเทศกำลังพัฒนาที่มากขึ้นเรื่อย ๆ · และผู้ที่ถูกกด immunity อย่างลึกจาก treatment ทางการแพทย์ที่ก้าวหน้าเช่นการปลูกถ่ายอวัยวะ และผู้ติด organism HIV</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"para-class",k:"a",t:"Supergroups and the old names they replaced",mm:"Taxonomy",leg:[],
+notes:()=>`<h3>The new scheme</h3><ul>
+ <li><b>parasite ที่เป็น eukaryote ของคนถูกแบ่งเป็นห้าสายวิวัฒนาการเรียกว่า supergroup ซึ่งสี่สายมี parasite ของคน คือ SAR, Excavata, Amoebozoa และ Opisthokonta</b> ${S.mu}</li>
+ <li>แบบเดิม: <b>การจัดกลุ่ม parasite เคยอาศัยสัณฐานของโครงสร้างใน cytoplasm เช่น nucleus, ชนิดของอวัยวะเคลื่อนที่ และวิธีสืบพันธุ์</b> ${S.mu}</li>
+ <li>และสิ่งที่เปลี่ยนมัน: <b>การเทียบลำดับ small subunit ribosomal RNA และลำดับโปรตีนทำให้จัดสิ่งมีชีวิตตามระยะห่างทางวิวัฒนาการได้</b> ${S.mu}</li></ul>
+ <h3>Metamonada</h3><ul>
+ <li><b>Giardia, Enteromonas, Chilomastix, Retortamonas, Dientamoeba, Trichomonas และ Pentatrichomonas อยู่ใน supergroup Excavata และอยู่ในกลุ่ม Metamonada</b> ${S.mu}</li>
+ <li>ชีววิท drug: <b>เป็น anaerobe หรือ microaerophile · เคยถูกเรียกด้วยคำที่เลิกใช้แล้วว่า flagellate · มี mitochondria ที่ลดรูป และกินด้วย pinocytosis</b> ${S.mu}</li>
+ <li>ตำแหน่ง: <b>ก่อ infection ใน intestine ยกเว้น Trichomonas vaginalis ซึ่งเป็น parasite ของ genitourinary tract และ Trichomonas tenax ซึ่งเป็น parasite ในปาก</b> ${S.mu}</li>
+ <li>และข้อที่ต้องจำ: <b>Dientamoeba กับ Trichomonas ไม่สร้าง cyst และ Dientamoeba ไม่มี cilia · สมาชิกอื่นทั้งหมดมี cilia เพื่อการเคลื่อนที่และสร้าง cyst เพื่ออยู่รอดในสภาพที่ไม่เอื้อและเพื่อช่วยการแพร่</b> ${S.mu}</li></ul>
+ <h3>Discicristata</h3><ul>
+ <li><b>Naegleria, Leishmania และ Trypanosoma อยู่ใน Excavata กลุ่ม Discicristata ซึ่งมี mitochondria ที่ cristae แบนหรือเป็นแผ่นกลม</b> ${S.mu}</li>
+ <li><b>Naegleria เป็น amoeba ที่อยู่อิสระและกิน bacteria มักพบในดินหรือเป็น cyst ในตะกอนน้ำจืด · บางสายพันธุ์ของ Naegleria fowleri เป็น opportunistic parasite ที่ก่อ primary amoebic meningoencephalitis</b> ${S.mu}</li>
+ <li><b>Leishmania และ Trypanosoma ติด organism ใน host ที่มีกระดูกสันหลังและแพร่โดยแมลงที่ดูด blood</b> ${S.mu}</li>
+ <li>สองรูปของ Leishmania: <b>promastigote ซึ่งเป็นรูปที่ก่อ infection มี cilium และอยู่ใน intestine ของ sandfly · amastigote ซึ่งไม่มี cilia พบเป็น parasite ใน cell ของ mononuclear phagocyte ใน blood</b> ${S.mu}</li>
+ <li>และ<b>Leishmania มีราว 53 species โดยราว 20 species ก่อ infection ในคน</b> ${S.mu}</li>
+ <li>สอง trypanosome ที่ต้องแยก: <b>Trypanosoma brucei species complex ก่อ sleeping sickness และแพร่โดย tsetse fly คือ Glossina ผ่านต่อมน้ำลาย โดยตัวการคือ Trypanosoma brucei rhodesiense และ Trypanosoma brucei gambiense</b> ${S.mu}</li>
+ <li>และ<b>Trypanosoma cruzi ก่อ Chagas disease และแพร่โดยแมลงในวงศ์ย่อย Triatominae หรือ kissing bug ซึ่ง stool ของแมลงบน skin ของ host บรรจุ cell ที่ก่อ infection และเจาะเข้า tissue ได้</b> ${S.mu}</li></ul>
+ <h3>Amoebozoa</h3><ul>
+ <li><b>Acanthamoeba, Balamuthia, Entamoeba, Endolimax และ Iodamoeba อยู่ใน supergroup Amoebozoa</b> ${S.mu}</li>
+ <li>การเคลื่อนที่: <b>ด้วยการยื่น pseudopodia หรือเท้าเทียม · amoeba กลืนกินได้และมี mitochondria ที่ cristae เป็นท่อ</b> ${S.mu}</li>
+ <li><b>Acanthamoeba และ Balamuthia แบนและ drug ว มี pseudopodia และ subpseudopodia ที่เป็นลักษณะเฉพาะ · มันกิน bacteria ในดินและสร้าง cyst ที่ทนทาน และทั้งสองสกุลมี species ที่ก่อ granulomatous amoebic encephalitis ในคนได้</b> ${S.mu}</li>
+ <li>และ<b>สกุล Entamoeba บรรจุ parasite สำคัญของคนคือ Entamoeba histolytica · มันกิน bacteria ใน intestine ด้วยการกลืนกิน และกระจายด้วย cyst ที่เกิดใน stool</b> ${S.mu}</li></ul>
+ <h3>SAR</h3><ul>
+ <li><b>supergroup SAR มีสามกลุ่มที่หลากหลายมาก คือ Stramenopiles, Alveolata และ Rhizaria</b> ${S.mu}</li>
+ <li><b>Stramenopiles มี Blastocystis ร่วมกับสาหร่ายสีน้ำตาลและ parasite ของพืช</b> ${S.mu}</li>
+ <li><b>Alveolata มี Ciliophora เช่น Balantidium, Dinoflagellata และ Apicomplexa ซึ่งเป็นสกุล parasite ที่เดิมเรียกว่า Sporozoa</b> ${S.mu}</li>
+ <li>และ apicomplexan ที่สำคัญ: <b>Cryptosporidium, Toxoplasma, Cyclospora, Sarcocystis, Babesia และ Plasmodium</b> ${S.mu}</li>
+ <li>ส่วน<b>Rhizaria ไม่มี parasite ของคน</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"para-forms",k:"a",t:"Protozoa, helminths and arthropods compared",mm:"Comparison",leg:[],
+draw:()=>tbl(["Class","Morphology","Reproduction","Organelle of locomotion","Nutrition"],[
+ ["Amoeba","cell เดียว · มีรูป cyst และ trophozoite","binary fission","pseudopod","pinocytosis หรือ phagocytosis"],
+ ["Ciliates","cell เดียว · มีรูป cyst และ trophozoite และอาจอยู่ใน cell","binary fission หรือ conjugation","cilia","การแพร่อย่างง่าย หรือกินผ่าน cytostome"],
+ ["Sporozoa","cell เดียว มักอยู่ใน cell · หลายรูปคือ trophozoite, sporozoite, oocyst และ gamete","schizogony และ sporogony","ไม่มี","การแพร่อย่างง่าย"],
+ ["Nematodes","หลาย cell · กลม เรียบ รูปกระสวย มีทางเดินอาหารเป็นท่อ · อาจมีฟันหรือแผ่นสำหรับเกาะ","แยกเพศ","ไม่มี organelle เดี่ยว · ใช้กล้ามเนื้อ","กินหรือดูดซึมสารน้ำ tissue หรือสิ่งที่ย่อยแล้ว"],
+ ["Trematodes","หลาย cell · รูปใบไม้ มี oral และ ventral sucker · ทางเดินอาหารปลายตัน","hermaphrodite ยกเว้นกลุ่ม Schistosoma ที่แยกเพศ","ไม่มี organelle เดี่ยว · ใช้กล้ามเนื้อ","เหมือน nematode"],
+ ["Cestodes","หลาย cell · หัวพร้อมลำตัวที่แบ่งเป็นปล้องคือ proglottid · ไม่มีทางเดินอาหาร · หัวมี hook หรือ sucker สำหรับเกาะ","hermaphrodite","ไม่มี organelle เดี่ยว · มักเกาะ mucosa","ดูดซึมสารอาหารจาก intestine"]]),
+notes:()=>`<h3>Protozoa</h3><ul>
+ <li><b>protozoa เป็นจุลชีพอย่างง่ายขนาด 2 ถึง 100 μm</b> ${S.mu}</li>
+ <li>โครงสร้าง: <b>protoplasm ถูกหุ้มด้วย cell membrane และบรรจุ organelle หลายชนิด รวมถึง nucleus ที่มี membrane, endoplasmic reticulum, เม็ดสะสมอาหาร และ vacuole ที่หดตัวกับที่ย่อยอาหาร</b> ${S.mu}</li>
+ <li>และ<b>nucleus บรรจุ chromatin ที่เป็นก้อนหรือกระจาย และ karyosome ที่อยู่ตรงกลาง</b> ${S.mu}</li>
+ <li>การสืบพันธุ์: <b>โดยทั่วไปเป็น binary fission และเป็น facultative anaerobe</b> ${S.mu}</li></ul>
+ <h3>Helminths</h3><ul>
+ <li>พลังงาน: <b>การเคลื่อนที่ด้วยกล้ามเนื้อของ helminth หลายตัวใช้พลังงานมาก และ worm เผาผลาญ carbohydrate อย่างรวดเร็ว · สารอาหารถูกเก็บเป็น glycogen ซึ่งมีปริมาณสูงใน helminth ส่วนใหญ่</b> ${S.mu}</li>
+ <li>การหายใจ: <b>เหมือน protozoa คือเป็น anaerobic เป็นหลัก แม้รูป larva อาจต้องการ oxygen</b> ${S.mu}</li>
+ <li>การสืบพันธุ์: <b>พลังงานส่วนใหญ่ทุ่มไปที่การสืบพันธุ์ · worm หลายชนิดออกลูกมาก โดยสร้างได้ถึง 200,000 ตัวต่อวัน</b> ${S.mu}</li>
+ <li>และ<b>โดยทั่วไป helminth วาง egg แม้บางชนิดออกลูกเป็นตัว · larva ที่ได้มีสัณฐานต่างจากตัวเต็มวัยเสมอ และต้องผ่านหลายระยะหรือหลายครั้งของการลอกคราบก่อนเป็นตัวเต็มวัย</b> ${S.mu}</li>
+ <li>กำแพงป้องกันหลัก: <b>ชั้นนอกที่เหนียวคือ cuticle หรือ tegument</b> ${S.mu}</li>
+ <li>และ<b>worm อาจหลั่ง enzyme ที่ทำลาย cell ของ host และลบกลไกป้องกันทาง immunity และระดับ cell</b> ${S.mu}</li>
+ <li>กลไกหลบ immunity ที่สำคัญที่สุด: <b>เหมือน protozoa บาง helminth เปลี่ยนคุณสมบัติทางแอนติเจนของ surface นอกได้ ส่วนหนึ่งด้วยการรวมแอนติเจนของ host เข้าในชั้น cuticle ของมัน</b> ${S.mu}</li>
+ <li>และผลที่ตามมา: <b>worm จึงเลี่ยงการถูกจำได้ทาง immunity และในบาง disease เช่น schistosomiasis มันทำให้ parasite อยู่รอดใน host ได้หลายสิบปี</b> ${S.mu}</li></ul>
+ <h3>Arthropods</h3><ul>
+ <li><b>arthropod มีลำตัวเป็นปล้อง มีร drug งค์เป็นคู่ที่มีข้อต่อ และมีระบบย่อยอาหารกับระบบประสาทที่พัฒนาดี</b> ${S.mu}</li>
+ <li>และ<b>แยกเพศ · พวกที่อยู่ในน้ำหายใจด้วยเหงือกและพวกที่อยู่บนบกหายใจด้วยโครงสร้างที่เป็นท่อ · ทั้งหมดมีเปลือกแข็งที่เป็น chitin เป็นโครงกระดูกภายนอก</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"para-patho",k:"b",t:"Why parasitic disease is a dose problem",mm:"Pathogenesis",leg:[],
+draw:()=>tbl(["Route","Examples"],[
+ ["Ingestion","Giardia, Entamoeba histolytica, Cryptosporidium, cestode, nematode"],
+ ["Direct penetration — arthropod bite","malaria, Babesia, filaria, Leishmania, trypanosome"],
+ ["Direct penetration — transplacental","Toxoplasma gondii"],
+ ["Direct penetration — organism-directed","hookworm, Strongyloides, schistosome"]]),
+notes:()=>`<h3>The central idea</h3><ul>
+ <li><b>ในกรณีส่วนใหญ่ ตัว parasite เองไม่ได้รุนแรงมาก เพิ่มจำนวนใน host ไม่ได้ หรือเป็นทั้งสองอย่าง</b> ${S.mu}</li>
+ <li>และสิ่งที่ตามมา: <b>ความรุนแรงของ disease จาก parasite หลายตัวสัมพันธ์กับปริมาณ organism ที่ได้รับและจำนวน organism ที่สะสมตามเวลา</b> ${S.mu}</li>
+ <li>ข้อที่ต่างจาก bacteria และ virus: <b>infection parasite มักเรื้อรัง กินเวลาเป็นเดือนถึงเป็นปี และการสัมผัสซ้ำทำให้ปริมาณ parasite เพิ่มขึ้นเรื่อย ๆ</b> ${S.mu}</li>
+ <li>และ<b>เมื่อ infection ตัวหนึ่งสัมพันธ์กับการตอบสนองทาง immunity ที่แรง ก็มีส่วนของพ drug ธิสภาพจาก immunity อย่างมากในอาการที่เกิด</b> ${S.mu}</li>
+ <li>ทางเข้า: <b>parasite เกือบทุกตัวมาจากภายนอก host จึงต้องเข้าร่างกายด้วยการถูกกินหรือด้วยการเจาะกำแพงทางกายวิภาค</b> ${S.mu}</li>
+ <li>และ specimen ที่ชัด: <b>Entamoeba histolytica สายพันธุ์ก่อ disease ไม่น่าก่อ disease เมื่อสัมผัส skin ที่ไม่มีแผล แต่ก่อ dysentery รุนแรงได้หลังถูกกิน</b> ${S.mu}</li></ul>
+ <h3>Adherence</h3><ul>
+ <li><b>infection ส่วนใหญ่เริ่มจากการที่ organism เกาะ tissue ของ host แล้วเพิ่มจำนวนเพื่อตั้งรัง</b> ${S.mu}</li>
+ <li>และ<b>วงจรชีวิตของ parasite อาศัย species และ tissue tropism ซึ่งกำหนดว่าอวัยวะหรือ tissue ใดที่ parasite อยู่รอดได้</b> ${S.mu}</li>
+ <li>specimen ที่ดีที่สุดของ adhesin: <b>พ drug ธิกำเนิดของ invasive amebiasis ต้องการการเกาะของ amoeba กับชั้น mucin ของ colon, การเกาะและสลาย epithelium กับ cell อักเสบเฉียบพลัน และการต้านกลไก immunity ของ host</b> ${S.mu}</li>
+ <li>และ<b>การเกาะนั้นอาศัย lectin ที่ surface ซึ่งถูกยับยั้งด้วย galactose หรือ N-acetyl-d-galactosamine · การจับของ lectin นี้กับ carbohydrate ที่ surfacecell host จำเป็นต่อการที่ trophozoite จะสลาย cell ได้</b> ${S.mu}</li>
+ <li>ข้อที่ใช้แยกสายพันธุ์: <b>การมี galactose-inhibitable adherence lectin เป็นลักษณะหนึ่งที่แยกสายพันธุ์ที่ก่อ disease จากที่ไม่ก่อ disease ของ Entamoeba histolytica</b> ${S.mu}</li>
+ <li>specimen ที่อธิบายภูมิศาสตร์ของ disease: <b>Duffy blood group antigen เป็นตำแหน่งเกาะของ Plasmodium vivax · เม็ด blood แดงของคนแอฟริกาตะวันตกส่วนใหญ่ไม่มี Duffy antigen ต่างจากของคนยุโรป ดังนั้น malaria จาก Plasmodium vivax จึงแทบไม่มีในแอฟริกาตะวันตก</b> ${S.mu}</li>
+ <li>แต่<b>มีรายงาน vivax malaria ทางคลินิกในผู้ที่ไม่มี Duffy antigen ในมาดากัสการ์ และยังไม่พบโมเลกุลที่ทำให้มันเข้า cell ได้โดยไม่ผ่าน Duffy</b> ${S.mu}</li>
+ <li>การเกาะเชิงกล: <b>Giardia duodenalis ใช้ ventral disk เกาะ epithelium ของ intestine ด้วยกลไกคล้ายหนีบหรือดูด · แรงหดตัวและแรงดูดจาก ventral disk ซึ่งเป็นโครงสร้างที่อาศัย microtubule น่าจะมีบทบาทหลักในการเกาะ</b> ${S.mu}</li>
+ <li>และความต่างระหว่างกลุ่ม: <b>protozoa ส่วนใหญ่เพิ่มจำนวนทั้งในและนอก cell ใน host ขณะที่ helminth ที่ก่อ infection ในคนโดยทั่วไปไม่เพิ่มจำนวน</b> ${S.mu}</li>
+ <li>specimen ที่อุณหภูมิเป็นตัวกำหนด: <b>Leishmania donovani เพิ่มจำนวนได้ดีที่ 37 °C จึงก่อ visceral leishmaniasis ที่ bone marrow, liver และ spleen · ส่วน Leishmania tropica โตดีที่ 25 °C ถึง 30 °C แต่โตไม่ดีที่ 37 °C จึงก่อ infection ที่ skin โดยไม่ลงอวัยวะลึก</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"para-stool",k:"c",t:"The stool examination done properly",mm:"Stool O and P",leg:[],
+draw:()=>tbl(["Number of specimens per patient","% of infected patients detected"],[
+ ["1","71.5%"],
+ ["2","86.9%"],
+ ["3","100%"]]),
+notes:()=>`<h3>Why one specimen is not enough</h3><ul>
+ <li><b>ใน infection ที่ intestine และ urogenital tract การทำ wet mount อย่างง่ายหรือ smear ที่ stain สีมักไม่เพียงพอ</b> ${S.mu}</li>
+ <li>และ<b>การเก็บและตรวจ specimen ซ้ำมักจำเป็น เพื่อให้ตรวจพบ organism ที่ถูกปล่อยออกเป็นช่วงหรือในจำนวนที่ผันผวน</b> ${S.mu}</li>
+ <li>และ<b>อาจต้องเข้มข้น specimen ด้วยการตกตะกอนหรือการลอย เพื่อตรวจ eggworm หรือ cyst ของ protozoa ที่มีจำนวนน้อย</b> ${S.mu}</li>
+ <li>จำนวนที่แนะนำ: <b>สำหรับการตรวจตามปกติแนะนำ stool สาม specimen · การตรวจสาม specimen ด้วยหลายเทคนิครวมกันรับประกันการตรวจพบมากกว่า 99% ของ infection</b> ${S.mu}</li>
+ <li>แต่<b>ถ้าแพทย์สนใจเพียงว่ามี helminth หรือไม่ หนึ่งหรือสอง specimen อาจพอ ถ้าใช้วิธีเข้มข้น</b> ${S.mu}</li>
+ <li>และข้อที่มักสั่งผิด: <b>การส่ง stool ตรวจ parasite จาก patient ที่ถ่ายเหลวที่เกิดในโรงพ drug บาล คือเริ่มหลังรับไว้เกิน 3 วัน มักไม่เหมาะสม เพราะการได้ protozoa หรือ helminth ในโรงพ drug บาลพบน้อยมาก</b> ${S.mu}</li>
+ <li>ดังนั้น<b>คำสั่งตรวจ ova and parasite ใน patient ในควรมาพร้อมข้อบ่งชี้ทางคลินิกที่ชัดเจน และทำหลังจากตัดสาเหตุที่พบบ่อยกว่าเช่นจาก drug ปฏิชีวนะออกแล้ว</b> ${S.mu}</li></ul>
+ <h3>How it is done</h3><ul>
+ <li><b>stool ทุก specimen ควรใส่ใน formalin 10% เพื่อ treat สัณฐานของ parasite และควรถูกเข้มข้นด้วยวิธีเช่น formalin ethyl acetate sedimentation หรือ zinc sulfate flotation</b> ${S.mu}</li>
+ <li>และ<b>วิธีเหล่านี้แยก cyst ของ protozoa กับ egg helminth ออกจากเนื้อ stool จึงเพิ่มความสามารถตรวจ organism จำนวนน้อยที่มักพลาดเมื่อใช้ smear โดยตรงอย่างเดียว · หลังเข้มข้นแล้ว stain ด้วย iodine และส่องกล้อง</b> ${S.mu}</li>
+ <li>สิ่งที่การระบุ protozoa ขึ้นอยู่กับ: <b>การตรวจ smear ที่ stain ถาวร ซึ่งให้บันทึกถาวรของ organism ที่ระบุได้</b> ${S.mu}</li>
+ <li>และกฎที่สำคัญ: <b>รายละเอียดทาง cytology ที่วิธี stain ถาวรเผยให้เห็นจำเป็นต่อการระบุที่ถูกต้อง และการระบุส่วนใหญ่ควรถือว่าเป็นเพียงการคาดเดาจนกว่าจะยืนยันด้วย slide ที่ stain ถาวร</b> ${S.mu}</li>
+ <li>stain ถาวรที่ใช้บ่อย: <b>trichrome, iron hematoxylin และ phosphotungstic acid-hematoxylin</b> ${S.mu}</li>
+ <li>และกับดักที่ต้องระวังเวลาสั่งตรวจ: <b>คำสั่ง ova and parasite ตามปกติไม่จำเป็นต้องรวม stain พิเศษที่ต้องใช้ตรวจ Cryptosporidium หรือ Cyclospora · ถ้าคิดถึง organism เหล่านี้ ต้องระบุชัดเจนในคำสั่งเพื่อให้ทำ acid-fast stain และ immunoassay ได้</b> ${S.mu}</li>
+ <li>และข้อที่ Murray วิจารณ์ไว้: <b>แพทย์มักนิยมใช้การส่อง stool หา ova and parasite เป็นวิธีคัดกรอง parasite ใน intestine และใช้ immunoassay สำหรับ Giardia กับ Cryptosporidium น้อยเกินไป ทั้งที่มันเหนือกว่าทั้งทางระบาดวิท drug และทางสมรรถนะใน patient ที่เสี่ยงต่ำต่อ parasite อื่น</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"para-other",k:"c",t:"Specimens other than stool",mm:"Other specimens",leg:[],
+notes:()=>`<h3>Perianal</h3><ul>
+ <li><b>การเก็บ specimen รอบทวารมักจำเป็นต่อ diagnosis pinworm และบางครั้ง Taenia</b> ${S.mu}</li>
+ <li>และ<b>การเตรียม slide ด้วยเทปใสเป็นวิธีที่เลือกสำหรับตรวจ egg pinworm</b> ${S.mu}</li>
+ <li>เวลาที่เก็บ: <b>ต้องเก็บในตอนเช้าก่อน patient อาบน้ำหรือเข้าห้องน้ำ</b> ${S.mu}</li>
+ <li>และวิธี: <b>กดด้านที่มีกาวของเทปให้แน่นกับรอยพับรอบทวารทั้งซ้ายและขวา แล้วแปะลงบน surface slide</b> ${S.mu}</li></ul>
+ <h3>Sigmoidoscopy, duodenum and liver</h3><ul>
+ <li><b>วัสดุจาก sigmoidoscopy ช่วย diagnose Entamoeba histolytica ที่การตรวจ stool ตามปกติไม่พบ · ควรเก็บอย่างน้อยหกบริเวณ, ใส่ใน saline 0.85%, treat ความอุ่นระหว่างขนส่ง และตรวจทันทีเพื่อหา trophozoite ที่เคลื่อนไหว</b> ${S.mu}</li>
+ <li><b>การเก็บและตรวจเนื้อใน duodenum เป็นวิธีได้ larva ของ Strongyloides, egg ของ Clonorchis, Opisthorchis และ Fasciola และ parasite อื่นของ intestine เล็กเช่น Giardia, Cystoisospora และ Cryptosporidium</b> ${S.mu}</li>
+ <li>และวิธีเก็บ: <b>การส่องกล้อง หรือการใช้แคปซูลที่มีสายคือ Entero-Test</b> ${S.mu}</li>
+ <li>liver abscess: <b>รอย disease ที่เป็นหนองของ liver และช่องใต้กะบังลมอาจเกิดจาก Entamoeba histolytica ซึ่งคือ extraintestinal amebiasis และอาจเกิดโดยไม่มีประวัติ infection ใน intestine ที่มีอาการ</b> ${S.mu}</li>
+ <li>และเทคนิคที่สำคัญ: <b>ต้องเก็บจากขอบของ abscess ไม่ใช่จากใจกลางที่เนื้อตาย · ส่วนแรกที่ดูดออกมักเป็นสีขาวอมเหลืองและแทบไม่มี amoeba ส่วนหลังที่เป็นสีแดงมีโอกาสพบ organism มากกว่า และควรดูดอย่างน้อยสองส่วนแยกกัน</b> ${S.mu}</li></ul>
+ <h3>Sputum, urine and urogenital</h3><ul>
+ <li><b>parasite ของ intestine ที่อาจพบใน sputum คือ larva ของ Ascaris, Strongyloides และ hookworm, hooklet ของ cestode และ protozoa เช่น Entamoeba histolytica กับ Cryptosporidium</b> ${S.mu}</li>
+ <li><b>การตรวจ urine มีประโยชน์ใน diagnosis Schistosoma haematobium และ Trichomonas vaginalis</b> ${S.mu}</li>
+ <li>และรายละเอียดที่เพิ่มโอกาสพบ egg: <b>egg อาจติดอยู่ในเมือกหรือหนอง และมักพบในหยดสุดท้ายของ specimen มากกว่าส่วนแรก · การผลิต egg ของ Schistosoma ผันผวน จึงควรตรวจหลายวัน</b> ${S.mu}</li>
+ <li>และ<b>Trichomonas vaginalis อาจพบในตะกอน urine ของ patient ทั้งชายและหญิง</b> ${S.mu}</li></ul>
+ <h3>Blood films</h3><ul>
+ <li><b>diagnosis malaria, leishmaniasis, trypanosomiasis และ filariasis ส่วนใหญ่อาศัยการเก็บ blood ในเวลาที่เหมาะสมและการส่องฟิล์ม blood หนากับบางที่เตรียมและ stain อย่างถูกต้อง</b> ${S.mu}</li>
+ <li>ความเร่งด่วนของ malaria: <b>เพราะ malaria เป็นหนึ่งในไม่กี่ infection parasite ที่คุกคามชีวิตได้เฉียบพลัน ต้องเก็บ blood และส่องฟิล์มทันทีเมื่อสงสัย และห้องปฏิบัติการที่ให้บริการนี้ควรพร้อมทำตลอด 24 ชั่วโมงทุกวัน</b> ${S.mu}</li>
+ <li>และ<b>เพราะระดับ parasite ใน blood อาจต่ำหรือผันผวน แนะนำให้เก็บและตรวจฟิล์มซ้ำที่ 6, 12 และ 24 ชั่วโมงหลัง specimen แรก</b> ${S.mu}</li>
+ <li>เวลาที่ต้องจำสำหรับ filaria: <b>specimenblood เพื่อตรวจ microfilaria ที่ออกกลางคืนคือ Wuchereria bancrofti และ Brugia malayi ควรเก็บระหว่าง 22 นาฬิกาถึง 4 นาฬิกา · ส่วน Loa loa ซึ่งออกกลางวันเก็บราวเที่ยง</b> ${S.mu}</li>
+ <li>และของ trypanosome: <b>trypomastigote ของ African trypanosomiasis แสดงได้ดีกว่าใน cerebrospinal fluid มากกว่าใน blood หลังผ่านไปหลายเดือนถึงหนึ่งปี</b> ${S.mu}</li>
+ <li>สองชนิดของฟิล์ม: <b>ในฟิล์มบาง blood ถูกเกลี่ยเป็นชั้นบางชั้นเดียว และเม็ด blood แดงยังสมบูรณ์หลังตรึงและ stain · ในฟิล์มหนา เม็ด blood แดงถูกสลายก่อน stain จึงเห็นเพียงเม็ด blood ขาว เกล็ด blood และ parasite</b> ${S.mu}</li>
+ <li>การแลกกัน: <b>ฟิล์มหนาให้ตรวจ blood ปริมาณมากกว่า จึงเพิ่มโอกาสพบ infection ที่มี organism น้อย แต่การบิดเบี้ยวของ parasite ที่มากขึ้นทำให้ระบุ species จากฟิล์มหนาได้ drug กเป็นพิเศษ</b> ${S.mu}</li>
+ <li>stain: <b>การ stain ที่เชื่อถือได้ที่สุดใช้ Giemsa ที่ buffer ไว้ที่ pH 7.0 ถึง 7.2</b> ${S.mu}</li>
+ <li>และข้อยกเว้นที่ต้องรู้: <b>Giemsa มีประโยชน์มากกับ protozoa คือ malaria และ trypanosome แต่ sheath ของ microfilaria อาจไม่ติด Giemsa เสมอไป จึงอาจต้องใช้สีที่อาศัย hematoxylin</b> ${S.mu}</li>
+ <li>วิธีเข้มข้นทางเลือก: <b>microhematocrit centrifugation, การตรวจ buffy coat, การปั่นสามครั้งสำหรับ trypanosome จำนวนน้อย และ membrane filtration สำหรับ microfilaria</b> ${S.mu}</li></ul>
+ <h3>Tissue and cerebrospinal fluid</h3><ul>
+ <li><b>smear และส่วนเข้มข้นของ cerebrospinal fluid จำเป็นต่อการตรวจ trophozoite ของ Naegleria fowleri, trypanosome และ larva ของ Angiostrongylus cantonensis ใน central nervous system</b> ${S.mu}</li>
+ <li>และความเร่งด่วน: <b>ต้องตรวจ cerebrospinal fluid ทันที เพราะ trophozoite ไม่เสถียรมากในกรณี trypanosome หรือมักหดกลมและหยุดเคลื่อนไหวในกรณี Naegleria fowleri</b> ${S.mu}</li>
+ <li><b>การตรวจ impression smear ของ lymph node, liver biopsy, spleen หรือ bone marrow ที่ stain Giemsa มีประโยชน์มากในการตรวจ parasite ใน cell เช่น Leishmania และ Toxoplasma gondii</b> ${S.mu}</li>
+ <li>และ<b>saline mount ของการตัด surface skin บาง ๆ มีประโยชน์มากในการตรวจ microfilaria ของ Onchocerca volvulus</b> ${S.mu}</li>
+ <li>sputum: <b>บ่งชี้เมื่อสงสัย pulmonary paragonimiasis หรือ abscess จาก Entamoeba histolytica · และอาจพบ larva ของ Strongyloides ใน sputum ใน hyperinfection syndrome</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"para-drugs",k:"d",t:"Why antiparasitic drugs are hard",mm:"Antiparasitic agents",leg:[],
+draw:()=>tbl(["Class","Agents","Mechanism"],[
+ ["Heavy metals","melarsoprol · sodium stibogluconate · meglumine antimonate","คิดว่าออกซิไดซ์หมู่ sulfhydryl ของ enzyme ที่เป็นตัวเร่งสำคัญในการเผาผลาญ carbohydrate · melarsoprol ยับยั้ง pyruvate kinase ของ parasite จึงลด ATP, pyruvate และ phosphoenolpyruvate และยับยั้ง sn-glycerol-3-phosphate oxidase"],
+ ["Nitroimidazoles","metronidazole · benznidazole · tinidazole","กลไกยังไม่ชัด · มีการเสนอว่ายับยั้งการสร้าง DNA กับ RNA, ยับยั้งการเผาผลาญ glucose และรบกวนการทำงานของ mitochondria · metronidazole จับ guanine กับ cytosine ของ parasite จึงทำให้เสียโครงสร้างเกลียวและสาย DNA ขาด"],
+ ["Benzimidazoles","mebendazole · flubendazole · thiabendazole · triclabendazole · albendazole","สามกลไกที่เสนอคือยับยั้ง fumarate reductase, ยับยั้งการขนส่ง glucose จึงทำให้ glycogen หมด ATP หยุดสร้างและเกิดอัมพาตหรือตาย และรบกวนการทำงานของ microtubule"],
+ ["Ivermectin","ivermectin","ปฏิกิริ drug กับ tubulin ที่จำเพาะต่อ parasite · ใช้ใน filarial infection, strongyloidiasis, ascariasis และ scabies"],
+ ["Pyrazinoisoquinoline","praziquantel","เป็น calcium agonist · เป็น anthelmintic ที่ออกฤทธิ์กว้างต่อ cestode และ trematode"],
+ ["Artemisinins","artemisinin · artemether · artesunate","ใช้ใน malaria"]]),
+notes:()=>`<h3>The core difficulty</h3><ul>
+ <li><b>drug ต้าน infection ที่ได้ผลดีมากกับ bacteria มีน้อยตัวที่ได้ผลกับ parasite · แพทย์ยังต้องพึ่ง drug ต้าน parasite จากยุคก่อนมี drug ปฏิชีวนะในหลายกรณี</b> ${S.mu}</li>
+ <li>และ<b>drug เหล่านั้นยังได้ผลจำกัดและค่อนข้างมี toxicity · หลายตัวต้องให้นานหรือให้ทางหลอด blood และอาจได้ผลเฉพาะบางภาวะ</b> ${S.mu}</li>
+ <li>เหตุผลที่แท้จริง: <b>ความ drug กของ treatmentdisease parasite ส่วนใหญ่มาจากการที่ parasite เป็น eukaryote จึงคล้าย host ที่เป็นคนมากกว่า bacteria ที่เป็น prokaryote ซึ่ง treat ได้สำเร็จกว่า</b> ${S.mu}</li>
+ <li>และสิ่งที่เพิ่มความ drug ก: <b>การดำเนิน disease ที่เรื้อรังและ drug วนาน, วงจรชีวิตที่ซับซ้อน และหลายระยะพัฒนาการของ parasite</b> ${S.mu}</li>
+ <li>ผลที่ตามมาทางเภสัชวิท drug: <b>drug ต้าน parasite หลายตัวออกฤทธิ์ต่อวิถีเช่นการสร้างกรดนิวคลิอิกและการเผาผลาญ carbohydrate หรือเป้าเช่นการทำงานของประสาทและกล้ามเนื้อ ซึ่ง parasite กับ host มีร่วมกัน</b> ${S.mu}</li>
+ <li>และสิ่งที่ทำให้ toxicity ต่างกันได้: <b>การที่ parasite รับ drug เข้ามากกว่า, การที่ parasite เปลี่ยนแปลง drug ทางเมแทบอลิซึม หรือความต่างของความไวที่ตำแหน่งที่ทำหน้าที่เทียบเท่ากันใน parasite กับ host</b> ${S.mu}</li></ul>
+ <h3>Four more problems in the places the diseases are</h3><ul>
+ <li><b>การมี infection หลายอย่างพร้อมกันและโอกาสติด organism ซ้ำที่สูง</b> ${S.mu}</li>
+ <li><b>การเข้าไม่ถึงการตรวจ diagnose</b> ${S.mu}</li>
+ <li><b>จำนวนผู้ที่ถูกกด immunity จากทุพโภชนาการและ infection HIV ที่มาก</b> ${S.mu}</li>
+ <li>และ<b>อิทธิพลท่วมท้นของความ drug กจนและสุขาภิบาลที่ไม่ดี ซึ่งเอื้อการแพร่ของ infection parasite หลายอย่าง</b> ${S.mu}</li>
+ <li>และราคา: <b>drug ต้าน parasite ส่วนใหญ่แพงเกินกว่าจะใช้อย่างกว้างขวางในประเทศที่ทรัพ drug กรน้อย</b> ${S.mu}</li>
+ <li>สิ่งที่ได้ผลจริงในระดับประชากร: <b>การให้ drug ขนาดใหญ่ปีละหนึ่งถึงสามครั้งในพื้นที่ประจำถิ่นลดการแพร่ ความเจ็บป่วยและการตายจากบาง infection ได้ คือ lymphatic filariasis, onchocerciasis, schistosomiasis และ nematode ใน intestine</b> ${S.mu}</li></ul>
+ <h3>The goal is not always cure</h3><ul>
+ <li><b>ในหลายกรณี drug และสูตรที่ใช้ใน disease parasite ถูกออกแบบเพียงเพื่อลดปริมาณ parasite หรือเพื่อกันภาวะแทรกซ้อนทั้งระบบของ infection เรื้อรัง หรือทั้งสองอย่าง</b> ${S.mu}</li>
+ <li>และกฎที่ตามมา: <b>เพราะ drug หลายตัวมี toxicity มาก ทุกกรณีต้องชั่งความจำเป็นของ treatment กับ toxicity ของ drug · การตัดสินใจไม่ treat อาจถูกต้อง โดยเฉพาะเมื่อ drug อาจก่อผลข้างเคียงรุนแรง</b> ${S.mu}</li>
+ <li>ในผู้ที่ immunocompromised: <b>การให้ drug ป้องกันเช่นที่ให้สำหรับ toxoplasmosis อาจกัน infection ได้ แต่เมื่อ infection ตั้งตัวแล้ว treatment ให้หายขาดอาจทำไม่ได้ และอาจต้องให้ drug กด disease ระยะ drug ว</b> ${S.mu}</li>
+ <li>และ<b>ในบาง disease เช่น cryptosporidiosis และ microsporidiosis ไม่มี treatment ที่ทำให้หายขาด จึงต้องระวังไม่ให้เกิด toxicity โดยไม่จำเป็นขณะให้การดูแลแบบประคับประคอง</b> ${S.mu}</li></ul>
+ <h3>Resistance</h3><ul>
+ <li><b>ความเข้าใจพื้นฐานระดับโมเลกุลและพันธุกรรมของการดื้อ drug ต้าน parasite ส่วนใหญ่ยังจำกัดมาก</b> ${S.mu}</li>
+ <li>แต่<b>มีการพบ molecular marker ของการดื้อ chloroquine, sulfadoxine-pyrimethamine และ atovaquone-proguanil ใน Plasmodium falciparum</b> ${S.mu}</li>
+ <li>กลไกที่ทราบ: <b>สำหรับ chloroquine และ sulfadoxine-pyrimethamine marker เป็น single nucleotide polymorphism ใน gene ที่เข้ารหัส vacuolar membrane transporter protein และ enzyme ในการสร้าง folate ตามลำดับ</b> ${S.mu}</li>
+ <li>นิ drug มที่ต้องจำ: <b>parasite ที่ดื้อทั้ง chloroquine และ sulfadoxine-pyrimethamine แล้วต่อมาดื้อ drug ตัวที่สามเรียกว่า multidrug resistant</b> ${S.mu}</li>
+ <li>และ<b>ผู้ติด organism Plasmodium ที่มีจำนวนสำเนาของ gene pfmdr1 เพิ่มขึ้น ซึ่งเข้ารหัสปั๊มขนส่ง ตอบสนองต่อ mefloquine, quinine, lumefantrine และสูตรที่มี artemisinin ลดลง</b> ${S.mu}</li>
+ <li>ยีนอีกตัว: <b>gene pfcrt หรือ chloroquine-resistant transporter สัมพันธ์กับการสูบ drug ออกใน parasite ที่เลี้ยงไว้ และพบ single nucleotide polymorphism ใน pfcrt ใน infection ที่กลับเป็นซ้ำหลัง treat ด้วย artemether-lumefantrine</b> ${S.mu}</li>
+ <li>และข้อที่เชื่อมสอง disease เข้าด้วยกัน: <b>การดื้อ atovaquone ของ Plasmodium falciparum อยู่ที่ locus เดียวกับที่กำหนดการดื้อ atovaquone ใน Pneumocystis jirovecii</b> ${S.mu}</li>
+ <li>การดื้อ drug ใน organism อื่น: <b>Trichomonas ต่อ metronidazole, Leishmania ต่อ pentavalent antimonial, African trypanosome ต่อ melarsoprol และ pentamidine และ schistosome ต่อ oxamniquine</b> ${S.mu}</li></ul>
+ <h3>What the drugs target</h3><ul>
+ <li><b>drug ต้าน protozoa โดยทั่วไปมุ่งไปที่ cell ที่เพิ่มจำนวนเร็ว อายุน้อยและกำลังโต</b> ${S.mu}</li>
+ <li>และ<b>ส่วนใหญ่มุ่งที่การสร้างกรดนิวคลิอิก การสร้างโปรตีน หรือวิถีเมแทบอลิซึมจำเพาะเช่นการเผาผลาญ folate</b> ${S.mu}</li>
+ <li>nitroimidazole: <b>เข้าสู่ tissue ของร่างกายได้ดีเยี่ยม จึงได้ผลเป็นพิเศษใน treatment amebiasis ที่แพร่กระจาย</b> ${S.mu}</li>
+ <li>และข้อบ่งใช้: <b>metronidazole เป็น drug ที่เลือกสำหรับ trichomoniasis และได้ผลใน treatment giardiasis · benznidazole ใช้ treat Chagas disease ระยะเฉียบพลันและอาจมีประโยชน์ใน disease เรื้อรังด้วย</b> ${S.mu}</li>
+ <li>benzimidazole: <b>โครงสร้างพื้นฐานคือวง imidazole ต่อกับวง benzene</b> ${S.mu}</li>
+ <li>และกลไกที่สำคัญที่สุด: <b>benzimidazole ขัดขวางการประกอบ tubulin dimer เป็น tubulin polymer ซึ่งเลียนแบบ colchicine · เพราะ tubulin สำคัญต่อการเคลื่อนที่ของ parasite drug ที่จับ tubulin ของมันจึงคิดว่าออกฤทธิ์ต่อ nematode ด้วยการลดหรือกำจัดการเคลื่อนที่</b> ${S.mu}</li></ul>`});
+
+atlasFinish();
+</script>
+<script src="../atlas/render.js"></script>
+</body>
+</html>

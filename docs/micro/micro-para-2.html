@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#0B0D11"><link rel="apple-touch-icon" href="../icons/icon-180.png">
+<script src="../app.js" defer></script>
+<title>Intestinal and urogenital protozoa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../design/sb.css">
+<link rel="stylesheet" href="../atlas/atlas.css">
+<link rel="stylesheet" href="../atlas/micro.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="sb-hero">
+    <div class="sb-eyebrow">Microbiology · Parasitology</div>
+    <h1>Intestinal and urogenital protozoa</h1>
+    <p class="sb-lede">protozoa ที่เข้าทางปากแล้วอยู่ในลำไส้ กับตัวเดียวที่เข้าทางเพศสัมพันธ์ · Entamoeba, Giardia, Trichomonas, Neobalantidium และกลุ่ม coccidia · อ่านจาก Murray บท 72</p>
+    <div class="sb-sources"><span class="sb-src"><i class="murray">Mu</i>Murray Medical Microbiology 9e · Ch 72 Intestinal and Urogenital Protozoa</span></div>
+    <div class="pstats" id="pstats"></div>
+  </header>
+  <div class="mbar"><button class="ar" type="button" id="mprev" aria-label="Previous topic">‹</button><button class="open" type="button" id="mopen" aria-label="Open contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><small id="mgrp"></small><b id="mtop"></b></span></button><button class="ar" type="button" id="mnext" aria-label="Next topic">›</button></div>
+  <div class="shell">
+  <aside class="side toc" id="side" aria-label="Contents"></aside>
+  <main><div id="flow"></div><nav class="steps" id="steps" aria-label="Chapters"></nav></main>
+  </div>
+</div>
+<div class="drawer" id="drawer" hidden><div class="pane toc" id="dpane" role="dialog" aria-modal="true" aria-label="Contents"></div><div class="dim" id="ddim"></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><div class="bar"><b id="lbt"></b><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="lbx" aria-label="Close">✕</button></div><div class="sc" id="lbsc"><img id="lbi" alt=""></div></div>
+<script>const ATLAS={"id": "micro-para-2", "kind": "patho", "sys": "Microbiology", "root": "Microbiology", "mmh": "map", "mapT": "Topic map", "leg": false, "drugs": false};</script>
+<script src="../atlas/core.js"></script>
+<script>
+/* ---------------------------------------------------------------------
+   Microbiology drawing helpers.
+   Everything here draws the real thing: membranes have leaflets, walls are
+   woven, cytoplasm has grain. Nothing here draws a captioned box.
+   --------------------------------------------------------------------- */
+
+/* deterministic pseudo-random — same picture on every reload */
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+
+/* closed seeded wobble — periodic over 2π so blobs always shut cleanly */
+function mwobC(seed, amp = 1) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28];
+  return a => amp * (Math.sin(a * 3 + p[0]) * .55 + Math.sin(a * 5 + p[1]) * .3 + Math.sin(a * 7 + p[2]) * .15);
+}
+
+/* open seeded wobble for baselines */
+function mwob(seed, amp = 1) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28];
+  return t => amp * (Math.sin(t / 47 + p[0]) * .6 + Math.sin(t / 23 + p[1]) * .28 + Math.sin(t / 11 + p[2]) * .12);
+}
+
+/* an organic cell outline — never a perfect ellipse */
+function mblob(cx, cy, rx, ry, seed, wob = .055, n = 72) {
+  const w = mwobC(seed); let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 + w(a) * wob;
+    d += (i ? "L" : "M") + (cx + Math.cos(a) * rx * k).toFixed(1) + "," + (cy + Math.sin(a) * ry * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* a rod with rounded caps and a living outline */
+function mrod(cx, cy, len, rad, seed, wob = .05, n = 76) {
+  const w = mwobC(seed), h = Math.max(0, len / 2 - rad); let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 + w(a) * wob;
+    const x = Math.cos(a), y = Math.sin(a);
+    d += (i ? "L" : "M") + (cx + x * rad * k + (x > 0 ? h : -h)).toFixed(1) + "," + (cy + y * rad * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* grain: the texture that stops a fill looking like plastic */
+function mgrain(x, y, w, h, n, seed, cls = "m-gr", rad = .8) {
+  const q = rng(seed); let b = "";
+  for (let i = 0; i < n; i++)
+    b += `<circle class="${cls}" cx="${(x + q() * w).toFixed(1)}" cy="${(y + q() * h).toFixed(1)}" r="${(rad * (.45 + q())).toFixed(2)}"/>`;
+  return b;
+}
+
+/* grain clipped to a path — for cytoplasm inside a cell */
+function mgrainIn(id, path, x, y, w, h, n, seed, cls = "m-gr", rad = .8) {
+  return `<clipPath id="${id}"><path d="${path}"/></clipPath>`
+    + `<g clip-path="url(#${id})">${mgrain(x, y, w, h, n, seed, cls, rad)}</g>`;
+}
+
+/* ---------------------------------------------------------------------
+   Phospholipid bilayer along a baseline yf(x).
+   up/down decide which leaflet the tails point from; this is drawn as
+   heads and tails, never as a coloured band.
+   --------------------------------------------------------------------- */
+function mbil(x0, x1, yf, o = {}) {
+  const h = o.h || 15, step = o.step || 8.2, hr = o.hr || 3.05,
+    core = o.core || "m-core", head = o.head || "m-head", tail = o.tail || "m-tail";
+  const N = Math.max(2, Math.round((x1 - x0) / step));
+  let top = "", bot = "";
+  for (let i = 0; i <= N; i++) { const x = x0 + (x1 - x0) * i / N, y = yf(x); top += (i ? "L" : "M") + x.toFixed(1) + "," + (y - h / 2).toFixed(1); }
+  for (let i = N; i >= 0; i--) { const x = x0 + (x1 - x0) * i / N, y = yf(x); bot += "L" + x.toFixed(1) + "," + (y + h / 2).toFixed(1); }
+  let b = `<path class="${core}" d="${top + bot}Z"/>`;
+  for (let x = x0 + step / 2; x < x1; x += step) {
+    const y = yf(x), ty = y - h / 2 + hr * .92, by = y + h / 2 - hr * .92;
+    b += `<circle class="${head}" cx="${x.toFixed(1)}" cy="${ty.toFixed(1)}" r="${hr}"/>`
+      + `<circle class="${head}" cx="${x.toFixed(1)}" cy="${by.toFixed(1)}" r="${hr}"/>`;
+    const inT = ty + hr * .8, inB = by - hr * .8, mid = (inT + inB) / 2;
+    b += `<path class="${tail}" d="M${(x - 1.15).toFixed(1)},${inT.toFixed(1)} Q${(x - 2.1).toFixed(1)},${mid.toFixed(1)} ${(x - 1.15).toFixed(1)},${(mid - .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x + 1.15).toFixed(1)},${inT.toFixed(1)} Q${(x + 2.1).toFixed(1)},${mid.toFixed(1)} ${(x + 1.15).toFixed(1)},${(mid - .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x - 1.15).toFixed(1)},${inB.toFixed(1)} Q${(x - 2.1).toFixed(1)},${mid.toFixed(1)} ${(x - 1.15).toFixed(1)},${(mid + .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x + 1.15).toFixed(1)},${inB.toFixed(1)} Q${(x + 2.1).toFixed(1)},${mid.toFixed(1)} ${(x + 1.15).toFixed(1)},${(mid + .6).toFixed(1)}"/>`;
+  }
+  return b;
+}
+
+/* ---------------------------------------------------------------------
+   Woven peptidoglycan: glycan strands running across, peptide bridges
+   linking them. rows = how many layers thick.
+   --------------------------------------------------------------------- */
+function mpgl(x0, x1, yf, rows, gap, seed, o = {}) {
+  const w = mwob(seed, o.amp === undefined ? 1.6 : o.amp), q = rng(seed + 11);
+  const strand = (y0, cls) => {
+    let d = ""; for (let x = x0; x <= x1; x += 6) d += (x === x0 ? "M" : "L") + x.toFixed(1) + "," + (yf(x) + y0 + w(x)).toFixed(1);
+    return `<path class="${cls}" d="${d}"/>`;
+  };
+  let b = "";
+  for (let r = 0; r < rows; r++) {
+    const y0 = r * gap;
+    b += strand(y0, r % 2 ? "m-gly2" : "m-gly");
+    if (r < rows - 1) for (let x = x0 + 7 + q() * 9; x < x1 - 5; x += 15 + q() * 11) {
+      const ya = yf(x) + y0 + w(x), yb = yf(x) + y0 + gap + w(x);
+      const dx = (q() - .5) * 5;
+      b += `<path class="m-pep" d="M${x.toFixed(1)},${ya.toFixed(1)} L${(x + dx).toFixed(1)},${yb.toFixed(1)}"/>`;
+    }
+  }
+  return b;
+}
+
+/* teichoic acid: a beaded strand threading out through the wall */
+function mteic(x, yTop, yBot, seed, beads) {
+  const q = rng(seed); let d = `M${x},${yBot}`, b = "";
+  const n = beads || Math.max(3, Math.round((yBot - yTop) / 9));
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, y = yBot + (yTop - yBot) * t, xx = x + Math.sin(t * 7 + q() * 2) * 2.4;
+    d += ` L${xx.toFixed(1)},${y.toFixed(1)}`;
+    b += `<circle class="m-teicb" cx="${xx.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5"/>`;
+  }
+  return `<path class="m-teic" d="${d}"/>` + b;
+}
+
+/* LPS: core sugars then a waving O-antigen chain of beads */
+function mlps(x, y, seed, len) {
+  const q = rng(seed); let d = `M${x},${y}`, b = "";
+  const n = len || 7;
+  for (let i = 1; i <= n; i++) {
+    const yy = y - i * 6.4, xx = x + Math.sin(i * .9 + q() * 3) * 3.6;
+    d += ` L${xx.toFixed(1)},${yy.toFixed(1)}`;
+    b += `<circle class="${i <= 2 ? "m-oantib" : "m-oantib"}" cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="${i <= 2 ? 2.1 : 1.6}"/>`;
+  }
+  return `<path class="m-oanti" d="${d}"/>` + b;
+}
+
+/* mycolic acids: very long tails packed shoulder to shoulder */
+function mmyco(x0, x1, yBase, hgt, seed, step) {
+  const q = rng(seed); let b = "";
+  for (let x = x0; x < x1; x += (step || 5.2)) {
+    const k = .8 + q() * .4, h = hgt * k, bend = (q() - .5) * 4;
+    b += `<path class="m-myco" d="M${x.toFixed(1)},${yBase} C${(x + bend).toFixed(1)},${(yBase - h * .45).toFixed(1)} ${(x - bend).toFixed(1)},${(yBase - h * .7).toFixed(1)} ${(x + bend * .6).toFixed(1)},${(yBase - h).toFixed(1)}"/>`;
+  }
+  return b;
+}
+
+/* a label on a thin leader line with a dot at the thing it names */
+function mlead(px, py, tx, ty, s, o = {}) {
+  if (!ST.labels) return "";
+  const a = o.a || (tx < px ? "end" : "start");
+  return `<path class="m-lead" d="M${px},${py} L${tx},${ty}"/>`
+    + `<circle class="m-dot" cx="${px}" cy="${py}" r="1.9"/>`
+    + T(tx + (a === "end" ? -5 : 5), ty + 4, s, { a, c: o.c || "s" });
+}
+
+/* plain label, respecting the Labels toggle */
+const mL = (x, y, s, o) => ST.labels ? T(x, y, s, o) : "";
+
+/* a leader line carrying two short lines of text — long labels never fit */
+function mlead2(px, py, tx, ty, lines, o = {}) {
+  if (!ST.labels) return "";
+  const a = o.a || (tx < px ? "end" : "start"), dx = a === "end" ? -5 : 5;
+  let b = `<path class="m-lead" d="M${px},${py} L${tx},${ty}"/>`
+    + `<circle class="m-dot" cx="${px}" cy="${py}" r="1.9"/>`;
+  lines.forEach((l, i) => { b += T(tx + dx, ty + 4 + i * 15, l, { a, c: i ? "s m" : (o.c || "bh") }) });
+  return b;
+}
+
+/* a closed, lobed loop — what a relaxed circular chromosome actually looks like */
+function mloop(cx, cy, R, seed, lob = .3, n = 220, sq = .8) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28]; let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2;
+    const k = 1 + lob * (Math.sin(a * 3 + p[0]) * .5 + Math.sin(a * 5 + p[1]) * .32 + Math.sin(a * 8 + p[2]) * .18);
+    d += (i ? "L" : "M") + (cx + Math.cos(a) * R * k).toFixed(1) + "," + (cy + Math.sin(a) * R * sq * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* a tailed phage, drawn with its facets, striated sheath and fibres */
+function mphage(cx, cy, s = 1) {
+  const R = 44 * s, hy = cy - 4 * s; let b = "";
+  const V = [...Array(6)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + Math.cos(a) * R, hy + Math.sin(a) * R] });
+  b += `<path class="m-head" d="M${V.map(v => v[0].toFixed(1) + "," + v[1].toFixed(1)).join(" L")}Z"/>`;
+  [0, 2, 4].forEach(i => { b += `<path class="m-face" d="M${cx},${hy} L${V[i][0].toFixed(1)},${V[i][1].toFixed(1)}"/>` });
+  /* the genome, coiled inside the head */
+  b += `<path class="m-pdna" d="${mloop(cx, hy, R * .42, 9, .34, 120, .9)}"/>`;
+  const ty = hy + R, L = 52 * s, w = 9 * s;
+  b += `<rect class="m-tail" x="${cx - w - 3}" y="${ty - 2}" width="${(w + 3) * 2}" height="${6 * s}" rx="2"/>`
+    + `<rect class="m-tail" x="${cx - w}" y="${ty + 5 * s}" width="${w * 2}" height="${L}" rx="2"/>`;
+  for (let i = 1; i * 7 * s < L; i++) b += `<path class="m-face" d="M${cx - w},${(ty + 5 * s + i * 7 * s).toFixed(1)} L${cx + w},${(ty + 5 * s + i * 7 * s).toFixed(1)}"/>`;
+  const by = ty + 5 * s + L;
+  b += `<rect class="m-tail" x="${cx - w - 6}" y="${by}" width="${(w + 6) * 2}" height="${6 * s}" rx="3"/>`;
+  [-1, 1].forEach(sg => {
+    b += `<path class="m-fib" d="M${cx + sg * (w + 4)},${by + 6 * s} q${sg * 12 * s},${10 * s} ${sg * 8 * s},${24 * s}"/>`
+      + `<path class="m-fib" d="M${cx + sg * (w + 1)},${by + 6 * s} q${sg * 20 * s},${6 * s} ${sg * 24 * s},${18 * s}"/>`;
+  });
+  return b;
+}
+
+/* ---------------------------------------------------------------------
+   A skin cross-section. Layers are drawn with their own texture — corneum
+   flakes, granular cells, collagen bundles, fat lobules — so a lesion can
+   be placed at the depth it actually occupies.
+   Returns {y:{corn,gran,spin,basal,derm,subq,fasc,musc,bot}} for callers.
+   --------------------------------------------------------------------- */
+function mskin(x0, x1, y0, o = {}) {
+  const sc = o.scale || 1, w = x1 - x0;
+  const y = { top: y0, corn: y0 + 14 * sc, gran: y0 + 24 * sc, spin: y0 + 52 * sc, derm: y0 + 128 * sc, subq: y0 + 182 * sc, fasc: y0 + 194 * sc, bot: y0 + 230 * sc };
+  const wv = mwob(o.seed || 3, 2.4), q = rng((o.seed || 3) + 31);
+  const band = (a, b, cls) => {
+    let d = `M${x0},${a(x0)}`; for (let x = x0; x <= x1; x += 6) d += `L${x.toFixed(1)},${a(x).toFixed(1)}`;
+    for (let x = x1; x >= x0; x -= 6) d += `L${x.toFixed(1)},${b(x).toFixed(1)}`;
+    return `<path class="${cls}" d="${d}Z"/>`;
+  };
+  const f = v => x => v + wv(x);
+  let b = band(f(y.top), f(y.corn), "m-corn") + band(f(y.corn), f(y.gran), "m-gran")
+    + band(f(y.gran), f(y.spin), "m-spin") + band(f(y.spin), f(y.derm), "m-derm")
+    + band(f(y.derm), f(y.subq), "m-subq") + band(f(y.subq), f(y.fasc), "m-fasc")
+    + band(f(y.fasc), f(y.bot), "m-musc");
+  /* corneum: flattened, overlapping squames */
+  for (let x = x0 + 4; x < x1; x += 13) {
+    const yy = y.top + wv(x) + 4 + (q() * 5);
+    b += `<path class="m-kera" d="M${x.toFixed(1)},${yy.toFixed(1)} q${6},${-1.6} ${12},0"/>`;
+  }
+  /* granular + spinous: polygonal keratinocytes, flatter nearer the surface */
+  for (let yy = y.corn + 5; yy < y.spin - 2; yy += 9)
+    for (let x = x0 + 6 + (yy % 2 ? 6 : 0); x < x1 - 4; x += 15)
+      b += `<path class="m-kcell" d="${mblob(x, yy + wv(x), 7, 3.6, Math.round(x + yy), .12, 14)}"/>`;
+  /* dermis: collagen bundles running with the surface */
+  for (let i = 0; i < 26; i++) {
+    const yy = y.spin + 6 + q() * (y.derm - y.spin - 10), x = x0 + q() * (w - 60), L = 30 + q() * 60;
+    b += `<path class="m-coll" d="M${x.toFixed(1)},${(yy + wv(x)).toFixed(1)} q${(L / 2).toFixed(0)},${(q() * 7 - 3.5).toFixed(1)} ${L.toFixed(0)},0"/>`;
+  }
+  /* subcutis: fat lobules */
+  for (let x = x0 + 14; x < x1 - 8; x += 29)
+    b += `<path class="m-fat" d="${mblob(x, (y.derm + y.subq) / 2 + wv(x), 14, 11, Math.round(x), .1, 20)}"/>`;
+  return { b, y, wv };
+}
+
+/* a hair follicle sunk into the dermis, with its shaft */
+function mfoll(x, y, depth, wv, o = {}) {
+  const w = o.w || 9, bulb = o.bulb || 13;
+  let b = `<path class="m-foll" d="M${x - w},${(y.top + wv(x)).toFixed(1)} L${x - w},${y.derm - bulb} q0,${bulb} ${w},${bulb} q${w},0 ${w},${-bulb} L${x + w},${(y.top + wv(x)).toFixed(1)} Z"/>`;
+  if (o.hair !== false) b += `<path class="m-hair" d="M${x},${y.derm - 6} L${x},${y.top + wv(x) - (o.out || 16)}"/>`;
+  return b;
+}
+
+/* a blood agar plate seen from above, with one hemolysis pattern per sector */
+function magar(cx, cy, R, sectors, seed = 5) {
+  const q = rng(seed);
+  let b = `<circle class="m-agar" cx="${cx}" cy="${cy}" r="${R}"/>`;
+  sectors.forEach(([cls, ang], i) => {
+    const a0 = ang - Math.PI * 2 / sectors.length / 2, a1 = ang + Math.PI * 2 / sectors.length / 2;
+    const px = cx + Math.cos(ang) * R * .52, py = cy + Math.sin(ang) * R * .52;
+    for (let k = 0; k < 5; k++) {
+      const aa = a0 + (a1 - a0) * (.2 + q() * .6), rr = R * (.3 + q() * .45);
+      const x = cx + Math.cos(aa) * rr, y = cy + Math.sin(aa) * rr;
+      if (cls) b += `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(cls === "m-beta" ? 11 : 8).toFixed(1)}"/>`;
+      b += `<circle class="m-col" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.6 + q()).toFixed(1)}"/>`;
+    }
+  });
+  return b;
+}
+
+/* a pair of kidney-bean diplococci, flat faces together — the Neisseria look */
+function mdiplo(cx, cy, r, seed, rot = 0, cls = "m-body2") {
+  let out = "";
+  [-1, 1].forEach((sg, i) => {
+    const w = mwobC(seed + i * 7); let d = "";
+    for (let k = 0; k <= 56; k++) {
+      const a = k / 56 * Math.PI * 2, c = Math.cos(a);
+      /* flatten, then dish in, the face that meets the partner */
+      const flat = 1 - .34 * Math.max(0, sg * c) - .12 * Math.pow(Math.max(0, sg * c), 3);
+      const rr = r * flat * (1 + w(a) * .05);
+      d += (k ? "L" : "M") + (cx + sg * r * .96 + Math.cos(a) * rr).toFixed(1) + "," + (cy + Math.sin(a) * rr * 1.04).toFixed(1);
+    }
+    out += `<path class="${cls}" d="${d}Z"/>`
+      + `<ellipse class="m-in" cx="${(cx + sg * r * 1.05).toFixed(1)}" cy="${(cy + r * .16).toFixed(1)}" rx="${(r * .5).toFixed(1)}" ry="${(r * .54).toFixed(1)}"/>`
+      + `<ellipse class="m-hi" cx="${(cx + sg * r * 1.18).toFixed(1)}" cy="${(cy - r * .36).toFixed(1)}" rx="${(r * .24).toFixed(1)}" ry="${(r * .2).toFixed(1)}"/>`;
+  });
+  return rot ? `<g transform="rotate(${rot} ${cx} ${cy})">${out}</g>` : out;
+}
+
+/* a neutrophil: multilobed nucleus, granular cytoplasm */
+function mpmn(cx, cy, r, seed) {
+  const q = rng(seed);
+  const body = mblob(cx, cy, r, r * .92, seed, .07);
+  let b = `<path class="m-body" style="fill:color-mix(in srgb,#8d8578 9%,var(--sb-surface));stroke:color-mix(in srgb,var(--sb-ink) 26%,var(--sb-surface));stroke-width:1.6" d="${body}"/>`
+    + mgrainIn("pmn" + seed, body, cx - r, cy - r, r * 2, r * 2, 120, seed + 3, "m-gr", .9);
+  /* three or four lobes on a ring, joined by thin bridges */
+  const n = 3 + Math.round(q()), pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + q() * .6, rr = r * (.4 + q() * .12);
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .9]);
+  }
+  pts.forEach(([x, y], i) => {
+    const [x2, y2] = pts[(i + 1) % n];
+    b += `<path class="m-cap" style="stroke-dasharray:none;stroke-width:5;stroke:color-mix(in srgb,#6B4FC8 34%,var(--sb-surface));fill:none" d="M${x.toFixed(1)},${y.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}"/>`;
+  });
+  pts.forEach(([x, y], i) => {
+    b += `<path class="m-cap" style="stroke-dasharray:none;fill:color-mix(in srgb,#6B4FC8 22%,var(--sb-surface));stroke:color-mix(in srgb,#6B4FC8 46%,var(--sb-surface));stroke-width:1.3" d="${mblob(x, y, r * .3, r * .26, seed + i * 5, .16)}"/>`;
+  });
+  return b;
+}
+
+Object.assign(S,{mu:'<b class="sbb murray">Mu</b>'});
+Object.assign(GN,{a:"Amebae",b:"Metamonada",c:"Ciliophora",d:"Intestinal sporozoa"});
+
+/* ===================================================================
+ Intestinal and urogenital protozoa — Murray ch 72.
+ =================================================================== */
+
+SEC.push({id:"ameba-bio",k:"a",t:"Entamoeba histolytica",mm:"Entamoeba",leg:[],
+draw:()=>tbl(["","Entamoeba histolytica","Entamoeba coli"],[
+ ["Trophozoite size","12 ถึง 50 μm","20 ถึง 30 μm"],
+ ["Cyst size","10 ถึง 20 μm","10 ถึง 30 μm"],
+ ["Peripheral nuclear chromatin","เป็นวงละเอียดและกระจายสม่ำเสมอ","ห drug บและเป็นก้อน"],
+ ["Karyosome","อยู่กลางและคม","อยู่เยื้องศูนย์และห drug บ"],
+ ["Ingested erythrocytes","มี","ไม่มี"],
+ ["Number of nuclei in cyst","1 ถึง 4","1 ถึง 8"],
+ ["Chromatoidal bars","ปลายมน","ปลายแตกเป็นเสี้ยนและรุ่ย"]]),
+notes:()=>`<h3>Two stages only</h3><ul>
+ <li><b>amoeba เป็นจุลชีพ cell เดียวที่เรียบง่าย · วงจรชีวิตค่อนข้างง่ายและแบ่งเป็นสอง stage คือ trophozoite ซึ่งเป็น stage กิน food และเคลื่อนที่ได้ และ cyst ซึ่งเป็น stage สงบ ทนทานและก่อ infection</b> ${S.mu}</li>
+ <li>การเพิ่ม number: <b>ด้วย binary fission ของ trophozoite หรือด้วยการเกิด trophozoite หลายตัวภายใน cyst ที่มีหลาย nucleus ซึ่งโตเต็มที่แล้ว</b> ${S.mu}</li>
+ <li>สิ่งที่พบใน stool: <b>ใน stool ที่เพิ่งถ่ายจะเห็น trophozoite ที่เคลื่อนไหว ส่วนใน stool ที่เป็นก้อนมักเห็นแต่ cyst</b> ${S.mu}</li>
+ <li>และ amoeba ส่วนใหญ่ในคนเป็น commensal: <b>Entamoeba histolytica เป็น pathogen สำคัญของคน ส่วน Entamoeba polecki ก่อ disease ได้แต่แยกได้น้อยมาก</b> ${S.mu}</li>
+ <li>และกลุ่มที่อยู่อิสระ: <b>Naegleria, Balamuthia และ Acanthamoeba อยู่ในดินและในบ่อ water จืดอุ่นหรือสระว่าย water และเป็น opportunistic pathogen ที่ก่อ meningoencephalitis หรือ keratitis ได้</b> ${S.mu}</li>
+ <li>ข้อที่เปลี่ยนความเข้าใจเรื่องนี้: <b>ปัจจุบันทราบว่า amoeba ที่ระบุจากสัณฐานว่าเป็น Entamoeba histolytica จริง ๆ แล้วเป็นสี่ species ที่แยกจากกัน โดย species ที่ก่อ disease คือ Entamoeba histolytica และที่ไม่ก่อ disease คือ Entamoeba dispar, Entamoeba moshkovskii และ Entamoeba bangladeshi</b> ${S.mu}</li></ul>
+ <h3>How it destroys tissue</h3><ul>
+ <li><b>หลังถูกกิน cyst ผ่านกระเพาะ ซึ่งการสัมผัสกรดกระตุ้นการปล่อย trophozoite ที่ก่อ disease ใน duodenum</b> ${S.mu}</li>
+ <li>แล้ว<b>trophozoite แบ่งตัวและทำให้เกิด necrosis เฉพาะที่อย่างกว้างขวางใน intestine ใหญ่</b> ${S.mu}</li>
+ <li>เงื่อนไขที่จำเป็น: <b>การเกาะของ trophozoite กับ cell host ผ่าน galactose-inhibitable adherence protein จำเป็นต่อการสลาย cell และการเกิด necrosis</b> ${S.mu}</li>
+ <li>กลไกการตายของ cell: <b>การสลาย epithelium ของ colon, neutrophil, lymphocyte และ monocyte สัมพันธ์กับการเปลี่ยนความซึมผ่านของ membrane ของ cell host จนถึงตาย ซึ่งทำให้ calcium ใน cell เพิ่มขึ้นอย่างย้อนกลับไม่ได้</b> ${S.mu}</li>
+ <li>และ<b>การปล่อยสารพิษจาก neutrophil หลังมันถูกสลายอาจมีส่วนในการทำลาย tissue</b> ${S.mu}</li>
+ <li>ลักษณะทาง pathology ที่ต้องจำ: <b>แผลรูปขวดที่ mucosa ของ intestine ร่วมกับ inflammation, blood ออกและ infection bacteria ซ้อน</b> ${S.mu}</li>
+ <li>การลุกลาม: <b>อาจรุกล้ำเข้า mucosa ที่ลึกกว่าและลามเข้าช่องท้อง จึงกระทบอวัยวะอื่นตามมา โดยหลักคือ liver แต่ยังมี lung, brain และหัวใจ</b> ${S.mu}</li>
+ <li>และข้อที่อธิบายว่าทำไมมันอยู่ที่นั่น: <b>amoeba พบเฉพาะในที่ที่มีความดัน oxygen ต่ำ เพราะมันถูกฆ่าด้วยความเข้มข้นของ oxygen ปกติ</b> ${S.mu}</li></ul>
+ <h3>Epidemiology and disease</h3><ul>
+ <li><b>Entamoeba histolytica กระจายทั่วโลก โดยมีอุบัติการณ์สูงสุดในเขตร้อนและกึ่งเขตร้อน · ในบางพื้นที่ประชากรถึง 50% ติด organism โดย prevalence เฉลี่ย 10% ถึง 15% ส่วนในสหรัฐอยู่ที่ 4% ถึง 5%</b> ${S.mu}</li>
+ <li>แหล่ง spread ที่แท้จริง: <b>patient ปล่อยทั้ง trophozoite ที่ไม่ก่อ infection และ cyst ที่ก่อ infection ใน stool · trophozoite อยู่รอดในสิ่งแวดล้อมภายนอกหรือผ่านกระเพาะไม่ได้ ดังนั้นแหล่งปนเปื้อนหลักของ water และ food คือพาหะที่ไม่มี symptom ซึ่งปล่อย cyst</b> ${S.mu}</li>
+ <li>สถานที่ที่เป็นปัญหาเป็นพิเศษ: <b>โรงพ drug บาลจิตเวช, ค่ายทหารและค่ายผู้ลี้ภัย, เรือนจำ และสถานรับเลี้ยงเด็กที่แออัด</b> ${S.mu}</li>
+ <li>และพาหะเชิงกล: <b>แมลงวันและแมลงสาบเป็นพาหะเชิงกลของ cyst ได้ · water เสียที่มี cyst ปนเปื้อนระบบ water บ่อ water พุและพื้นที่เกษตรที่ใช้ของเสียจากคนเป็นปุ๋ย</b> ${S.mu}</li>
+ <li>และ<b>cyst spread ได้ทาง intercourse แบบ oral-anal · spread trophozoite โดยตรงใน intercourse ทำให้เกิด cutaneous amebiasis ได้</b> ${S.mu}</li>
+ <li>สามผลลัพธ์ของ infection: <b>ภาวะพาหะ, intestinal amebiasis หรือ extraintestinal amebiasis</b> ${S.mu}</li>
+ <li>intestinal amebiasis: <b>ปวดท้อง, ปวดบีบ และ colitis ที่มีถ่ายเหลว · ที่รุนแรงกว่ามี stool เป็น blood หลายครั้งต่อวัน</b> ${S.mu}</li>
+ <li>extraintestinal amebiasis: <b>มี symptom ทั้งระบบคือ fever, leukocytosis และหนาวสั่น · liver ถูกกระทบเป็นหลักเพราะ trophozoite ใน blood ถูกกำจัดขณะผ่านอวัยวะนี้</b> ${S.mu}</li>
+ <li>และ<b>การเกิด abscess พบบ่อย โดยกลีบขวาถูกกระทบมากที่สุด · มี symptom ปวดเหนือ liver ร่วมกับ hepatomegaly และกะบังลมถูกยกขึ้น</b> ${S.mu}</li></ul>
+ <h3>Diagnosis and treatment</h3><ul>
+ <li><b>การพบ trophozoite และ cyst ใน stool และ trophozoite ใน tissue diagnoseinfection amoeba ได้</b> ${S.mu}</li>
+ <li>แต่ต้องระวัง: <b>ต้องแยก amoeba เหล่านี้จาก amoeba ที่เป็น commensal และจาก polymorphonuclear leukocyte</b> ${S.mu}</li>
+ <li>เหตุที่การส่อง stool ไม่ไวโดยธรรมชาติ: <b>protozoa มักไม่กระจายสม่ำเสมอใน specimen และ parasite รวมตัวอยู่ที่แผลใน intestine และที่ขอบของ abscess ไม่ใช่ใน stool หรือที่ใจกลางที่เนื้อตายของ abscess</b> ${S.mu}</li>
+ <li>ดังนั้น<b>ต้องเก็บ stool หลาย specimen</b> ${S.mu}</li>
+ <li>serology: <b>patient hepatic amebiasis แทบทุกรายและ patientdisease ใน intestine มากกว่า 80% มีผล serology เป็นบวกเมื่อมาพบแพทย์</b> ${S.mu}</li>
+ <li>แต่<b>มันอาจมีประโยชน์น้อยในพื้นที่ประจำถิ่นซึ่ง prevalence ของผล serology ที่เป็นบวกสูงกว่า · และการตรวจ stool มักเป็นลบใน disease นอก intestine</b> ${S.mu}</li>
+ <li>วิธีใหม่: <b>การตรวจ antigen ใน stool, PCR และ DNA probe ที่แยกสายพันธุ์ก่อ disease ออกจาก Entamoeba dispar กับ Entamoeba moshkovskii ซึ่งมีขายแล้ว</b> ${S.mu}</li>
+ <li>treatment: <b>amebiasis เฉียบพลันรุนแรงใช้ metronidazole แล้วตามด้วย iodoquinol, diloxanide furoate หรือ paromomycin</b> ${S.mu}</li>
+ <li>และ<b>ภาวะพาหะกำจัดได้ด้วย iodoquinol, diloxanide furoate หรือ paromomycin</b> ${S.mu}</li>
+ <li>การควบคุม: <b>sanitation ที่เพียงพอ, การให้ความรู้เรื่องทาง spread, การเติม chlorine และการกรอง water</b> ${S.mu}</li>
+ <li>และคำแนะนำสำหรับผู้เดินทาง: <b>เลี่ยงการดื่ม water รวมถึง water แข็ง, เลี่ยงผลไม้ที่ไม่ปอกเปลือกและผักดิบ, ต้ม water และล้างผลไม้กับผักให้สะอาดก่อนกิน</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"giardia",k:"b",t:"Giardia duodenalis",mm:"Giardia",leg:[],
+notes:()=>`<h3>The organism</h3><ul>
+ <li><b>พบทั้งรูป cyst และ trophozoite ใน stool ของผู้ติด organism</b> ${S.mu}</li>
+ <li>สัณฐานของ trophozoite: <b>drug ว 9 ถึง 12 μm กว้าง 5 ถึง 15 μm มี flagella, มี nucleus สองอันที่มี karyosome ใหญ่อยู่กลาง, มี ventral sucking disk ขนาดใหญ่สำหรับเกาะ villi ของ intestine และมี parabasal body รูปรี drug วสองอันใต้ nucleus</b> ${S.mu}</li>
+ <li>และภาพจำที่ Murray ใช้: <b>สัณฐานทำให้ดูเหมือน trophozoite กำลังมองย้อนกลับมาที่ผู้ส่อง</b> ${S.mu}</li>
+ <li>cyst: <b>เล็กกว่า คือ drug ว 8 ถึง 12 μm กว้าง 7 ถึง 10 μm และมี nucleus กับ parabasal body</b> ${S.mu}</li></ul>
+ <h3>Infection</h3><ul>
+ <li><b>infection เริ่มจากการกิน cyst · ปริมาณต่ำสุดที่ก่อ infection ในคนประมาณ 10 ถึง 25 cyst</b> ${S.mu}</li>
+ <li>แล้ว<b>กรดในกระเพาะกระตุ้นการออกจาก cyst โดยปล่อย trophozoite ใน duodenum และ jejunum ซึ่งมันเพิ่ม number ด้วย binary fission</b> ${S.mu}</li>
+ <li>และ<b>trophozoite เกาะ villi ของ intestine ด้วย ventral sucking disk ที่เด่นชัด</b> ${S.mu}</li>
+ <li>สิ่งที่เห็นและไม่เห็น: <b>ปลาย villi อาจดูแบนลง และอาจเห็น inflammation ของ mucosa ร่วมกับ hyperplasia ของ lymphoid follicle แต่ไม่มี necrosis ของ tissue ที่ชัดเจน · และ spread ออกนอก gastrointestinal tract พบน้อยมาก</b> ${S.mu}</li></ul>
+ <h3>Where it is caught</h3><ul>
+ <li><b>Giardia กระจายทั่วโลก และมีการกระจายแบบป่าในลำธาร ทะเลสาบและแหล่งพักตากอากาศบนภูเขาหลายแห่ง ซึ่งคงอยู่ในสัตว์ที่เป็นแหล่งรังเช่น beaver และ muskrat</b> ${S.mu}</li>
+ <li>ทางได้รับ: <b>การดื่ม water ปนเปื้อนที่บำบัดไม่พอ, การกินผักหรือผลไม้ดิบที่ปนเปื้อน หรือ spread จากคนสู่คนทาง fecal-oral หรือ oral-anal</b> ${S.mu}</li>
+ <li>และข้อที่สำคัญที่สุดทางสาธารณสุข: <b>stage cyst ทนความเข้มข้นของ chlorine ที่ 1 ถึง 2 ส่วนในล้านส่วนซึ่งใช้ในโรงบำบัด water ส่วนใหญ่ · การบำบัด water ที่เพียงพอจึงต้องมีทั้งสารเคมีและการกรอง</b> ${S.mu}</li>
+ <li>ปัจจัยเสี่ยง: <b>sanitation ที่ไม่ดี, การเดินทางไปพื้นที่ประจำถิ่น, การดื่ม water ที่บำบัดไม่พอเช่นจากลำธารบนภูเขา, สถานรับเลี้ยงเด็ก และ intercourse แบบ oral-anal</b> ${S.mu}</li></ul>
+ <h3>The illness</h3><ul>
+ <li><b>infection อาจเป็นภาวะพาหะที่ไม่มี symptom ซึ่งพบราว 50% ของผู้ติด organism หรือเป็น disease ที่มี symptom ตั้งแต่ถ่ายเหลวอย่างอ่อนถึง malabsorption syndrome ที่รุนแรง</b> ${S.mu}</li>
+ <li>stage ฟักตัว: <b>1 ถึง 4 สัปดาห์ โดยเฉลี่ย 10 วัน</b> ${S.mu}</li>
+ <li>symptom: <b>เริ่มฉับพลัน มีถ่ายเหลวเป็น water ที่มีกลิ่นเหม็น, ปวดบีบท้อง, ท้องอืด และ steatorrhea</b> ${S.mu}</li>
+ <li>และข้อที่สอดคล้องกับการไม่ทำลาย tissue: <b>แทบไม่พบ blood และหนองใน stool</b> ${S.mu}</li>
+ <li>การหาย: <b>มักหายเองหลัง 10 ถึง 14 วัน แม้อาจเกิด disease เรื้อรังที่กลับเป็นซ้ำหลายครั้ง</b> ${S.mu}</li>
+ <li>และกลุ่มที่เป็นปัญหาเป็นพิเศษ: <b>ผู้ที่พร่อง immunoglobulin A และผู้ที่มี intestinal diverticula</b> ${S.mu}</li></ul>
+ <h3>Diagnosis and treatment</h3><ul>
+ <li>ข้อที่ต้องจำเวลาสั่งตรวจ: <b>การขับ Giardia เกิดเป็นช่วง โดยวันหนึ่งพบ organism มากและวันถัดไปพบน้อยหรือไม่พบเลย</b> ${S.mu}</li>
+ <li>ดังนั้น<b>แพทย์ไม่ควรยอมรับผล stool ลบครั้งเดียวว่าเป็นหลักฐานว่า patient ไม่มี parasite ใน intestine · ควรตรวจ stool วันละหนึ่ง specimen เป็นเวลาสามวัน</b> ${S.mu}</li>
+ <li>ถ้ายังเป็นลบแต่ยังสงสัยมาก: <b>เก็บเพิ่มด้วยการดูด duodenum, Entero-Test หรือ string test หรือการ biopsy intestine เล็กส่วนบน</b> ${S.mu}</li>
+ <li>การตรวจ antigen: <b>countercurrent immunoelectrophoresis, enzyme immunoassay, immunochromatographic assay และ immunofluorescent staining · sensitivity 88% ถึง 98% และ specificity 87% ถึง 100%</b> ${S.mu}</li>
+ <li>และข้อสรุปที่ชัด: <b>มีงานตีพิมพ์ number มากที่แสดงว่าวิธี immunoassay ไวกว่าการส่อง stool ตามปกติในการตรวจ Giardia</b> ${S.mu}</li>
+ <li>วิธีอณู: <b>multiplex nucleic acid amplification test panel ได้รับการรับรอง โดยมี sensitivity 98% ถึง 100% และ specificity 99%</b> ${S.mu}</li>
+ <li>treatment: <b>drug ที่เลือกคือ metronidazole หรือ nitazoxanide · alternative คือ furazolidone, tinidazole, paromomycin, albendazole และ quinacrine</b> ${S.mu}</li>
+ <li>และ<b>ต้องกำจัด organism ทั้งในพาหะที่ไม่มี symptom และใน patient</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"dient-trich",k:"b",t:"Dientamoeba fragilis and Trichomonas vaginalis",mm:"Dientamoeba · Trichomonas",leg:[],
+notes:()=>`<h3>Dientamoeba fragilis</h3><ul>
+ <li><b>เดิมถูกจัดเป็น amoeba แต่โครงสร้างภายในของ trophozoite เป็นแบบ Metamonada</b> ${S.mu}</li>
+ <li>และ<b>พบ stage cyst ในคนแล้ว แต่บทบาทของมันใน spread ยังไม่ชัด</b> ${S.mu}</li>
+ <li>สมมติฐาน spread ที่น่าสนใจ: <b>ผู้สังเกตบางคนเชื่อว่า organism ถูกพาจากคนสู่คนภายในเปลือกที่ปกป้องของ eggworm เช่น egg ของ Enterobius vermicularis ซึ่งคือ pinworm</b> ${S.mu}</li>
+ <li>และ<b>spread ทาง fecal-oral และ oral-anal เกิดขึ้นจริง</b> ${S.mu}</li>
+ <li>symptom: <b>ส่วนใหญ่ไม่มี symptom โดยตั้งรังที่ cecum และ colon ส่วนบน · บางรายมีปวดท้อง, ท้องอืด, ถ่ายเหลวเป็นช่วง, เบื่อ food และ water หนักลด</b> ${S.mu}</li>
+ <li>และ<b>ไม่มีหลักฐานการรุกล้ำ tissue แม้จะเกิดการระคายเคืองของ mucosa</b> ${S.mu}</li>
+ <li>สัณฐาน: <b>trophozoite เล็กคือ 5 ถึง 12 μm มี nucleus หนึ่งหรือสองอัน และ karyosome ที่อยู่กลางประกอบด้วยเม็ดแยกกันสี่ถึงหกเม็ด</b> ${S.mu}</li>
+ <li>และข้อที่ต้องรู้เวลาสั่งตรวจ: <b>การขับ parasite อาจผันผวนมากในแต่ละวัน จึงอาจต้องเก็บ stool หลาย specimen และการตรวจ stool หลังให้ drug ระบายอาจมีประโยชน์</b> ${S.mu}</li>
+ <li>treatment: <b>มีการใช้ drug หลายตัวโดยได้ผลต่างกันคือ doxycycline, iodoquinol, metronidazole, paromomycin และ secnidazole · แต่ยังไม่มีข้อสรุปว่าแนวทางใดดีที่สุด</b> ${S.mu}</li></ul>
+ <h3>Trichomonas vaginalis</h3><ul>
+ <li>ข้อที่ต้องแยกให้ชัด: <b>Trichomonas vaginalis ไม่ใช่ protozoa ของ intestine แต่เป็นสาเหตุของ infection ที่ urogenital tract</b> ${S.mu}</li>
+ <li>การเคลื่อนที่: <b>อาศัย cilia สี่เส้นและ undulating membrane สั้น</b> ${S.mu}</li>
+ <li>และข้อที่สำคัญที่สุด: <b>Trichomonas vaginalis อยู่ในรูป trophozoite เท่านั้น และพบใน urethra กับ vagina ของ women และใน urethra กับ prostate ของ men</b> ${S.mu}</li>
+ <li>spread: <b>ทั่วโลก โดยทางหลักคือ intercourse · บางครั้ง spread ทางของใช้เช่นของใช้ในห้อง water และเสื้อผ้า แม้จะถูกจำกัดด้วยความไม่ทนทานของ trophozoite</b> ${S.mu}</li>
+ <li>และ<b>infant อาจติด organism จากการผ่านช่องคลอดที่ติด organism ของ mother</b> ${S.mu}</li>
+ <li>prevalence ในประเทศพัฒนาแล้ว: <b>5% ถึง 20% ใน women และ 2% ถึง 10% ใน men</b> ${S.mu}</li>
+ <li>ใน women: <b>ส่วนใหญ่ไม่มี symptom หรือมีตกขาวเป็น water ปริมาณน้อย · vaginitis อาจเกิดร่วมกับ inflammation และการกร่อนของเยื่อบุที่กว้างขึ้น ซึ่งสัมพันธ์กับ symptom คัน แสบ และ urine เจ็บ</b> ${S.mu}</li>
+ <li>และผลต่อการตั้งครรภ์: <b>สัมพันธ์กับถุง water คร่ำแตกก่อนกำหนด, คลอดก่อนกำหนด, ผลการตั้งครรภ์ที่ไม่ดีอื่น และ infection ที่ปลายช่องคลอดหลังตัดมดลูก</b> ${S.mu}</li>
+ <li>ใน men: <b>ส่วนใหญ่เป็นพาหะที่ไม่มี symptom ซึ่งเป็นแหล่ง organism สำหรับ infection ใน women · บางครั้งมี urethritis, prostatitis และปัญหาอื่นของทางเดิน urine</b> ${S.mu}</li>
+ <li>และใน infant แรกเกิด: <b>มีรายงานว่า Trichomonas vaginalis เป็นสาเหตุของ pneumonia และ conjunctivitis ใน infant แรกเกิด</b> ${S.mu}</li>
+ <li>diagnosis: <b>การส่อง microscope ตกขาวจากช่องคลอดหรือ urethra หา trophozoite ที่เป็นลักษณะเฉพาะ เป็นวิธีที่เลือก · ดูได้ทั้ง smear ที่ stain Giemsa หรือ Papanicolaou และที่ไม่ stain</b> ${S.mu}</li>
+ <li>และ<b>ผลตรวจดีขึ้นได้ด้วย culture ซึ่งไว 93% หรือ monoclonal fluorescent antibody staining ซึ่งไว 86% · และมี nucleic acid probe assay ขายแล้ว</b> ${S.mu}</li>
+ <li>treatment: <b>drug ที่เลือกคือ metronidazole · ต้อง treat คู่นอนทั้งชายและหญิงเพื่อกัน infection ซ้ำ</b> ${S.mu}</li>
+ <li>และ<b>มีรายงานการดื้อ metronidazole ซึ่งอาจต้อง treat ซ้ำด้วยขนาดสูงขึ้น · tinidazole ได้รับการรับรองและใช้เป็น drug ลำดับแรกหรือในรายที่ดื้อได้</b> ${S.mu}</li>
+ <li>และข้อสำคัญในการกำจัด disease: <b>การกำจัดการเป็นพาหะใน men เป็นสิ่งชี้ขาด</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"balantidium",k:"c",t:"Neobalantidium coli",mm:"Neobalantidium",leg:[],
+notes:()=>`<h3>The only ciliate that infects us</h3><ul>
+ <li><b>Neobalantidium coli เป็น parasite ใน Ciliophora ตัวเดียวของคน</b> ${S.mu}</li>
+ <li>การเคลื่อนที่: <b>อาศัยการเคลื่อนไหวที่ประสานกันของแถวโครงสร้างคล้ายขนคือ cilia</b> ${S.mu}</li>
+ <li>โครงสร้างที่ต้องจำ: <b>มีปากดั้งเดิมคล้ายกรวยเรียกว่า cytostome, มี nucleus ใหญ่และเล็กที่เกี่ยวข้องกับการสืบพันธุ์, มี food vacuole และมี contractile vacuole สองอัน</b> ${S.mu}</li>
+ <li>disease: <b>คล้าย amebiasis · symptom คือปวดท้อง, กดเจ็บ, ปวดเบ่ง, คลื่นไส้, เบื่อ food, stool เป็น water ที่มี blood และหนอง และแผลที่ mucosa ของ intestine · infection นอก intestine พบน้อยมาก</b> ${S.mu}</li>
+ <li>แหล่งรัง: <b>กระจายทั่วโลก โดย pig และลิงเป็นแหล่งรังที่สำคัญที่สุด</b> ${S.mu}</li>
+ <li>spread: <b>ทาง fecal-oral · การระบาดสัมพันธ์กับการปนเปื้อนแหล่ง water ด้วย stoolpig และมีการระบาดที่เชื่อว่า spread จากคนสู่คน</b> ${S.mu}</li>
+ <li>และปัจจัยเสี่ยง: <b>การสัมผัส pig และ hygiene ที่ต่ำกว่ามาตรฐาน</b> ${S.mu}</li>
+ <li>diagnosis: <b>การส่อง stool หา trophozoite และ cyst</b> ${S.mu}</li>
+ <li>treatment: <b>drug ที่เลือกคือ tetracycline โดยมี iodoquinol และ metronidazole เป็น alternative</b> ${S.mu}</li>
+ <li>และการป้องกัน: <b>hygiene ส่วนบุคคล, treatment สภาพ sanitation และการเฝ้าระวัง stoolpig อย่างระมัดระวัง</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"coccidia",k:"d",t:"The intestinal coccidia",mm:"Sporozoa",leg:[],
+draw:()=>tbl(["Organism","Disease","Treatment"],[
+ ["Cystoisospora belli","เป็น coccidia ของ epithelium intestine · ก่อ malabsorption syndrome · disease พบบ่อยใน patient AIDS และมีรายงานบ่อยขึ้นทั้งในคนแข็งแรงและผู้ที่ immunocompromised","trimethoprim-sulfamethoxazole เป็น treatment ที่เลือก"],
+ ["Sarcocystis","ตรวจพบใน stool ได้ · คลื่นไส้ ปวดท้องและถ่ายเหลวหลังกินเนื้อที่ติด organism · infection ที่กล้ามเนื้อเกิดได้ถ้ากิน sporocyst · แยกได้จาก pig และวัว","ไม่มี treatment ที่ทราบสำหรับ sarcocystosis ทั้งที่ intestine และที่กล้ามเนื้อในคน"],
+ ["Cryptosporidium","ก่อ disease ใน intestine มักเป็น enterocolitis ที่หายเอง โดยถ่ายเหลวเป็น water ไม่มี blood · Cryptosporidium hominis และ Cryptosporidium parvum ก่อ infection ในคนส่วนใหญ่ · Cryptosporidium ubiquitum และ Cryptosporidium felis เป็น pathogen ที่กำลังอุบัติ","ยังไม่มี treatment ที่ได้ผลกว้างในผู้ที่ immunocompromised · nitazoxanide ได้รับการรับรองสำหรับผู้ที่ immunity ปกติอายุเกิน 12 เดือน"],
+ ["Cyclospora cayetanensis","disease หายเองในผู้ที่ immunity ปกติ แต่ยืดเยื้อในผู้ติด organism HIV · ได้รับ organism จาก water ที่ปนเปื้อน · การระบาดในสหรัฐสัมพันธ์กับการกินผลไม้และผักที่ปนเปื้อน","treat ด้วย trimethoprim-sulfamethoxazole ได้ผลพอสมควร"]]),
+notes:()=>`<h3>What they have in common</h3><ul>
+ <li><b>Sporozoa เป็นกลุ่มใหญ่มากของ protozoa ที่เรียกว่า Apicomplexa หรือ Coccidia</b> ${S.mu}</li>
+ <li>และสิ่งที่ทุกตัวมีร่วมกัน: <b>การสืบพันธุ์ทั้งแบบไม่อาศัยเพศคือ schizogony และแบบอาศัยเพศคือ gametogony และการใช้ host สลับกัน</b> ${S.mu}</li>
+ <li>สี่สกุลใน intestine: <b>Cystoisospora belli, Sarcocystis, Cryptosporidium และ Cyclospora cayetanensis</b> ${S.mu}</li></ul>
+ <h3>Diagnosis</h3><ul>
+ <li><b>Cystoisospora belli diagnose ได้ดีที่สุดจากการตรวจตะกอน stool ที่เข้มข้นแล้วอย่างระมัดระวัง</b> ${S.mu}</li>
+ <li><b>sporocyst ของ Sarcocystis ตรวจพบได้ใน stool คน</b> ${S.mu}</li>
+ <li><b>Cryptosporidium ตรวจพบได้ใน stool ที่ไม่ได้เข้มข้นจากผู้ที่ immunocompromised และถ่ายเหลว</b> ${S.mu}</li>
+ <li><b>cyclosporiasis diagnose จากการพบ oocyst ใน stool ด้วย microscope</b> ${S.mu}</li>
+ <li>และ<b>ทั้ง Cryptosporidium และ Cyclospora diagnose ด้วย PCR ได้</b> ${S.mu}</li>
+ <li>ข้อที่ต้องย้ำอีกครั้ง: <b>ต้องสั่ง stain acid-fast ให้ชัดเจน เพราะคำสั่งตรวจ ova and parasite ตามปกติไม่รวม stain พิเศษเหล่านี้</b> ${S.mu}</li></ul>
+ <h3>Where protozoa of the gut spread</h3><ul>
+ <li><b>protozoa เหล่านี้ spread ทาง fecal-oral</b> ${S.mu}</li>
+ <li>และในสหรัฐ: <b>spread ของ protozoa ใน intestine เป็นปัญหาเป็นพิเศษในสถานรับเลี้ยงเด็ก ซึ่งมีการระบาดของถ่ายเหลวจาก Giardia หรือ Cryptosporidium ที่ถูกบันทึกไว้หลายครั้ง</b> ${S.mu}</li>
+ <li>และในที่อื่นของโลก: <b>spread ของ infection protozoa ใน intestine ควบคุมได้บางส่วนด้วย sanitation ที่ดีขึ้นและการเติม chlorine กับการกรอง water แต่อาจทำได้ drug กหรือทำไม่ได้ในประเทศกำลังพัฒนาหลายแห่ง</b> ${S.mu}</li></ul>`});
+
+atlasFinish();
+</script>
+<script src="../atlas/render.js"></script>
+</body>
+</html>

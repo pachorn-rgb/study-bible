@@ -1,0 +1,28 @@
+{
+ "id": "micro-myco-3",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Mycology",
+ "draft": false,
+ "title_tag": "Systemic mycoses caused by dimorphic fungi",
+ "h1": "Systemic mycoses caused by dimorphic fungi",
+ "lede": "fungus ห้าตัวที่เป็น mold ในดินแต่กลายเป็น yeast หรือ spherule ในตัวคน · ทุกตัวเข้าทางการหายใจ ทุกตัวมีพื้นที่ประจำถิ่นของตัวเอง และทุกตัวก่อโรคในคนที่ภูมิคุ้มกันปกติได้ · อ่านจาก Murray บท 64",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 64 Systemic Mycoses Caused by Dimorphic Fungi"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Mycology"],
+  "title": "Systemic mycoses caused by dimorphic fungi",
+  "src": "Murray 9e Ch 64",
+  "desc": "นิยามของ endemic dimorphic pathogen กับเหตุที่โรคอาจปรากฏหลังผู้ป่วยออกจากพื้นที่ประจำถิ่นไปแล้ว, Blastomyces dermatitidis กับ broad-based budding yeast และรอยโรคที่ skin ที่ดูคล้าย squamous cell carcinoma, adiaspore ของ Blastomyces parvus ที่ต้องแยกจาก spherule, Coccidioides ที่เป็น great imitator กับ arthroconidia รูปถังและ spherule ที่บรรจุ endospore, Histoplasma capsulatum ที่อยู่ใน macrophage กับ tuberculate macroconidia และ mediastinal fibrosis, Paracoccidioides ที่ให้ yeast รูป pilot wheel และรอยโรคใน mouth, Talaromyces marneffei ที่แบ่งตัวด้วย fission และสร้างเม็ดสีแดง รวมถึงตารางเทียบการวินิจฉัยทั้งห้าโรค",
+  "ch": "Murray Ch 64",
+  "sort": 24,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

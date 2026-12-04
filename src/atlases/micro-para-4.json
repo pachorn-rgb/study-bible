@@ -1,0 +1,28 @@
+{
+ "id": "micro-para-4",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Parasitology",
+ "draft": false,
+ "title_tag": "Nematodes",
+ "h1": "Nematodes",
+ "lede": "worm ตัวกลมที่อยู่ในลำไส้ ในกล้ามเนื้อ ใต้ผิวหนัง และในท่อน้ำเหลือง · Enterobius, Ascaris, Trichuris, hookworm, Strongyloides, Trichinella, filaria และ guinea worm · อ่านจาก Murray บท 74",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 74 Nematodes"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Parasitology"],
+  "title": "Nematodes",
+  "src": "Murray 9e Ch 74",
+  "desc": "ตารางรวม nematode ที่สำคัญทางการแพทย์กับทางเข้าตัวคนของแต่ละตัว, Enterobius vermicularis กับ anal swab และ retrofection, Ascaris lumbricoides กับเส้นทางผ่าน lung และกฎรักษา ascariasis ก่อนใน mixed infection, Trichuris trichiura กับ egg รูปถังที่มี polar plug, hookworm สองตัวกับปริมาณเลือดที่เสียต่อวันและ microcytic anemia, Strongyloides stercoralis กับ autoinfection และ hyperinfection syndrome ที่ต้องคัดกรองก่อนให้ immunosuppression, larva migrans จาก Toxocara, Baylisascaris procyonis และ Ancylostoma braziliense, Trichinella spiralis กับจำนวน larva ต่อกรัมที่ตัดสินความรุนแรง, lymphatic filariasis กับ Wolbachia และ tropical pulmonary eosinophilia, Loa loa กับ Calabar swelling, Onchocerca volvulus กับ skin snip และ ivermectin และ Dracunculus medinensis ที่ใกล้ถูกกำจัด",
+  "ch": "Murray Ch 74",
+  "sort": 29,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

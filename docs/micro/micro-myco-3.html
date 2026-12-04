@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#0B0D11"><link rel="apple-touch-icon" href="../icons/icon-180.png">
+<script src="../app.js" defer></script>
+<title>Systemic mycoses caused by dimorphic fungi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../design/sb.css">
+<link rel="stylesheet" href="../atlas/atlas.css">
+<link rel="stylesheet" href="../atlas/micro.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="sb-hero">
+    <div class="sb-eyebrow">Microbiology · Mycology</div>
+    <h1>Systemic mycoses caused by dimorphic fungi</h1>
+    <p class="sb-lede">fungus ห้าตัวที่เป็น mold ในดินแต่กลายเป็น yeast หรือ spherule ในตัวคน · ทุกตัวเข้าทางการหายใจ ทุกตัวมีพื้นที่ประจำถิ่นของตัวเอง และทุกตัวก่อโรคในคนที่ภูมิคุ้มกันปกติได้ · อ่านจาก Murray บท 64</p>
+    <div class="sb-sources"><span class="sb-src"><i class="murray">Mu</i>Murray Medical Microbiology 9e · Ch 64 Systemic Mycoses Caused by Dimorphic Fungi</span></div>
+    <div class="pstats" id="pstats"></div>
+  </header>
+  <div class="mbar"><button class="ar" type="button" id="mprev" aria-label="Previous topic">‹</button><button class="open" type="button" id="mopen" aria-label="Open contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><small id="mgrp"></small><b id="mtop"></b></span></button><button class="ar" type="button" id="mnext" aria-label="Next topic">›</button></div>
+  <div class="shell">
+  <aside class="side toc" id="side" aria-label="Contents"></aside>
+  <main><div id="flow"></div><nav class="steps" id="steps" aria-label="Chapters"></nav></main>
+  </div>
+</div>
+<div class="drawer" id="drawer" hidden><div class="pane toc" id="dpane" role="dialog" aria-modal="true" aria-label="Contents"></div><div class="dim" id="ddim"></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><div class="bar"><b id="lbt"></b><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="lbx" aria-label="Close">✕</button></div><div class="sc" id="lbsc"><img id="lbi" alt=""></div></div>
+<script>const ATLAS={"id": "micro-myco-3", "kind": "patho", "sys": "Microbiology", "root": "Microbiology", "mmh": "map", "mapT": "Topic map", "leg": false, "drugs": false};</script>
+<script src="../atlas/core.js"></script>
+<script>
+/* ---------------------------------------------------------------------
+   Microbiology drawing helpers.
+   Everything here draws the real thing: membranes have leaflets, walls are
+   woven, cytoplasm has grain. Nothing here draws a captioned box.
+   --------------------------------------------------------------------- */
+
+/* deterministic pseudo-random — same picture on every reload */
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+
+/* closed seeded wobble — periodic over 2π so blobs always shut cleanly */
+function mwobC(seed, amp = 1) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28];
+  return a => amp * (Math.sin(a * 3 + p[0]) * .55 + Math.sin(a * 5 + p[1]) * .3 + Math.sin(a * 7 + p[2]) * .15);
+}
+
+/* open seeded wobble for baselines */
+function mwob(seed, amp = 1) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28];
+  return t => amp * (Math.sin(t / 47 + p[0]) * .6 + Math.sin(t / 23 + p[1]) * .28 + Math.sin(t / 11 + p[2]) * .12);
+}
+
+/* an organic cell outline — never a perfect ellipse */
+function mblob(cx, cy, rx, ry, seed, wob = .055, n = 72) {
+  const w = mwobC(seed); let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 + w(a) * wob;
+    d += (i ? "L" : "M") + (cx + Math.cos(a) * rx * k).toFixed(1) + "," + (cy + Math.sin(a) * ry * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* a rod with rounded caps and a living outline */
+function mrod(cx, cy, len, rad, seed, wob = .05, n = 76) {
+  const w = mwobC(seed), h = Math.max(0, len / 2 - rad); let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 + w(a) * wob;
+    const x = Math.cos(a), y = Math.sin(a);
+    d += (i ? "L" : "M") + (cx + x * rad * k + (x > 0 ? h : -h)).toFixed(1) + "," + (cy + y * rad * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* grain: the texture that stops a fill looking like plastic */
+function mgrain(x, y, w, h, n, seed, cls = "m-gr", rad = .8) {
+  const q = rng(seed); let b = "";
+  for (let i = 0; i < n; i++)
+    b += `<circle class="${cls}" cx="${(x + q() * w).toFixed(1)}" cy="${(y + q() * h).toFixed(1)}" r="${(rad * (.45 + q())).toFixed(2)}"/>`;
+  return b;
+}
+
+/* grain clipped to a path — for cytoplasm inside a cell */
+function mgrainIn(id, path, x, y, w, h, n, seed, cls = "m-gr", rad = .8) {
+  return `<clipPath id="${id}"><path d="${path}"/></clipPath>`
+    + `<g clip-path="url(#${id})">${mgrain(x, y, w, h, n, seed, cls, rad)}</g>`;
+}
+
+/* ---------------------------------------------------------------------
+   Phospholipid bilayer along a baseline yf(x).
+   up/down decide which leaflet the tails point from; this is drawn as
+   heads and tails, never as a coloured band.
+   --------------------------------------------------------------------- */
+function mbil(x0, x1, yf, o = {}) {
+  const h = o.h || 15, step = o.step || 8.2, hr = o.hr || 3.05,
+    core = o.core || "m-core", head = o.head || "m-head", tail = o.tail || "m-tail";
+  const N = Math.max(2, Math.round((x1 - x0) / step));
+  let top = "", bot = "";
+  for (let i = 0; i <= N; i++) { const x = x0 + (x1 - x0) * i / N, y = yf(x); top += (i ? "L" : "M") + x.toFixed(1) + "," + (y - h / 2).toFixed(1); }
+  for (let i = N; i >= 0; i--) { const x = x0 + (x1 - x0) * i / N, y = yf(x); bot += "L" + x.toFixed(1) + "," + (y + h / 2).toFixed(1); }
+  let b = `<path class="${core}" d="${top + bot}Z"/>`;
+  for (let x = x0 + step / 2; x < x1; x += step) {
+    const y = yf(x), ty = y - h / 2 + hr * .92, by = y + h / 2 - hr * .92;
+    b += `<circle class="${head}" cx="${x.toFixed(1)}" cy="${ty.toFixed(1)}" r="${hr}"/>`
+      + `<circle class="${head}" cx="${x.toFixed(1)}" cy="${by.toFixed(1)}" r="${hr}"/>`;
+    const inT = ty + hr * .8, inB = by - hr * .8, mid = (inT + inB) / 2;
+    b += `<path class="${tail}" d="M${(x - 1.15).toFixed(1)},${inT.toFixed(1)} Q${(x - 2.1).toFixed(1)},${mid.toFixed(1)} ${(x - 1.15).toFixed(1)},${(mid - .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x + 1.15).toFixed(1)},${inT.toFixed(1)} Q${(x + 2.1).toFixed(1)},${mid.toFixed(1)} ${(x + 1.15).toFixed(1)},${(mid - .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x - 1.15).toFixed(1)},${inB.toFixed(1)} Q${(x - 2.1).toFixed(1)},${mid.toFixed(1)} ${(x - 1.15).toFixed(1)},${(mid + .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x + 1.15).toFixed(1)},${inB.toFixed(1)} Q${(x + 2.1).toFixed(1)},${mid.toFixed(1)} ${(x + 1.15).toFixed(1)},${(mid + .6).toFixed(1)}"/>`;
+  }
+  return b;
+}
+
+/* ---------------------------------------------------------------------
+   Woven peptidoglycan: glycan strands running across, peptide bridges
+   linking them. rows = how many layers thick.
+   --------------------------------------------------------------------- */
+function mpgl(x0, x1, yf, rows, gap, seed, o = {}) {
+  const w = mwob(seed, o.amp === undefined ? 1.6 : o.amp), q = rng(seed + 11);
+  const strand = (y0, cls) => {
+    let d = ""; for (let x = x0; x <= x1; x += 6) d += (x === x0 ? "M" : "L") + x.toFixed(1) + "," + (yf(x) + y0 + w(x)).toFixed(1);
+    return `<path class="${cls}" d="${d}"/>`;
+  };
+  let b = "";
+  for (let r = 0; r < rows; r++) {
+    const y0 = r * gap;
+    b += strand(y0, r % 2 ? "m-gly2" : "m-gly");
+    if (r < rows - 1) for (let x = x0 + 7 + q() * 9; x < x1 - 5; x += 15 + q() * 11) {
+      const ya = yf(x) + y0 + w(x), yb = yf(x) + y0 + gap + w(x);
+      const dx = (q() - .5) * 5;
+      b += `<path class="m-pep" d="M${x.toFixed(1)},${ya.toFixed(1)} L${(x + dx).toFixed(1)},${yb.toFixed(1)}"/>`;
+    }
+  }
+  return b;
+}
+
+/* teichoic acid: a beaded strand threading out through the wall */
+function mteic(x, yTop, yBot, seed, beads) {
+  const q = rng(seed); let d = `M${x},${yBot}`, b = "";
+  const n = beads || Math.max(3, Math.round((yBot - yTop) / 9));
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, y = yBot + (yTop - yBot) * t, xx = x + Math.sin(t * 7 + q() * 2) * 2.4;
+    d += ` L${xx.toFixed(1)},${y.toFixed(1)}`;
+    b += `<circle class="m-teicb" cx="${xx.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5"/>`;
+  }
+  return `<path class="m-teic" d="${d}"/>` + b;
+}
+
+/* LPS: core sugars then a waving O-antigen chain of beads */
+function mlps(x, y, seed, len) {
+  const q = rng(seed); let d = `M${x},${y}`, b = "";
+  const n = len || 7;
+  for (let i = 1; i <= n; i++) {
+    const yy = y - i * 6.4, xx = x + Math.sin(i * .9 + q() * 3) * 3.6;
+    d += ` L${xx.toFixed(1)},${yy.toFixed(1)}`;
+    b += `<circle class="${i <= 2 ? "m-oantib" : "m-oantib"}" cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="${i <= 2 ? 2.1 : 1.6}"/>`;
+  }
+  return `<path class="m-oanti" d="${d}"/>` + b;
+}
+
+/* mycolic acids: very long tails packed shoulder to shoulder */
+function mmyco(x0, x1, yBase, hgt, seed, step) {
+  const q = rng(seed); let b = "";
+  for (let x = x0; x < x1; x += (step || 5.2)) {
+    const k = .8 + q() * .4, h = hgt * k, bend = (q() - .5) * 4;
+    b += `<path class="m-myco" d="M${x.toFixed(1)},${yBase} C${(x + bend).toFixed(1)},${(yBase - h * .45).toFixed(1)} ${(x - bend).toFixed(1)},${(yBase - h * .7).toFixed(1)} ${(x + bend * .6).toFixed(1)},${(yBase - h).toFixed(1)}"/>`;
+  }
+  return b;
+}
+
+/* a label on a thin leader line with a dot at the thing it names */
+function mlead(px, py, tx, ty, s, o = {}) {
+  if (!ST.labels) return "";
+  const a = o.a || (tx < px ? "end" : "start");
+  return `<path class="m-lead" d="M${px},${py} L${tx},${ty}"/>`
+    + `<circle class="m-dot" cx="${px}" cy="${py}" r="1.9"/>`
+    + T(tx + (a === "end" ? -5 : 5), ty + 4, s, { a, c: o.c || "s" });
+}
+
+/* plain label, respecting the Labels toggle */
+const mL = (x, y, s, o) => ST.labels ? T(x, y, s, o) : "";
+
+/* a leader line carrying two short lines of text — long labels never fit */
+function mlead2(px, py, tx, ty, lines, o = {}) {
+  if (!ST.labels) return "";
+  const a = o.a || (tx < px ? "end" : "start"), dx = a === "end" ? -5 : 5;
+  let b = `<path class="m-lead" d="M${px},${py} L${tx},${ty}"/>`
+    + `<circle class="m-dot" cx="${px}" cy="${py}" r="1.9"/>`;
+  lines.forEach((l, i) => { b += T(tx + dx, ty + 4 + i * 15, l, { a, c: i ? "s m" : (o.c || "bh") }) });
+  return b;
+}
+
+/* a closed, lobed loop — what a relaxed circular chromosome actually looks like */
+function mloop(cx, cy, R, seed, lob = .3, n = 220, sq = .8) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28]; let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2;
+    const k = 1 + lob * (Math.sin(a * 3 + p[0]) * .5 + Math.sin(a * 5 + p[1]) * .32 + Math.sin(a * 8 + p[2]) * .18);
+    d += (i ? "L" : "M") + (cx + Math.cos(a) * R * k).toFixed(1) + "," + (cy + Math.sin(a) * R * sq * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* a tailed phage, drawn with its facets, striated sheath and fibres */
+function mphage(cx, cy, s = 1) {
+  const R = 44 * s, hy = cy - 4 * s; let b = "";
+  const V = [...Array(6)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + Math.cos(a) * R, hy + Math.sin(a) * R] });
+  b += `<path class="m-head" d="M${V.map(v => v[0].toFixed(1) + "," + v[1].toFixed(1)).join(" L")}Z"/>`;
+  [0, 2, 4].forEach(i => { b += `<path class="m-face" d="M${cx},${hy} L${V[i][0].toFixed(1)},${V[i][1].toFixed(1)}"/>` });
+  /* the genome, coiled inside the head */
+  b += `<path class="m-pdna" d="${mloop(cx, hy, R * .42, 9, .34, 120, .9)}"/>`;
+  const ty = hy + R, L = 52 * s, w = 9 * s;
+  b += `<rect class="m-tail" x="${cx - w - 3}" y="${ty - 2}" width="${(w + 3) * 2}" height="${6 * s}" rx="2"/>`
+    + `<rect class="m-tail" x="${cx - w}" y="${ty + 5 * s}" width="${w * 2}" height="${L}" rx="2"/>`;
+  for (let i = 1; i * 7 * s < L; i++) b += `<path class="m-face" d="M${cx - w},${(ty + 5 * s + i * 7 * s).toFixed(1)} L${cx + w},${(ty + 5 * s + i * 7 * s).toFixed(1)}"/>`;
+  const by = ty + 5 * s + L;
+  b += `<rect class="m-tail" x="${cx - w - 6}" y="${by}" width="${(w + 6) * 2}" height="${6 * s}" rx="3"/>`;
+  [-1, 1].forEach(sg => {
+    b += `<path class="m-fib" d="M${cx + sg * (w + 4)},${by + 6 * s} q${sg * 12 * s},${10 * s} ${sg * 8 * s},${24 * s}"/>`
+      + `<path class="m-fib" d="M${cx + sg * (w + 1)},${by + 6 * s} q${sg * 20 * s},${6 * s} ${sg * 24 * s},${18 * s}"/>`;
+  });
+  return b;
+}
+
+/* ---------------------------------------------------------------------
+   A skin cross-section. Layers are drawn with their own texture — corneum
+   flakes, granular cells, collagen bundles, fat lobules — so a lesion can
+   be placed at the depth it actually occupies.
+   Returns {y:{corn,gran,spin,basal,derm,subq,fasc,musc,bot}} for callers.
+   --------------------------------------------------------------------- */
+function mskin(x0, x1, y0, o = {}) {
+  const sc = o.scale || 1, w = x1 - x0;
+  const y = { top: y0, corn: y0 + 14 * sc, gran: y0 + 24 * sc, spin: y0 + 52 * sc, derm: y0 + 128 * sc, subq: y0 + 182 * sc, fasc: y0 + 194 * sc, bot: y0 + 230 * sc };
+  const wv = mwob(o.seed || 3, 2.4), q = rng((o.seed || 3) + 31);
+  const band = (a, b, cls) => {
+    let d = `M${x0},${a(x0)}`; for (let x = x0; x <= x1; x += 6) d += `L${x.toFixed(1)},${a(x).toFixed(1)}`;
+    for (let x = x1; x >= x0; x -= 6) d += `L${x.toFixed(1)},${b(x).toFixed(1)}`;
+    return `<path class="${cls}" d="${d}Z"/>`;
+  };
+  const f = v => x => v + wv(x);
+  let b = band(f(y.top), f(y.corn), "m-corn") + band(f(y.corn), f(y.gran), "m-gran")
+    + band(f(y.gran), f(y.spin), "m-spin") + band(f(y.spin), f(y.derm), "m-derm")
+    + band(f(y.derm), f(y.subq), "m-subq") + band(f(y.subq), f(y.fasc), "m-fasc")
+    + band(f(y.fasc), f(y.bot), "m-musc");
+  /* corneum: flattened, overlapping squames */
+  for (let x = x0 + 4; x < x1; x += 13) {
+    const yy = y.top + wv(x) + 4 + (q() * 5);
+    b += `<path class="m-kera" d="M${x.toFixed(1)},${yy.toFixed(1)} q${6},${-1.6} ${12},0"/>`;
+  }
+  /* granular + spinous: polygonal keratinocytes, flatter nearer the surface */
+  for (let yy = y.corn + 5; yy < y.spin - 2; yy += 9)
+    for (let x = x0 + 6 + (yy % 2 ? 6 : 0); x < x1 - 4; x += 15)
+      b += `<path class="m-kcell" d="${mblob(x, yy + wv(x), 7, 3.6, Math.round(x + yy), .12, 14)}"/>`;
+  /* dermis: collagen bundles running with the surface */
+  for (let i = 0; i < 26; i++) {
+    const yy = y.spin + 6 + q() * (y.derm - y.spin - 10), x = x0 + q() * (w - 60), L = 30 + q() * 60;
+    b += `<path class="m-coll" d="M${x.toFixed(1)},${(yy + wv(x)).toFixed(1)} q${(L / 2).toFixed(0)},${(q() * 7 - 3.5).toFixed(1)} ${L.toFixed(0)},0"/>`;
+  }
+  /* subcutis: fat lobules */
+  for (let x = x0 + 14; x < x1 - 8; x += 29)
+    b += `<path class="m-fat" d="${mblob(x, (y.derm + y.subq) / 2 + wv(x), 14, 11, Math.round(x), .1, 20)}"/>`;
+  return { b, y, wv };
+}
+
+/* a hair follicle sunk into the dermis, with its shaft */
+function mfoll(x, y, depth, wv, o = {}) {
+  const w = o.w || 9, bulb = o.bulb || 13;
+  let b = `<path class="m-foll" d="M${x - w},${(y.top + wv(x)).toFixed(1)} L${x - w},${y.derm - bulb} q0,${bulb} ${w},${bulb} q${w},0 ${w},${-bulb} L${x + w},${(y.top + wv(x)).toFixed(1)} Z"/>`;
+  if (o.hair !== false) b += `<path class="m-hair" d="M${x},${y.derm - 6} L${x},${y.top + wv(x) - (o.out || 16)}"/>`;
+  return b;
+}
+
+/* a blood agar plate seen from above, with one hemolysis pattern per sector */
+function magar(cx, cy, R, sectors, seed = 5) {
+  const q = rng(seed);
+  let b = `<circle class="m-agar" cx="${cx}" cy="${cy}" r="${R}"/>`;
+  sectors.forEach(([cls, ang], i) => {
+    const a0 = ang - Math.PI * 2 / sectors.length / 2, a1 = ang + Math.PI * 2 / sectors.length / 2;
+    const px = cx + Math.cos(ang) * R * .52, py = cy + Math.sin(ang) * R * .52;
+    for (let k = 0; k < 5; k++) {
+      const aa = a0 + (a1 - a0) * (.2 + q() * .6), rr = R * (.3 + q() * .45);
+      const x = cx + Math.cos(aa) * rr, y = cy + Math.sin(aa) * rr;
+      if (cls) b += `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(cls === "m-beta" ? 11 : 8).toFixed(1)}"/>`;
+      b += `<circle class="m-col" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.6 + q()).toFixed(1)}"/>`;
+    }
+  });
+  return b;
+}
+
+/* a pair of kidney-bean diplococci, flat faces together — the Neisseria look */
+function mdiplo(cx, cy, r, seed, rot = 0, cls = "m-body2") {
+  let out = "";
+  [-1, 1].forEach((sg, i) => {
+    const w = mwobC(seed + i * 7); let d = "";
+    for (let k = 0; k <= 56; k++) {
+      const a = k / 56 * Math.PI * 2, c = Math.cos(a);
+      /* flatten, then dish in, the face that meets the partner */
+      const flat = 1 - .34 * Math.max(0, sg * c) - .12 * Math.pow(Math.max(0, sg * c), 3);
+      const rr = r * flat * (1 + w(a) * .05);
+      d += (k ? "L" : "M") + (cx + sg * r * .96 + Math.cos(a) * rr).toFixed(1) + "," + (cy + Math.sin(a) * rr * 1.04).toFixed(1);
+    }
+    out += `<path class="${cls}" d="${d}Z"/>`
+      + `<ellipse class="m-in" cx="${(cx + sg * r * 1.05).toFixed(1)}" cy="${(cy + r * .16).toFixed(1)}" rx="${(r * .5).toFixed(1)}" ry="${(r * .54).toFixed(1)}"/>`
+      + `<ellipse class="m-hi" cx="${(cx + sg * r * 1.18).toFixed(1)}" cy="${(cy - r * .36).toFixed(1)}" rx="${(r * .24).toFixed(1)}" ry="${(r * .2).toFixed(1)}"/>`;
+  });
+  return rot ? `<g transform="rotate(${rot} ${cx} ${cy})">${out}</g>` : out;
+}
+
+/* a neutrophil: multilobed nucleus, granular cytoplasm */
+function mpmn(cx, cy, r, seed) {
+  const q = rng(seed);
+  const body = mblob(cx, cy, r, r * .92, seed, .07);
+  let b = `<path class="m-body" style="fill:color-mix(in srgb,#8d8578 9%,var(--sb-surface));stroke:color-mix(in srgb,var(--sb-ink) 26%,var(--sb-surface));stroke-width:1.6" d="${body}"/>`
+    + mgrainIn("pmn" + seed, body, cx - r, cy - r, r * 2, r * 2, 120, seed + 3, "m-gr", .9);
+  /* three or four lobes on a ring, joined by thin bridges */
+  const n = 3 + Math.round(q()), pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + q() * .6, rr = r * (.4 + q() * .12);
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .9]);
+  }
+  pts.forEach(([x, y], i) => {
+    const [x2, y2] = pts[(i + 1) % n];
+    b += `<path class="m-cap" style="stroke-dasharray:none;stroke-width:5;stroke:color-mix(in srgb,#6B4FC8 34%,var(--sb-surface));fill:none" d="M${x.toFixed(1)},${y.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}"/>`;
+  });
+  pts.forEach(([x, y], i) => {
+    b += `<path class="m-cap" style="stroke-dasharray:none;fill:color-mix(in srgb,#6B4FC8 22%,var(--sb-surface));stroke:color-mix(in srgb,#6B4FC8 46%,var(--sb-surface));stroke-width:1.3" d="${mblob(x, y, r * .3, r * .26, seed + i * 5, .16)}"/>`;
+  });
+  return b;
+}
+
+Object.assign(S,{mu:'<b class="sbb murray">Mu</b>'});
+Object.assign(GN,{a:"The group",b:"Blastomycosis",c:"Coccidioidomycosis",d:"Histoplasmosis",e:"Paracoccidioidomycosis and talaromycosis"});
+
+/* ===================================================================
+ Systemic mycoses caused by dimorphic fungi — Murray ch 64.
+ =================================================================== */
+
+SEC.push({id:"dimorph-group",k:"a",t:"Mold in the soil, yeast in the host",mm:"Endemic mycoses",leg:[],
+draw:()=>tbl(["Mycosis","Organism","Endemic area"],[
+ ["Blastomycosis","Blastomyces dermatitidis, Blastomyces gilchristii และ species อื่น","รัฐทางตะวันออกเฉียงใต้และตอนกลางใต้ของสหรัฐ โดยเฉพาะที่ติดลุ่มน้ำ Ohio และ Mississippi · รัฐ Midwest และจังหวัดของแคนาดาที่ติด Great Lakes · พื้นที่ใน New York และแคนาดาตามแม่น้ำ St. Lawrence"],
+ ["Coccidioidomycosis","Coccidioides immitis และ Coccidioides posadasii","ทะเลทรายตะวันตกเฉียงใต้ของสหรัฐ เม็กซิโกตอนเหนือ และบางพื้นที่ในอเมริกากลางกับอเมริกาใต้ · Coccidioides immitis อยู่เฉพาะในแคลิฟอร์เนีย"],
+ ["Histoplasmosis","Histoplasma capsulatum var. capsulatum และ var. duboisii","var. capsulatum อยู่ที่ลุ่มน้ำ Ohio และ Mississippi และพบทั่วเม็กซิโก อเมริกากลางกับอเมริกาใต้ · var. duboisii จำกัดอยู่ในแอฟริกาเขตร้อน"],
+ ["Paracoccidioidomycosis","Paracoccidioides brasiliensis และ Paracoccidioides lutzii","ทั่วละตินอเมริกา ในพื้นที่ที่ชื้นมาก พืชอุดมสมบูรณ์ อุณหภูมิปานกลางและ soil เป็นกรด"],
+ ["Talaromycosis","Talaromyces marneffei ซึ่งเดิมคือ Penicillium marneffei","เอเชียตะวันออกเฉียงใต้"],
+ ["Emergomycosis","Emergomyces หลาย species","ยุโรป อินเดีย จีนและแอฟริกาใต้"]]),
+notes:()=>`<h3>What defines the group</h3><ul>
+ <li><b>dimorphic fungal pathogen คือสิ่งมีชีวิตที่อยู่ในรูป mold ในธรรมชาติหรือในห้องปฏิบัติการที่ 25 °C ถึง 30 °C และอยู่ในรูป yeast หรือ spherule ใน tissue หรือเมื่อเลี้ยงในอาหารที่เสริมคุณค่าที่ 37 °C</b> ${S.mu}</li>
+ <li>และเหตุที่มันถูกนับเป็น primary pathogen: <b>ส่วนใหญ่ของกลุ่มนี้ถือเป็น primary systemic pathogen เพราะมันก่อ infection ได้ทั้งใน host ปกติและ host ที่ immunocompromised และเพราะมันมีแนวโน้มลงอวัยวะลึกหลัง spread จาก lung ที่สูดมันเข้าไป</b> ${S.mu}</li>
+ <li>ชื่ออีกชื่อของกลุ่ม: <b>มันเรียกว่า endemic pathogen เพราะที่อยู่ตามธรรมชาติของมันจำกัดอยู่ในภูมิภาคจำ culture และ infection เกิดจากการสูด spore จากสิ่งแวดล้อมและตำแหน่งทางภูมิศาสตร์นั้น</b> ${S.mu}</li>
+ <li>ตัวที่กลายเป็น opportunist สำคัญ: <b>Histoplasma capsulatum, Coccidioides, Emergomyces และ Talaromyces marneffei กลายเป็น opportunistic pathogen สำคัญในผู้ที่มี acquired immunodeficiency syndrome และในภาวะกด immunity รูปอื่น</b> ${S.mu}</li>
+ <li>และกับดักทางคลินิกที่สำคัญที่สุด: <b>การรู้จัก endemic mycosis อาจซับซ้อนขึ้นเพราะมันอาจปรากฏหลัง patient ออกจากพื้นที่ประจำถิ่นไปแล้ว · infection อาจสงบอยู่ แล้วกลับมาทำงานเมื่อ patient ถูกกด immunity และอาศัยอยู่ในพื้นที่ที่ fungus นั้นไม่ใช่ disease ประจำถิ่น</b> ${S.mu}</li>
+ <li>สองตัวที่พิเศษ: <b>Adiaspiromyces crescens และ Blastomyces parvus ซึ่งเดิมอยู่ในสกุล Emmonsia อยู่ในรูป mold ที่เป็นเส้นใยในธรรมชาติที่ 25 °C และอยู่ในรูป adiaspore ที่ไม่เพิ่มจำนวนใน lung ของสัตว์และคน</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"blasto",k:"b",t:"Blastomycosis",mm:"Blastomyces",leg:[],
+notes:()=>`<h3>The organism</h3><ul>
+ <li><b>เป็น thermally dimorphic fungus — ใน tissue และใน culture ที่ 37 °C เป็น cell yeast ขนาดใหญ่ที่ bud และไม่มี capsule ส่วนที่ 25 °C ได้ colony ที่เป็น mold</b> ${S.mu}</li>
+ <li>สิ่งที่ต้องเห็นเพื่อ diagnose: <b>yeast ผนังหนาที่ bud แบบฐานกว้าง ขนาด 8 ถึง 15 μm</b> ${S.mu}</li>
+ <li>ที่อยู่: <b>สารอินทรีย์ที่กำลังเน่า</b> และ<b>การระบาดสัมพันธ์กับการสัมผัส soil จากงานหรือจากการพักผ่อน</b> ${S.mu}</li>
+ <li>ทางเข้า: <b>การสูด conidia</b> ${S.mu}</li></ul>
+ <h3>The illness</h3><ul>
+ <li><b>ความรุนแรงของ symptom และการดำเนิน disease ขึ้นกับปริมาณที่สัมผัสและสถานะ immunity ของผู้สัมผัส และผู้ติด organism ส่วนใหญ่ไม่มี symptom</b> ${S.mu}</li>
+ <li>จากการศึกษาการระบาด: <b>ดูเหมือนว่า disease ที่มี symptom เกิดในผู้ติด organism น้อยกว่าครึ่ง</b> ${S.mu}</li>
+ <li>สองรูปใหญ่: <b>disease ของ lung หรือ disease ที่ spread นอก lung</b> ${S.mu}</li>
+ <li>ตำแหน่งที่ spread ไป: <b>ในผู้ที่ spread นอก lung สองในสามมี skin และ bone ถูกกระทบ · ตำแหน่งอื่นที่ spread ทางเลือดคือ prostate, liver, spleen, kidney และ central nervous system</b> ${S.mu}</li>
+ <li>ภาพของ lung: <b>อาจไม่มี symptom หรือมาด้วย disease คล้าย influenza อย่างอ่อน · ที่รุนแรงกว่าคล้าย bacterial pneumonia ที่เริ่มเฉียบพลัน มี fever สูง, lobar infiltrate และ cough · อาจลุกลามเป็น adult respiratory distress syndrome แบบรุนแรง</b> ${S.mu}</li>
+ <li>และรูปกึ่งเฉียบพลันหรือเรื้อรัง: <b>อาจคล้าย tuberculosis หรือ lung cancer โดยภาพรังสีเป็นก้อนใน lung หรือ fibronodular infiltrate</b> ${S.mu}</li>
+ <li>รูปคลาสสิก: <b>การกระทบ skin แบบเรื้อรัง ซึ่งเกือบทุกครั้งเป็นผลจาก spread ทางเลือดจาก lung โดยส่วนใหญ่ไม่มี lesion ที่ lung ที่เห็นได้หรือ symptom ทั้งระบบ</b> ${S.mu}</li>
+ <li>ลักษณะ lesion: <b>เป็นตุ่มนูน ตุ่มหนอง หรือเป็นแผลและก้อนที่ค่อยเป็นค่อยไป มี surface เป็นสะเก็ดและขอบนูนคดเคี้ยว · มักไม่เจ็บและอยู่ที่บริเวณที่เปิดออก เช่น face, scalp, neck และ hand</b> ${S.mu}</li>
+ <li>และกับดัก: <b>มันอาจถูกเข้าใจผิดว่าเป็น squamous cell carcinoma</b> ${S.mu}</li>
+ <li>ถ้าไม่ treat: <b>cutaneous blastomycosis ดำเนินแบบเรื้อรัง มีช่วงสงบสลับกำเริบ และ lesion ค่อย ๆ ใหญ่ขึ้น</b> ${S.mu}</li>
+ <li>ในผู้ที่ immunity บกพร่อง: <b>blastomycosis พบไม่บ่อยในผู้ที่มี acquired immunodeficiency syndrome แต่เมื่อเกิดขึ้น มันมักเฉียบพลัน ลง central nervous system และพ drug กรณ์ disease แย่กว่ามาก</b> ${S.mu}</li></ul>
+ <h3>The adiaspore</h3><ul>
+ <li><b>disease ของ lung ที่พบน้อยมากซึ่งเกิดจาก Blastomyces parvus ตามหลังการสูด conidia ที่ลอยในอากาศจากระยะ mycelium ใน soil</b> ${S.mu}</li>
+ <li>สิ่งที่เกิดขึ้นใน lung: <b>conidia ข drug ยใหญ่ขึ้นอย่างมาก จาก 2 ถึง 4 μm เป็น 40 ถึง 500 μm · cell ที่บวมเหล่านี้เรียกว่า adiaspore และมันไม่เพิ่มจำนวนหรือ spread กระจายใน vivo</b> ${S.mu}</li>
+ <li>สิ่งที่ host ทำกับมัน: <b>adiaspore กระตุ้นปฏิกิริ drug ต่อสิ่งแปลกปลอม จึงเกิด disease ของ lung แบบ granuloma</b> ${S.mu}</li>
+ <li>และ diagnosis แยก: <b>adiaspore ต้องแยกจาก spherule ของ Coccidioides immitis — adiaspore ไม่บรรจุ endospore และมักใหญ่กว่า spherule เปล่าของ Coccidioides มาก</b> ${S.mu}</li>
+ <li>ตัวกำหนดความรุนแรง: <b>การสูด conidia จำนวนน้อยมักไม่มีผลทางคลินิกเพราะ adiaspore ไม่เพิ่มจำนวน แต่ความรุนแรงขึ้นกับขนาดของ organism ที่ได้รับและการตอบสนองของ host</b> ${S.mu}</li></ul>
+ <h3>Diagnosis and treatment</h3><ul>
+ <li><b>diagnosis อาศัยการตรวจพบ fungus ด้วยกล้องจุลทรรศน์ใน tissue หรือ specimen อื่น และยืนยันด้วย culture</b> ${S.mu}</li>
+ <li>specimen ที่มีประโยชน์ที่สุดสำหรับ pulmonary blastomycosis: <b>sputum, bronchoalveolar lavage หรือ lung biopsy</b> ${S.mu}</li>
+ <li>และ<b>เมื่อพบ yeast ที่ bud แบบฐานกว้างตามแบบฉบับ ก็ diagnose ได้แน่นอน</b> ${S.mu}</li>
+ <li>culture: <b>รูป mycelium เลี้ยงได้ง่ายที่ 25 °C ถึง 30 °C แต่โตช้า มักต้องใช้ 4 สัปดาห์ขึ้นไป</b> ${S.mu}</li>
+ <li>และข้อสำคัญ: <b>รูป mycelium ไม่ใช่สิ่งที่ diagnose ได้ ต้องยืนยันด้วยการเปลี่ยนเป็นรูป yeast ที่ 37 °C, ด้วย exoantigen testing หรือด้วย nucleic acid probe hybridization</b> ${S.mu}</li>
+ <li>ความปลอดภัย: <b>ต้องจัดการ culture ในตู้ biosafety ที่เหมาะสม เพราะ conidia ก่อ infection ได้</b> ${S.mu}</li>
+ <li>serology: <b>การตรวจ antibody ไม่ไวและไม่จำ culture จึงมีประโยชน์น้อยใน diagnosis · การตรวจ antigen ใน serum กับปัสสาวะมีขาย แต่ไขว้กับ endemic mycosis อื่นมาก</b> ${S.mu}</li>
+ <li>และ<b>real-time PCR มีคุณค่าเมื่อทำกับเลือด tissue หรือ specimen ทางเ soil หายใจ</b> ${S.mu}</li>
+ <li>ใครต้อง treat: <b>pulmonary blastomycosis ในผู้ที่ immunocompromised และผู้ที่ disease ของ lung ลุกลามต้อง treat และผู้ที่มีหลักฐาน spread ทางเลือดทุกรายต้องได้ drug ต้าน fungus</b> ${S.mu}</li>
+ <li>drug: <b>amphotericin B สูตร lipid เป็น drug ที่เลือกสำหรับ disease ที่คุกคามชีวิตหรือลง meninges · disease อ่อนถึงปานกลางใช้ itraconazole โดยมี fluconazole, posaconazole หรือ voriconazole เป็นทางเลือก</b> ${S.mu}</li>
+ <li>และอัตราสำเร็จ: <b>70% ถึง 95% ขึ้นกับความรุนแรงและสถานะของ host ส่วนการรอดชีวิตใน patient acquired immunodeficiency syndrome อยู่ราวครึ่งหนึ่งของตัวเลขนั้น</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"cocci",k:"c",t:"Coccidioidomycosis, the great imitator",mm:"Coccidioides",leg:[],
+notes:()=>`<h3>Two species, one disease</h3><ul>
+ <li><b>coccidioidomycosis เกิดจาก species ที่แยกจากกันไม่ได้สองตัวคือ Coccidioides immitis และ Coccidioides posadasii</b> ${S.mu}</li>
+ <li>ความต่างเดียวที่สำคัญ: <b>ทั้งสองต่างกันที่การกระจายทางภูมิศาสตร์และ genotype — Coccidioides immitis อยู่เฉพาะในแคลิฟอร์เนีย ส่วน Coccidioides posadasii เป็นเหตุของ infection ส่วนใหญ่นอกแคลิฟอร์เนีย · นอกจากนั้นดูจะไม่ต่างกันใน phenotype หรือความสามารถก่อ disease</b> ${S.mu}</li>
+ <li>ชื่อเล่นที่บอกธรรมชาติของ disease: <b>เหมือน syphilis และ tuberculosis coccidioidomycosis ก่อ lesion ได้หลากหลายมาก จึงถูกเรียกว่า great imitator</b> ${S.mu}</li>
+ <li>ชื่อพ้อง: <b>coccidioidal granuloma และ San Joaquin Valley fever</b> ${S.mu}</li></ul>
+ <h3>Morphology</h3><ul>
+ <li><b>มันอยู่ในรูป mold ในธรรมชาติและเมื่อเลี้ยงที่ 25 °C และอยู่ในรูป spherule ที่สร้าง endospore ใน tissue และในเงื่อนไขจำ culture มากใน vitro</b> ${S.mu}</li>
+ <li>ใน colony: <b>การเจริญเริ่มต้นเป็นสีขาวถึงเทา ชื้นและเรียบ ภายใน 3 ถึง 4 วัน แล้วสร้าง aerial mycelium มากอย่างรวดเร็ว และ colony ข drug ยเป็นวงคล้ายดอกไม้บาน · colony ที่โตเต็มที่มักเป็นสีน้ำตาลอ่อนถึงน้ำตาลหรือม่วงอ่อน</b> ${S.mu}</li>
+ <li>ใต้กล้อง: <b>hyphae ที่เจริญสร้าง fertile hyphae ซึ่งสร้าง hyaline arthroconidia ที่สลับกันโดยคั่นด้วย disjunctor cell</b> ${S.mu}</li>
+ <li>และรูปที่ต้องจำ: <b>เมื่อถูกปล่อยออกมา conidia ที่ก่อ infection มีรูปคล้ายถังและมีขอบเป็นวงที่ปลายทั้งสอง</b> ${S.mu}</li>
+ <li>เมื่อ culture อายุมากขึ้น: <b>vegetative hyphae ก็แตกเป็น arthroconidia ด้วย</b> ${S.mu}</li>
+ <li>สิ่งที่เห็นใน tissue: <b>spherule ขนาด 20 ถึง 60 μm ที่บรรจุ endospore</b> ${S.mu}</li></ul>
+ <h3>The illness</h3><ul>
+ <li><b>Coccidioides immitis น่าจะเป็น pathogen ที่รุนแรงที่สุดในบรรดา fungus ที่ก่อ disease ในคนทั้งหมด</b> ${S.mu}</li>
+ <li>และ<b>การสูด arthroconidia เพียงไม่กี่อันก็ก่อ primary coccidioidomycosis ได้</b> ${S.mu}</li>
+ <li>ภาพของ disease แรก: <b>อาจเป็น disease ของ lung ที่ไม่มี symptom ซึ่งพบราว 60% ของ patient หรือ disease คล้าย influenza ที่หายเองซึ่งมี fever, cough, chest pain และน้ำหนักลด</b> ${S.mu}</li>
+ <li>ปฏิกิริ drug ภูมิแพ้: <b>patient primary coccidioidomycosis ราว 10% มีปฏิกิริ drug ภูมิแพ้หลายแบบที่ตามมาจาก immune complex รวมถึงผื่น maculopapular ที่แดง, erythema multiforme และ erythema nodosum</b> ${S.mu}</li>
+ <li>การหาย: <b>disease แรกมักหายโดยไม่ต้อง treat และให้ immunity ที่แข็งแรงและจำ culture ต่อ infection ซ้ำ ซึ่งตรวจได้ด้วย coccidioidin skin test</b> ${S.mu}</li>
+ <li>ตัวเลขที่น่าจำในพื้นที่ประจำถิ่น: <b>primary coccidioidal pneumonia อาจเป็นเหตุของ community-acquired pneumonia ถึง 17% ถึง 29%</b> ${S.mu}</li>
+ <li>การลุกลาม: <b>ในผู้ที่มี symptom นาน 6 สัปดาห์ขึ้นไป disease ลุกลามเป็น secondary coccidioidomycosis ซึ่งอาจมีก้อน โพรง หรือ disease ของ lung ที่ลุกลาม คิดเป็น 25% ถึง 30% ของ patient</b> ${S.mu}</li>
+ <li>และ<b>spread ไประบบเดียวหรือหลายระบบตามมาในราว 1% ของกลุ่มนั้น · ตำแหน่งนอก lung คือ skin, เนื้อเยื่ออ่อน, bone, joint และที่อื่น</b> ${S.mu}</li>
+ <li>กลุ่มเสี่ยง: <b>ผู้ที่อายุ 65 ปีขึ้นไปและผู้ติด organism HIV ได้รับผลกระทบมากเกินสัดส่วน</b> ${S.mu}</li>
+ <li>และความเสี่ยงต่อ spread กระจายสูงสุดใน: <b>บางกลุ่มชาติพันธุ์คือ Filipino, African American, Native American และ Hispanic · ผู้ชายในอัตรา 9 ต่อ 1 · หญิงตั้งครรภ์ไตรมาสที่สาม · ผู้ที่บกพร่อง immunity ระดับ cell และผู้ที่อายุน้อยมากหรือมากมาก</b> ${S.mu}</li></ul>
+ <h3>Diagnosis and treatment</h3><ul>
+ <li><b>การพบ spherule ที่สร้าง endospore ใน sputum, exudate หรือ tissue เพียงพอต่อ diagnosis</b> ${S.mu}</li>
+ <li>ความเสี่ยงของห้องปฏิบัติการ: <b>culture ที่ 25 °C ใช้เวลาหลายวันและเป็นอันตรายต่อเจ้าหน้าที่ · งานกับ mold ทุกอย่างต้องทำในตู้ biosafety ที่เหมาะสม</b> ${S.mu}</li>
+ <li>serology: <b>การตรวจ antigen และ antibody มีประโยชน์ทั้งในการคัดกรองเริ่มต้น การยืนยัน และการประเมินพ drug กรณ์ disease</b> ${S.mu}</li>
+ <li>ใครไม่ต้อง treat: <b>ผู้ที่มี infection แรกส่วนใหญ่ไม่ต้องการ treatment</b> ${S.mu}</li>
+ <li>ผู้ที่มีปัจจัยเสี่ยงร่วมหรือ symptom รุนแรง: <b>amphotericin B สูตร lipid แล้วตามด้วย azole กินเป็น treatment ต่อเนื่อง</b> ${S.mu}</li>
+ <li>และตามรูปของ disease: <b>chronic cavitary pulmonary disease ใช้ azole อย่างน้อย 1 ปี · spread นอก lung ที่ไม่ลง meninges ใช้ azole กิน · meningeal coccidioidomycosis ใช้ fluconazole โดยมี itraconazole, posaconazole หรือ voriconazole เป็นทางเลือกรอง</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"histo",k:"d",t:"Histoplasmosis",mm:"Histoplasma",leg:[],
+notes:()=>`<h3>Two varieties</h3><ul>
+ <li><b>histoplasmosis เกิดจาก Histoplasma capsulatum สองพันธุ์</b> ${S.mu}</li>
+ <li><b>var. capsulatum ก่อ infection ที่ lung และ infection ที่ spread กระจาย</b> ส่วน<b>var. duboisii ก่อ lesion ที่ skin และ bone เป็นหลัก</b> ${S.mu}</li>
+ <li>ทางเข้า: <b>การสูด microconidia ที่ก่อ infection</b> ${S.mu}</li>
+ <li>dimorphism: <b>เป็น mold ที่ใสในธรรมชาติและใน culture ที่ 25 °C และเป็น yeast ที่ bud ใน tissue ซึ่งอยู่ใน cell และใน culture ที่ 37 °C</b> ${S.mu}</li>
+ <li>สิ่งที่เห็นใน culture ที่ 25 °C: <b>mold ที่มี tuberculate macroconidia ขนาด 8 ถึง 15 μm และ microconidia รูปไข่เล็ก ๆ ขนาด 2 ถึง 4 μm</b> ${S.mu}</li>
+ <li>และใน tissue: <b>yeast ที่ bud ขนาดเล็กคือ 2 ถึง 4 μm ซึ่งอยู่ใน cell</b> ${S.mu}</li></ul>
+ <h3>Where it lives</h3><ul>
+ <li><b>พบใน soil ที่มี nitrogen สูง เช่นพื้นที่ที่ปนเปื้อนมูลนกหรือมูลค้างคาว</b> ${S.mu}</li>
+ <li>และการระบาดสัมพันธ์กับ: <b>การสัมผัสที่เกาะของนก, ถ้ำ และอาคารที่ทรุดโทรมหรือโครงการปรับปรุงเมืองที่มีการขุดและรื้อถอน</b> ${S.mu}</li>
+ <li>ใครเป็นมากที่สุด: <b>ผู้ที่ immunocompromised และเด็กมีแนวโน้มเกิด disease ที่มี symptom มากที่สุด</b> ${S.mu}</li>
+ <li>และ<b>การกลับมาทำงานของ disease และ spread กระจายพบบ่อยในผู้ที่ถูกกด immunity โดยเฉพาะผู้ที่มี acquired immunodeficiency syndrome</b> ${S.mu}</li></ul>
+ <h3>What happens after inhalation</h3><ul>
+ <li><b>microconidia งอกเป็น yeast ภายใน lung แล้วอาจอยู่เฉพาะที่หรือ spread ทางเลือดหรือทาง lymphatic</b> ${S.mu}</li>
+ <li>และสิ่งที่เป็นหัวใจของพ drug ธิกำเนิด: <b>microconidia ถูก macrophage ของ lung และ neutrophil กลืนอย่างรวดเร็ว และคิดว่าการเปลี่ยนเป็นรูป yeast ที่เป็น parasite เกิดขึ้นภายใน cell</b> ${S.mu}</li>
+ <li>สัดส่วนที่ไม่มี symptom: <b>infection ที่ไม่มี symptom เกิดใน 90% ของผู้ที่สัมผัส organism ปริมาณน้อย</b> ${S.mu}</li>
+ <li>แต่<b>เมื่อสัมผัส organism ปริมาณมาก คนส่วนใหญ่จะมี symptom บ้าง</b> ${S.mu}</li>
+ <li>รูปเฉียบพลันที่หายเอง: <b>disease คล้าย influenza ที่มี fever, หนาวสั่น, headache, cough, myalgia และ chest pain · ภาพรังสีอาจเห็นต่อมโตที่ hilum หรือ mediastinum และ infiltrate เป็นหย่อม</b> ${S.mu}</li>
+ <li>และ<b>infection เฉียบพลันส่วนใหญ่หายด้วยการดูแลประคับประคองและไม่ต้องการ drug ต้าน fungus</b> ${S.mu}</li>
+ <li>ภาวะแทรกซ้อนที่พบน้อย: <b>หลังสัมผัส organism ปริมาณมากอาจเกิด acute respiratory distress syndrome</b> ${S.mu}</li>
+ <li>และในราว 10% ของ patient: <b>ผลตามหลังที่มี inflammation เช่นต่อมโตที่คงอยู่ร่วมกับการอุดกั้นของ bronchus, arthritis, arthralgia หรือ pericarditis</b> ${S.mu}</li>
+ <li>ภาวะแทรกซ้อนที่พบน้อยอีกอย่าง: <b>mediastinal fibrosis ซึ่งการตอบสนองของ host ที่คงอยู่ทำให้เกิด fibrosis มหาศาลและรัดโครงสร้างใน mediastinum รวมถึงหัวใจและหลอดเลือดใหญ่</b> ${S.mu}</li></ul>
+ <h3>Diagnosis and treatment</h3><ul>
+ <li><b>ใช้การส่องกล้องจุลทรรศน์โดยตรง, culture, serology ทั้ง antigen และ antibody, β-d-glucan และ PCR</b> ${S.mu}</li>
+ <li>ที่ไหนพบรูป yeast ได้: <b>sputum, bronchoalveolar lavage, ฟิล์มเลือด, bone marrow และ tissue ที่ย้อมด้วย Giemsa, Gomori methenamine silver หรือ periodic acid-Schiff</b> ${S.mu}</li>
+ <li>และ<b>culture ต้องจัดการในตู้ biosafety</b> ${S.mu}</li>
+ <li>ความไวของการตรวจ antigen: <b>การตรวจ antigen ใน serum, cerebrospinal fluid และปัสสาวะไวถึง 92% ใน disease ที่ spread กระจาย</b> ${S.mu}</li>
+ <li>treatment: <b>infection เฉียบพลันรุนแรง, chronic pulmonary histoplasmosis และ infection ที่ spread กระจาย ล้วนใช้ amphotericin B สูตร lipid แล้วตามด้วย itraconazole กิน</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"paracocci",k:"e",t:"Paracoccidioidomycosis and talaromycosis",mm:"Paracoccidioides · Talaromyces",leg:[],
+draw:()=>tbl(["","Paracoccidioidomycosis","Talaromycosis marneffei"],[
+ ["Organism","Paracoccidioides brasiliensis และ Paracoccidioides lutzii","Talaromyces marneffei ซึ่งเดิมชื่อ Penicillium marneffei"],
+ ["Mold at 25 °C","mold ที่โตช้า มี microconidia กลมขนาด 2 ถึง 3 μm และ intercalary chlamydospore","mold ที่มีเม็ดสีแดงซึ่ง spread ลงอาหาร และ conidiophore ที่จบด้วย penicillus ชัดเจน"],
+ ["Yeast at 37 °C","yeast ขนาดใหญ่คือ 15 ถึง 30 μm ที่มี bud หลายอันพร้อมกัน จึงได้รูปที่เรียกว่า pilot wheel","yeast ที่มีรูปหลากหลายและยืด drug ว ขนาด 1 ถึง 8 μm ที่มี septum ขวางและแบ่งตัวด้วย fission ไม่ใช่ bud"],
+ ["Specimens","sputum, bronchoalveolar lavage, tissue","blood, bone marrow, tissue, cerebrospinal fluid"],
+ ["Treatment","itraconazole เป็น treatment ที่เลือกสำหรับ disease ส่วนใหญ่ · รูปรุนแรงหรือดื้อใช้ amphotericin B สูตร lipid แล้วตามด้วย itraconazole หรือ sulfonamide","amphotericin B 2 สัปดาห์แล้วตามด้วย itraconazole อีก 10 สัปดาห์ · fluconazole ล้มเหลวบ่อยจึงไม่แนะนำ"]]),
+notes:()=>`<h3>Paracoccidioidomycosis</h3><ul>
+ <li>ชื่อเก่า: <b>South American blastomycosis</b> ${S.mu}</li>
+ <li>ทางเข้า: <b>การสูด หรืออาจเป็นการถูกทิ่มด้วย conidia หรือชิ้นส่วน hyphae</b> ${S.mu}</li>
+ <li>สิ่งที่ยังไม่ทราบ: <b>ที่อยู่ทางนิเวศของมันยังไม่ถูกกำหนดชัด</b> ${S.mu}</li>
+ <li>ใครเป็น: <b>disease ที่ชัดเจนพบไม่บ่อยในเด็กและวัยรุ่น · ในผู้ใหญ่พบมากกว่าในผู้ชายอายุ 30 ถึง 50 ปี</b> ${S.mu}</li>
+ <li>และ<b>patient ที่มี disease ชัดเจนส่วนใหญ่อาศัยในชนบทและสัมผัส soil อย่างใกล้ชิด · ไม่มีรายงานการระบาดหรือ spread จากคนสู่คน</b> ${S.mu}</li>
+ <li>การดำเนิน disease: <b>อาจไม่มี symptom ทางคลินิกหรือลุกลาม โดยมีรูปของ lung ทั้งเฉียบพลันและเรื้อรัง และรูปที่ spread กระจายทั้งเฉียบพลัน กึ่งเฉียบพลันและเรื้อรัง</b> ${S.mu}</li>
+ <li>และข้อที่คล้าย tuberculosis: <b>infection แรกส่วนใหญ่หายเอง แต่ organism อาจสงบอยู่นานแล้วกลับมาทำงานเมื่อการป้องกันของ host เสียไป</b> ${S.mu}</li>
+ <li>รูปกึ่งเฉียบพลันที่ spread กระจาย: <b>พบใน patient อายุน้อยและผู้ที่ immunocompromised โดยมีต่อมโตชัดเจน, อวัยวะโต, การกระทบ bone marrow และ symptom ที่ bone กับ joint ซึ่งเลียนแบบ osteomyelitis · ไม่พบ lesion ที่ lung และ mucosa ในรูปนี้</b> ${S.mu}</li>
+ <li>ในผู้ใหญ่: <b>มักมาด้วยรูปเรื้อรังของ lung ซึ่งมักเป็น symptom เดียว และดำเนินช้าเป็นเดือนถึงปี โดยมี cough ที่คงอยู่, sputum เป็นหนอง, chest pain, น้ำหนักลด, dyspnea และ fever · lesion ที่ lung เป็นก้อน แทรกซึม พังผืดและเป็นโพรง</b> ${S.mu}</li>
+ <li>และ<b>แม้ 25% ของ patient มี symptom เฉพาะที่ lung infectionspread ไปนอก lung ได้ถ้าไม่ diagnose และ treat</b> ${S.mu}</li>
+ <li>ตำแหน่งนอก lung ที่เด่น: <b>skin และ mucosa, lymph node, adrenal gland, liver, spleen, central nervous system และ bone</b> ${S.mu}</li>
+ <li>ลักษณะที่ต้องจำ: <b>lesion ที่ mucosa เจ็บและเป็นแผล และมักจำกัดอยู่ที่ mouth, lip, gum และ palate · มากกว่า 90% ของ patient เหล่านี้เป็นผู้ชาย</b> ${S.mu}</li>
+ <li>diagnosis: <b>การพบรูป yeast ที่เป็นลักษณะเฉพาะ คือรูปไข่ถึงกลม ผนังหักเหแสงสองชั้น และมี bud เดียวหรือหลายอันซึ่งให้รูป pilot wheel</b> ${S.mu}</li>
+ <li>และ<b>ควรจัดการ culture ในตู้ biosafety · serology ช่วยทั้งการเสนอ diagnosis และการประเมินการตอบสนองต่อ treatment</b> ${S.mu}</li></ul>
+ <h3>Talaromycosis marneffei</h3><ul>
+ <li>ความสำคัญในภูมิภาคนี้: <b>Talaromyces marneffei กลายเป็น pathogen ที่เด่นในผู้ติด organism HIV ในเอเชียตะวันออกเฉียงใต้ และ talaromycosis กลายเป็นตัวบ่งชี้แรกของ infection HIV ในภูมิภาคนี้</b> ${S.mu}</li>
+ <li>ที่มา: <b>มันถูกแยกครั้งแรกจาก bamboo rat คือ Rhizomys sinensis ในเวียดนามเมื่อปี 1956</b> ${S.mu}</li>
+ <li>แต่ปัจจัยเสี่ยงที่แท้จริง: <b>การสัมผัส soil และสารที่กำลังเน่า โดยเฉพาะในสภาพชื้นและมีฝน น่าจะเป็นปัจจัยสำคัญ และอาชีพเกษตรกรรมสัมพันธ์กับความเสี่ยงที่สูงขึ้นอย่างเป็นอิสระ</b> ${S.mu}</li>
+ <li>ปริศนาที่ยังเหลือ: <b>ความพ drugdrug มแยก organism จาก soil สำเร็จได้จำกัด และยังไม่มีหลักฐานของแหล่งในสิ่งแวดล้อม · organism จาก bamboo rat กับจากคนมี genotype เหมือนกัน ซึ่งอาจหมายความว่า rat เป็นพาหะ หรือทั้งคนและ rat ติดจากแหล่งในสิ่งแวดล้อมที่ยังไม่พบ</b> ${S.mu}</li>
+ <li>ภาพทางคลินิก: <b>มันเลียนแบบ tuberculosis, leishmaniasis และ opportunistic infection อื่นที่สัมพันธ์กับ acquired immunodeficiency syndrome เช่น histoplasmosis และ cryptococcosis</b> ${S.mu}</li>
+ <li>symptom: <b>fever, cough, infiltrate ที่ lung, ต่อมโต, อวัยวะโต, anemia, leukopenia และ thrombocytopenia</b> ${S.mu}</li>
+ <li>และลักษณะที่ต้องจำ: <b>lesion ที่ skin สะท้อน spread ทางเลือด และดูคล้าย molluscum contagiosum ที่ face และลำตัว</b> ${S.mu}</li>
+ <li>สิ่งที่บ่งชี้ใน culture: <b>การแยกได้ mold ที่มีรูปร่างแบบ Penicillium และมีเม็ดสีแดงที่ spread ลงอาหาร บ่งชี้อย่างมาก และการเปลี่ยนเป็นระยะ yeast ที่ 37 °C เป็นการยืนยัน</b> ${S.mu}</li>
+ <li>และสิ่งที่ diagnose ได้ทันที: <b>การเห็น yeast รูปรีที่แบ่งด้วย fission อยู่ใน cell ที่กลืนกิน ใน buffy coat หรือใน smear ของ bone marrow, lesion ที่เป็นแผลที่ skin หรือ lymph node</b> ${S.mu}</li>
+ <li>treatment ต่อเนื่อง: <b>patient acquired immunodeficiency syndrome อาจต้องการ itraconazole หรือ voriconazole ตลอดชีวิตเพื่อกันการกลับเป็นซ้ำ</b> ${S.mu}</li></ul>`});
+
+atlasFinish();
+</script>
+<script src="../atlas/render.js"></script>
+</body>
+</html>

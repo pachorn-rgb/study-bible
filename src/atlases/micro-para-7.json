@@ -1,0 +1,28 @@
+{
+ "id": "micro-para-7",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Parasitology",
+ "draft": false,
+ "title_tag": "Arthropods",
+ "h1": "Arthropods",
+ "lede": "arthropod ที่เป็น vector ของโรค และที่ก่อโรคด้วยตัวมันเอง · spider, scorpion, mite, tick, mosquito, fly, louse, flea, bug และ insect ที่ต่อย · อ่านจาก Murray บท 77",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 77 Arthropods"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Parasitology"],
+  "title": "Arthropods",
+  "src": "Murray 9e Ch 77",
+  "desc": "ตารางรวม vector กับ pathogen และโรคของแต่ละตัว ตั้งแต่ Ixodes ถึง triatomid bug, สี่กลไกที่ arthropod ก่อโรค, ตารางเทียบ black widow กับ brown recluse spider ทั้ง venom และกลุ่มอาการ, scorpion กับ venom สองแบบ, Sarcoptes scabiei พร้อมวิธีขูด skin ที่ถูกต้องและ Norwegian scabies, Demodex, chigger กับ scrub typhus, hard เทียบ soft tick พร้อม tick paralysis และวิธีเอา tick ออก, Diptera ที่ดูดเลือดทั้งกลุ่ม, ตารางเทียบ louse สามตัวกับบทบาท vector ของ body louse, flea กับ Tunga penetrans, bedbug เทียบ triatomid bug กับ Romaña sign, ตารางเทียบ myiasis สามแบบ และ Hymenoptera ที่ต่อย",
+  "ch": "Murray Ch 77",
+  "sort": 32,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}
