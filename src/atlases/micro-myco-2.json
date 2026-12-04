@@ -1,0 +1,28 @@
+{
+ "id": "micro-myco-2",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Mycology",
+ "draft": false,
+ "title_tag": "Superficial, cutaneous and subcutaneous mycoses",
+ "h1": "Superficial, cutaneous and subcutaneous mycoses",
+ "lede": "fungus ที่อยู่แค่ชั้น keratin ที่ตายแล้ว, fungus ที่ย่อย keratin ได้จริง และ fungus ที่ถูกหนามทิ่มเข้าไปใต้ skin แล้วอยู่ที่นั่นเป็นปี · อ่านจาก Murray บท 62 และ 63",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 62 Superficial and Cutaneous Mycoses และ Ch 63 Subcutaneous Mycoses"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Mycology"],
+  "title": "Superficial, cutaneous and subcutaneous mycoses",
+  "src": "Murray 9e Ch 62–63",
+  "desc": "Malassezia furfur complex กับ pityriasis versicolor และเหตุที่รอยโรคจางในคนผิวเข้ม, collarette รอบจุดที่ bud แยกออก, tinea nigra จาก Hortaea werneckii ที่ดูคล้าย melanoma, white piedra จาก Trichosporon กับ black piedra จาก Piedraia hortae, dermatophyte สามสกุลที่ keratinophilic และ keratinolytic, การแบ่งเป็น geophilic zoophilic และ anthropophilic, tinea ทั้งหกชื่อตามตำแหน่ง, ectothrix เทียบ endothrix เทียบ favic, Wood lamp, onychomycosis, lymphocutaneous sporotrichosis กับ asteroid body, chromoblastomycosis กับ muriform cell ที่เรียกว่า Medlar body, eumycotic mycetoma กับ grain ใน sinus tract และ entomophthoromycosis",
+  "ch": "Murray Ch 62–63",
+  "sort": 23,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}

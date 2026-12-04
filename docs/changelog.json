@@ -1,5 +1,17 @@
 [
  {
+  "v": "6.118",
+  "date": "2026-11-23",
+  "th": [
+   "เริ่มบท Mycology — atlas แรกคือ Fungal biology, diagnosis and antifungal drugs",
+   "ครอบคลุม Kingdom Fungi, yeast เทียบ mold, spore แบบอาศัยเพศและไม่อาศัยเพศ, teleomorph เทียบ anamorph",
+   "primary pathogen สี่ตัวกับ thermal dimorphism, opportunistic pathogen และ mycotoxicosis",
+   "สีย้อมทาง mycology ทุกตัว, อาหารเลี้ยงเชื้อกับกับดักของ cycloheximide, PNA FISH และ MALDI-TOF",
+   "ยาต้าน fungus ทุกกลุ่มพร้อมเป้าของแต่ละกลุ่ม ตั้งแต่ allylamine ถึง echinocandin",
+   "เพิ่ม atlas Superficial, cutaneous and subcutaneous mycoses — pityriasis versicolor, tinea nigra, piedra, dermatophyte กับ tinea ทุกตำแหน่ง, sporotrichosis, chromoblastomycosis, mycetoma และ entomophthoromycosis"
+  ]
+ },
+ {
   "v": "6.116",
   "date": "2026-11-23",
   "th": [

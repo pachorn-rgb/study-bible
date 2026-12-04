@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#0B0D11"><link rel="apple-touch-icon" href="../icons/icon-180.png">
+<script src="../app.js" defer></script>
+<title>Superficial, cutaneous and subcutaneous mycoses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../design/sb.css">
+<link rel="stylesheet" href="../atlas/atlas.css">
+<link rel="stylesheet" href="../atlas/micro.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="sb-hero">
+    <div class="sb-eyebrow">Microbiology · Mycology</div>
+    <h1>Superficial, cutaneous and subcutaneous mycoses</h1>
+    <p class="sb-lede">fungus ที่อยู่แค่ชั้น keratin ที่ตายแล้ว, fungus ที่ย่อย keratin ได้จริง และ fungus ที่ถูกหนามทิ่มเข้าไปใต้ skin แล้วอยู่ที่นั่นเป็นปี · อ่านจาก Murray บท 62 และ 63</p>
+    <div class="sb-sources"><span class="sb-src"><i class="murray">Mu</i>Murray Medical Microbiology 9e · Ch 62 Superficial and Cutaneous Mycoses และ Ch 63 Subcutaneous Mycoses</span></div>
+    <div class="pstats" id="pstats"></div>
+  </header>
+  <div class="mbar"><button class="ar" type="button" id="mprev" aria-label="Previous topic">‹</button><button class="open" type="button" id="mopen" aria-label="Open contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><small id="mgrp"></small><b id="mtop"></b></span></button><button class="ar" type="button" id="mnext" aria-label="Next topic">›</button></div>
+  <div class="shell">
+  <aside class="side toc" id="side" aria-label="Contents"></aside>
+  <main><div id="flow"></div><nav class="steps" id="steps" aria-label="Chapters"></nav></main>
+  </div>
+</div>
+<div class="drawer" id="drawer" hidden><div class="pane toc" id="dpane" role="dialog" aria-modal="true" aria-label="Contents"></div><div class="dim" id="ddim"></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><div class="bar"><b id="lbt"></b><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="lbx" aria-label="Close">✕</button></div><div class="sc" id="lbsc"><img id="lbi" alt=""></div></div>
+<script>const ATLAS={"id": "micro-myco-2", "kind": "patho", "sys": "Microbiology", "root": "Microbiology", "mmh": "map", "mapT": "Topic map", "leg": false, "drugs": false};</script>
+<script src="../atlas/core.js"></script>
+<script>
+/* ---------------------------------------------------------------------
+   Microbiology drawing helpers.
+   Everything here draws the real thing: membranes have leaflets, walls are
+   woven, cytoplasm has grain. Nothing here draws a captioned box.
+   --------------------------------------------------------------------- */
+
+/* deterministic pseudo-random — same picture on every reload */
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+
+/* closed seeded wobble — periodic over 2π so blobs always shut cleanly */
+function mwobC(seed, amp = 1) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28];
+  return a => amp * (Math.sin(a * 3 + p[0]) * .55 + Math.sin(a * 5 + p[1]) * .3 + Math.sin(a * 7 + p[2]) * .15);
+}
+
+/* open seeded wobble for baselines */
+function mwob(seed, amp = 1) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28];
+  return t => amp * (Math.sin(t / 47 + p[0]) * .6 + Math.sin(t / 23 + p[1]) * .28 + Math.sin(t / 11 + p[2]) * .12);
+}
+
+/* an organic cell outline — never a perfect ellipse */
+function mblob(cx, cy, rx, ry, seed, wob = .055, n = 72) {
+  const w = mwobC(seed); let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 + w(a) * wob;
+    d += (i ? "L" : "M") + (cx + Math.cos(a) * rx * k).toFixed(1) + "," + (cy + Math.sin(a) * ry * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* a rod with rounded caps and a living outline */
+function mrod(cx, cy, len, rad, seed, wob = .05, n = 76) {
+  const w = mwobC(seed), h = Math.max(0, len / 2 - rad); let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 + w(a) * wob;
+    const x = Math.cos(a), y = Math.sin(a);
+    d += (i ? "L" : "M") + (cx + x * rad * k + (x > 0 ? h : -h)).toFixed(1) + "," + (cy + y * rad * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* grain: the texture that stops a fill looking like plastic */
+function mgrain(x, y, w, h, n, seed, cls = "m-gr", rad = .8) {
+  const q = rng(seed); let b = "";
+  for (let i = 0; i < n; i++)
+    b += `<circle class="${cls}" cx="${(x + q() * w).toFixed(1)}" cy="${(y + q() * h).toFixed(1)}" r="${(rad * (.45 + q())).toFixed(2)}"/>`;
+  return b;
+}
+
+/* grain clipped to a path — for cytoplasm inside a cell */
+function mgrainIn(id, path, x, y, w, h, n, seed, cls = "m-gr", rad = .8) {
+  return `<clipPath id="${id}"><path d="${path}"/></clipPath>`
+    + `<g clip-path="url(#${id})">${mgrain(x, y, w, h, n, seed, cls, rad)}</g>`;
+}
+
+/* ---------------------------------------------------------------------
+   Phospholipid bilayer along a baseline yf(x).
+   up/down decide which leaflet the tails point from; this is drawn as
+   heads and tails, never as a coloured band.
+   --------------------------------------------------------------------- */
+function mbil(x0, x1, yf, o = {}) {
+  const h = o.h || 15, step = o.step || 8.2, hr = o.hr || 3.05,
+    core = o.core || "m-core", head = o.head || "m-head", tail = o.tail || "m-tail";
+  const N = Math.max(2, Math.round((x1 - x0) / step));
+  let top = "", bot = "";
+  for (let i = 0; i <= N; i++) { const x = x0 + (x1 - x0) * i / N, y = yf(x); top += (i ? "L" : "M") + x.toFixed(1) + "," + (y - h / 2).toFixed(1); }
+  for (let i = N; i >= 0; i--) { const x = x0 + (x1 - x0) * i / N, y = yf(x); bot += "L" + x.toFixed(1) + "," + (y + h / 2).toFixed(1); }
+  let b = `<path class="${core}" d="${top + bot}Z"/>`;
+  for (let x = x0 + step / 2; x < x1; x += step) {
+    const y = yf(x), ty = y - h / 2 + hr * .92, by = y + h / 2 - hr * .92;
+    b += `<circle class="${head}" cx="${x.toFixed(1)}" cy="${ty.toFixed(1)}" r="${hr}"/>`
+      + `<circle class="${head}" cx="${x.toFixed(1)}" cy="${by.toFixed(1)}" r="${hr}"/>`;
+    const inT = ty + hr * .8, inB = by - hr * .8, mid = (inT + inB) / 2;
+    b += `<path class="${tail}" d="M${(x - 1.15).toFixed(1)},${inT.toFixed(1)} Q${(x - 2.1).toFixed(1)},${mid.toFixed(1)} ${(x - 1.15).toFixed(1)},${(mid - .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x + 1.15).toFixed(1)},${inT.toFixed(1)} Q${(x + 2.1).toFixed(1)},${mid.toFixed(1)} ${(x + 1.15).toFixed(1)},${(mid - .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x - 1.15).toFixed(1)},${inB.toFixed(1)} Q${(x - 2.1).toFixed(1)},${mid.toFixed(1)} ${(x - 1.15).toFixed(1)},${(mid + .6).toFixed(1)}"/>`
+      + `<path class="${tail}" d="M${(x + 1.15).toFixed(1)},${inB.toFixed(1)} Q${(x + 2.1).toFixed(1)},${mid.toFixed(1)} ${(x + 1.15).toFixed(1)},${(mid + .6).toFixed(1)}"/>`;
+  }
+  return b;
+}
+
+/* ---------------------------------------------------------------------
+   Woven peptidoglycan: glycan strands running across, peptide bridges
+   linking them. rows = how many layers thick.
+   --------------------------------------------------------------------- */
+function mpgl(x0, x1, yf, rows, gap, seed, o = {}) {
+  const w = mwob(seed, o.amp === undefined ? 1.6 : o.amp), q = rng(seed + 11);
+  const strand = (y0, cls) => {
+    let d = ""; for (let x = x0; x <= x1; x += 6) d += (x === x0 ? "M" : "L") + x.toFixed(1) + "," + (yf(x) + y0 + w(x)).toFixed(1);
+    return `<path class="${cls}" d="${d}"/>`;
+  };
+  let b = "";
+  for (let r = 0; r < rows; r++) {
+    const y0 = r * gap;
+    b += strand(y0, r % 2 ? "m-gly2" : "m-gly");
+    if (r < rows - 1) for (let x = x0 + 7 + q() * 9; x < x1 - 5; x += 15 + q() * 11) {
+      const ya = yf(x) + y0 + w(x), yb = yf(x) + y0 + gap + w(x);
+      const dx = (q() - .5) * 5;
+      b += `<path class="m-pep" d="M${x.toFixed(1)},${ya.toFixed(1)} L${(x + dx).toFixed(1)},${yb.toFixed(1)}"/>`;
+    }
+  }
+  return b;
+}
+
+/* teichoic acid: a beaded strand threading out through the wall */
+function mteic(x, yTop, yBot, seed, beads) {
+  const q = rng(seed); let d = `M${x},${yBot}`, b = "";
+  const n = beads || Math.max(3, Math.round((yBot - yTop) / 9));
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, y = yBot + (yTop - yBot) * t, xx = x + Math.sin(t * 7 + q() * 2) * 2.4;
+    d += ` L${xx.toFixed(1)},${y.toFixed(1)}`;
+    b += `<circle class="m-teicb" cx="${xx.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5"/>`;
+  }
+  return `<path class="m-teic" d="${d}"/>` + b;
+}
+
+/* LPS: core sugars then a waving O-antigen chain of beads */
+function mlps(x, y, seed, len) {
+  const q = rng(seed); let d = `M${x},${y}`, b = "";
+  const n = len || 7;
+  for (let i = 1; i <= n; i++) {
+    const yy = y - i * 6.4, xx = x + Math.sin(i * .9 + q() * 3) * 3.6;
+    d += ` L${xx.toFixed(1)},${yy.toFixed(1)}`;
+    b += `<circle class="${i <= 2 ? "m-oantib" : "m-oantib"}" cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="${i <= 2 ? 2.1 : 1.6}"/>`;
+  }
+  return `<path class="m-oanti" d="${d}"/>` + b;
+}
+
+/* mycolic acids: very long tails packed shoulder to shoulder */
+function mmyco(x0, x1, yBase, hgt, seed, step) {
+  const q = rng(seed); let b = "";
+  for (let x = x0; x < x1; x += (step || 5.2)) {
+    const k = .8 + q() * .4, h = hgt * k, bend = (q() - .5) * 4;
+    b += `<path class="m-myco" d="M${x.toFixed(1)},${yBase} C${(x + bend).toFixed(1)},${(yBase - h * .45).toFixed(1)} ${(x - bend).toFixed(1)},${(yBase - h * .7).toFixed(1)} ${(x + bend * .6).toFixed(1)},${(yBase - h).toFixed(1)}"/>`;
+  }
+  return b;
+}
+
+/* a label on a thin leader line with a dot at the thing it names */
+function mlead(px, py, tx, ty, s, o = {}) {
+  if (!ST.labels) return "";
+  const a = o.a || (tx < px ? "end" : "start");
+  return `<path class="m-lead" d="M${px},${py} L${tx},${ty}"/>`
+    + `<circle class="m-dot" cx="${px}" cy="${py}" r="1.9"/>`
+    + T(tx + (a === "end" ? -5 : 5), ty + 4, s, { a, c: o.c || "s" });
+}
+
+/* plain label, respecting the Labels toggle */
+const mL = (x, y, s, o) => ST.labels ? T(x, y, s, o) : "";
+
+/* a leader line carrying two short lines of text — long labels never fit */
+function mlead2(px, py, tx, ty, lines, o = {}) {
+  if (!ST.labels) return "";
+  const a = o.a || (tx < px ? "end" : "start"), dx = a === "end" ? -5 : 5;
+  let b = `<path class="m-lead" d="M${px},${py} L${tx},${ty}"/>`
+    + `<circle class="m-dot" cx="${px}" cy="${py}" r="1.9"/>`;
+  lines.forEach((l, i) => { b += T(tx + dx, ty + 4 + i * 15, l, { a, c: i ? "s m" : (o.c || "bh") }) });
+  return b;
+}
+
+/* a closed, lobed loop — what a relaxed circular chromosome actually looks like */
+function mloop(cx, cy, R, seed, lob = .3, n = 220, sq = .8) {
+  const r = rng(seed), p = [r() * 6.28, r() * 6.28, r() * 6.28]; let d = "";
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2;
+    const k = 1 + lob * (Math.sin(a * 3 + p[0]) * .5 + Math.sin(a * 5 + p[1]) * .32 + Math.sin(a * 8 + p[2]) * .18);
+    d += (i ? "L" : "M") + (cx + Math.cos(a) * R * k).toFixed(1) + "," + (cy + Math.sin(a) * R * sq * k).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* a tailed phage, drawn with its facets, striated sheath and fibres */
+function mphage(cx, cy, s = 1) {
+  const R = 44 * s, hy = cy - 4 * s; let b = "";
+  const V = [...Array(6)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + Math.cos(a) * R, hy + Math.sin(a) * R] });
+  b += `<path class="m-head" d="M${V.map(v => v[0].toFixed(1) + "," + v[1].toFixed(1)).join(" L")}Z"/>`;
+  [0, 2, 4].forEach(i => { b += `<path class="m-face" d="M${cx},${hy} L${V[i][0].toFixed(1)},${V[i][1].toFixed(1)}"/>` });
+  /* the genome, coiled inside the head */
+  b += `<path class="m-pdna" d="${mloop(cx, hy, R * .42, 9, .34, 120, .9)}"/>`;
+  const ty = hy + R, L = 52 * s, w = 9 * s;
+  b += `<rect class="m-tail" x="${cx - w - 3}" y="${ty - 2}" width="${(w + 3) * 2}" height="${6 * s}" rx="2"/>`
+    + `<rect class="m-tail" x="${cx - w}" y="${ty + 5 * s}" width="${w * 2}" height="${L}" rx="2"/>`;
+  for (let i = 1; i * 7 * s < L; i++) b += `<path class="m-face" d="M${cx - w},${(ty + 5 * s + i * 7 * s).toFixed(1)} L${cx + w},${(ty + 5 * s + i * 7 * s).toFixed(1)}"/>`;
+  const by = ty + 5 * s + L;
+  b += `<rect class="m-tail" x="${cx - w - 6}" y="${by}" width="${(w + 6) * 2}" height="${6 * s}" rx="3"/>`;
+  [-1, 1].forEach(sg => {
+    b += `<path class="m-fib" d="M${cx + sg * (w + 4)},${by + 6 * s} q${sg * 12 * s},${10 * s} ${sg * 8 * s},${24 * s}"/>`
+      + `<path class="m-fib" d="M${cx + sg * (w + 1)},${by + 6 * s} q${sg * 20 * s},${6 * s} ${sg * 24 * s},${18 * s}"/>`;
+  });
+  return b;
+}
+
+/* ---------------------------------------------------------------------
+   A skin cross-section. Layers are drawn with their own texture — corneum
+   flakes, granular cells, collagen bundles, fat lobules — so a lesion can
+   be placed at the depth it actually occupies.
+   Returns {y:{corn,gran,spin,basal,derm,subq,fasc,musc,bot}} for callers.
+   --------------------------------------------------------------------- */
+function mskin(x0, x1, y0, o = {}) {
+  const sc = o.scale || 1, w = x1 - x0;
+  const y = { top: y0, corn: y0 + 14 * sc, gran: y0 + 24 * sc, spin: y0 + 52 * sc, derm: y0 + 128 * sc, subq: y0 + 182 * sc, fasc: y0 + 194 * sc, bot: y0 + 230 * sc };
+  const wv = mwob(o.seed || 3, 2.4), q = rng((o.seed || 3) + 31);
+  const band = (a, b, cls) => {
+    let d = `M${x0},${a(x0)}`; for (let x = x0; x <= x1; x += 6) d += `L${x.toFixed(1)},${a(x).toFixed(1)}`;
+    for (let x = x1; x >= x0; x -= 6) d += `L${x.toFixed(1)},${b(x).toFixed(1)}`;
+    return `<path class="${cls}" d="${d}Z"/>`;
+  };
+  const f = v => x => v + wv(x);
+  let b = band(f(y.top), f(y.corn), "m-corn") + band(f(y.corn), f(y.gran), "m-gran")
+    + band(f(y.gran), f(y.spin), "m-spin") + band(f(y.spin), f(y.derm), "m-derm")
+    + band(f(y.derm), f(y.subq), "m-subq") + band(f(y.subq), f(y.fasc), "m-fasc")
+    + band(f(y.fasc), f(y.bot), "m-musc");
+  /* corneum: flattened, overlapping squames */
+  for (let x = x0 + 4; x < x1; x += 13) {
+    const yy = y.top + wv(x) + 4 + (q() * 5);
+    b += `<path class="m-kera" d="M${x.toFixed(1)},${yy.toFixed(1)} q${6},${-1.6} ${12},0"/>`;
+  }
+  /* granular + spinous: polygonal keratinocytes, flatter nearer the surface */
+  for (let yy = y.corn + 5; yy < y.spin - 2; yy += 9)
+    for (let x = x0 + 6 + (yy % 2 ? 6 : 0); x < x1 - 4; x += 15)
+      b += `<path class="m-kcell" d="${mblob(x, yy + wv(x), 7, 3.6, Math.round(x + yy), .12, 14)}"/>`;
+  /* dermis: collagen bundles running with the surface */
+  for (let i = 0; i < 26; i++) {
+    const yy = y.spin + 6 + q() * (y.derm - y.spin - 10), x = x0 + q() * (w - 60), L = 30 + q() * 60;
+    b += `<path class="m-coll" d="M${x.toFixed(1)},${(yy + wv(x)).toFixed(1)} q${(L / 2).toFixed(0)},${(q() * 7 - 3.5).toFixed(1)} ${L.toFixed(0)},0"/>`;
+  }
+  /* subcutis: fat lobules */
+  for (let x = x0 + 14; x < x1 - 8; x += 29)
+    b += `<path class="m-fat" d="${mblob(x, (y.derm + y.subq) / 2 + wv(x), 14, 11, Math.round(x), .1, 20)}"/>`;
+  return { b, y, wv };
+}
+
+/* a hair follicle sunk into the dermis, with its shaft */
+function mfoll(x, y, depth, wv, o = {}) {
+  const w = o.w || 9, bulb = o.bulb || 13;
+  let b = `<path class="m-foll" d="M${x - w},${(y.top + wv(x)).toFixed(1)} L${x - w},${y.derm - bulb} q0,${bulb} ${w},${bulb} q${w},0 ${w},${-bulb} L${x + w},${(y.top + wv(x)).toFixed(1)} Z"/>`;
+  if (o.hair !== false) b += `<path class="m-hair" d="M${x},${y.derm - 6} L${x},${y.top + wv(x) - (o.out || 16)}"/>`;
+  return b;
+}
+
+/* a blood agar plate seen from above, with one hemolysis pattern per sector */
+function magar(cx, cy, R, sectors, seed = 5) {
+  const q = rng(seed);
+  let b = `<circle class="m-agar" cx="${cx}" cy="${cy}" r="${R}"/>`;
+  sectors.forEach(([cls, ang], i) => {
+    const a0 = ang - Math.PI * 2 / sectors.length / 2, a1 = ang + Math.PI * 2 / sectors.length / 2;
+    const px = cx + Math.cos(ang) * R * .52, py = cy + Math.sin(ang) * R * .52;
+    for (let k = 0; k < 5; k++) {
+      const aa = a0 + (a1 - a0) * (.2 + q() * .6), rr = R * (.3 + q() * .45);
+      const x = cx + Math.cos(aa) * rr, y = cy + Math.sin(aa) * rr;
+      if (cls) b += `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(cls === "m-beta" ? 11 : 8).toFixed(1)}"/>`;
+      b += `<circle class="m-col" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.6 + q()).toFixed(1)}"/>`;
+    }
+  });
+  return b;
+}
+
+/* a pair of kidney-bean diplococci, flat faces together — the Neisseria look */
+function mdiplo(cx, cy, r, seed, rot = 0, cls = "m-body2") {
+  let out = "";
+  [-1, 1].forEach((sg, i) => {
+    const w = mwobC(seed + i * 7); let d = "";
+    for (let k = 0; k <= 56; k++) {
+      const a = k / 56 * Math.PI * 2, c = Math.cos(a);
+      /* flatten, then dish in, the face that meets the partner */
+      const flat = 1 - .34 * Math.max(0, sg * c) - .12 * Math.pow(Math.max(0, sg * c), 3);
+      const rr = r * flat * (1 + w(a) * .05);
+      d += (k ? "L" : "M") + (cx + sg * r * .96 + Math.cos(a) * rr).toFixed(1) + "," + (cy + Math.sin(a) * rr * 1.04).toFixed(1);
+    }
+    out += `<path class="${cls}" d="${d}Z"/>`
+      + `<ellipse class="m-in" cx="${(cx + sg * r * 1.05).toFixed(1)}" cy="${(cy + r * .16).toFixed(1)}" rx="${(r * .5).toFixed(1)}" ry="${(r * .54).toFixed(1)}"/>`
+      + `<ellipse class="m-hi" cx="${(cx + sg * r * 1.18).toFixed(1)}" cy="${(cy - r * .36).toFixed(1)}" rx="${(r * .24).toFixed(1)}" ry="${(r * .2).toFixed(1)}"/>`;
+  });
+  return rot ? `<g transform="rotate(${rot} ${cx} ${cy})">${out}</g>` : out;
+}
+
+/* a neutrophil: multilobed nucleus, granular cytoplasm */
+function mpmn(cx, cy, r, seed) {
+  const q = rng(seed);
+  const body = mblob(cx, cy, r, r * .92, seed, .07);
+  let b = `<path class="m-body" style="fill:color-mix(in srgb,#8d8578 9%,var(--sb-surface));stroke:color-mix(in srgb,var(--sb-ink) 26%,var(--sb-surface));stroke-width:1.6" d="${body}"/>`
+    + mgrainIn("pmn" + seed, body, cx - r, cy - r, r * 2, r * 2, 120, seed + 3, "m-gr", .9);
+  /* three or four lobes on a ring, joined by thin bridges */
+  const n = 3 + Math.round(q()), pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + q() * .6, rr = r * (.4 + q() * .12);
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .9]);
+  }
+  pts.forEach(([x, y], i) => {
+    const [x2, y2] = pts[(i + 1) % n];
+    b += `<path class="m-cap" style="stroke-dasharray:none;stroke-width:5;stroke:color-mix(in srgb,#6B4FC8 34%,var(--sb-surface));fill:none" d="M${x.toFixed(1)},${y.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}"/>`;
+  });
+  pts.forEach(([x, y], i) => {
+    b += `<path class="m-cap" style="stroke-dasharray:none;fill:color-mix(in srgb,#6B4FC8 22%,var(--sb-surface));stroke:color-mix(in srgb,#6B4FC8 46%,var(--sb-surface));stroke-width:1.3" d="${mblob(x, y, r * .3, r * .26, seed + i * 5, .16)}"/>`;
+  });
+  return b;
+}
+
+Object.assign(S,{mu:'<b class="sbb murray">Mu</b>'});
+Object.assign(GN,{a:"Superficial mycoses",b:"Dermatophytes",c:"Subcutaneous mycoses"});
+
+/* ===================================================================
+ Superficial, cutaneous and subcutaneous mycoses — Murray ch 62, 63.
+ =================================================================== */
+
+SEC.push({id:"pityriasis",k:"a",t:"Pityriasis versicolor",mm:"Malassezia",leg:[],
+notes:()=>`<h3>The organism</h3><ul>
+ <li>Malassezia furfur complex มีหลาย species <b>และในการรายงานทางคลินิกตามปกติ การเรียกมันว่าสมาชิกของ Malassezia furfur complex มักเพียงพอ</b> ${S.mu}</li>
+ <li>what เห็นใน skin scraping: <b>กลุ่มของ cell คล้าย yeast ที่เป็นทรงกลมหรือรูปไข่ ผนังหนา ขนาด 3 ถึง 8 μm</b> ${S.mu}</li>
+ <li>และ<b>cell คล้าย yeast อาจผสมกับ hyphae สั้นที่แตกแขนงไม่บ่อย ซึ่งมักเรียงต่อกันปลายต่อปลาย</b> ${S.mu}</li>
+ <li>รายละเอียดที่เป็นลักษณะเฉพาะ: <b>cell คล้าย yeast คือ phialoconidia และแสดง bud ที่ขั้ว โดยมีริมหรือ collarette รอบจุดที่ bud เริ่มบน cell แม่</b> ${S.mu}</li>
+ <li>ใน cultureorganism: <b>บน medium มาตรฐานที่มีหรือราดด้วย olive oil มันโตเป็น colony คล้าย yeast สีครีมถึงสีน้ำตาลอ่อน ที่ประกอบจาก cell คล้าย yeast ที่ bud และสร้าง hyphae ไม่บ่อย</b> ${S.mu}</li></ul>
+ <h3>Epidemiology and lesions</h3><ul>
+ <li><b>pityriasis versicolor เป็นโรคของคนแข็งแรงที่พบทั่วโลก แต่พบมากที่สุดในเขตร้อนและกึ่งเขตร้อน และผู้ใหญ่วัยหนุ่มสาวเป็นมากที่สุด</b> ${S.mu}</li>
+ <li>และข้อที่น่าสังเกต: <b>Malassezia furfur และสมาชิกอื่นของ complex ไม่พบเป็น saprophyte ในธรรมชาติ และไม่มีการบันทึก pityriasis versicolor ในสัตว์</b> ${S.mu}</li>
+ <li>การแพร่: <b>คิดว่า infection ในคนเกิดจากการถ่ายทอดสาร keratin ที่ติด organism จากคนหนึ่งไปอีกคน ทั้งโดยตรงและโดยอ้อม</b> ${S.mu}</li>
+ <li>รอยโรค: <b>macule เล็กที่สีจางลงหรือเข้มขึ้น · ส่วนบนของลำตัว, arm, chest, shoulder, face และ neck เป็นบ่อยที่สุด แต่ส่วนใดของร่างกายก็เป็นได้</b> ${S.mu}</li>
+ <li>ลักษณะรอยโรค: <b>เป็นหย่อมสีผิดปกติที่ไม่สม่ำเสมอแต่ขอบชัด อาจนูนและคลุมด้วยสะเก็ดละเอียด</b> ${S.mu}</li>
+ <li>และเหตุที่สีต่างกันตาม surface: <b>เพราะ Malassezia furfur complex มักรบกวนการสร้าง melanin รอยโรคจึงจางลงในคน surface เข้ม ส่วนในคน surface อ่อนรอยโรคเป็นสีชมพูถึงน้ำตาลอ่อน และเห็นชัดขึ้นเมื่อมันไม่คล้ำตาม surface รอบ ๆ หลังโดนแดด</b> ${S.mu}</li>
+ <li>อาการ: <b>มีการตอบสนองของ host น้อยหรือไม่มีเลย และรอยโรคไม่มีอาการ ยกเว้น pruritus เล็กน้อยในรายรุนแรง</b> ${S.mu}</li>
+ <li>และโรคอื่นที่ complex นี้ถูกเชื่อมกับ: <b>folliculitis, obstructive dacryocystitis, infection ทั้งระบบในผู้ที่ได้รับ lipid infusion ทางหลอดเลือด และ seborrheic dermatitis โดยเฉพาะในผู้ที่มี acquired immunodeficiency syndrome</b> ${S.mu}</li></ul>
+ <h3>Diagnosis and treatment</h3><ul>
+ <li><b>วินิจฉัยจากการเห็น organism โดยตรงด้วยกล้องจุลทรรศน์จากสะเก็ดของ epidermis ใน potassium hydroxide 10% โดยมีหรือไม่มี calcofluor white</b> ${S.mu}</li>
+ <li>และ<b>organism มักมีจำนวนมากและเห็นได้ด้วย hematoxylin and eosin หรือ periodic acid-Schiff</b> ${S.mu}</li>
+ <li>what ช่วยที่เตียง: <b>รอยโรคเรืองสีออกเหลืองเมื่อส่องด้วย Wood lamp</b> ${S.mu}</li>
+ <li>cultureorganism: <b>มักไม่จำเป็นต่อการวินิจฉัย แต่ทำได้ด้วย medium สังเคราะห์ที่เสริม olive oil เป็นแหล่ง lipid · colony คล้าย yeast ขึ้นหลังบ่มที่ 30 °C เป็นเวลา 5 ถึง 7 วัน</b> ${S.mu}</li>
+ <li>การดำเนินโรค: <b>มีรายงานการหายเอง แต่โดยทั่วไปโรคเรื้อรังและคงอยู่</b> ${S.mu}</li>
+ <li>treatment: <b>azole ทาหรือ selenium sulfide shampoo · ถ้าเป็นกว้างใช้ ketoconazole หรือ itraconazole กิน</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"tinea-nigra",k:"a",t:"Tinea nigra and the two piedras",mm:"Tinea nigra · Piedra",leg:[],
+draw:()=>tbl(["","Tinea nigra","White piedra","Black piedra"],[
+ ["Organism","Hortaea werneckii ซึ่งเดิมคือ Exophiala werneckii","Trichosporon ovoides ที่ scalp hair, Trichosporon inkin ที่ pubic hair ซึ่งเป็นสาเหตุส่วนใหญ่ และ Trichosporon asahii","Piedraia hortae"],
+ ["Site","macule เดี่ยวที่ไม่สม่ำเสมอ สีน้ำตาลถึงดำ มักที่ palm หรือ sole","hair ที่ groin และ axilla","nodule เล็กสีเข้มรอบ hair shaft มักที่ scalp"],
+ ["Microscopy","hyphae ที่มี septum และมี pigment กว้าง 1.5 ถึง 3.0 μm แตกแขนงบ่อย พร้อม arthroconidia และ cell ที่ bud แบบยืด drug ว","hyphae, arthroconidia ซึ่งเป็น cell สี่เหลี่ยมจากการแตกของ hyphae และ blastoconidia","hyphae ที่มี pigment และแตกแขนง ยึดกันด้วยสารคล้าย cement พร้อม ascus และ ascospore"],
+ ["Treatment","ตอบสนองดีต่อการทาคือ Whitfield ointment, azole cream และ terbinafine","azole ทา แต่สุขอนามัยที่ดีขึ้นและการโกน hair ที่ติด organism ก็ได้ผล","ตัด hair และล้างอย่างถูกวิธีสม่ำเสมอ"]]),
+notes:()=>`<h3>Tinea nigra</h3><ul>
+ <li><b>tinea nigra เป็น superficial phaeohyphomycosis ที่เกิดจาก fungus สีดำคือ Hortaea werneckii</b> ${S.mu}</li>
+ <li>คำที่ต้องรู้: <b>dematiaceous หมายถึงมี pigment melanin ซึ่งเป็นสีน้ำตาลถึงดำ</b> ${S.mu}</li>
+ <li>ใน cultureorganism: <b>มันโตบน medium มาตรฐานที่ 25 °C เป็น mold สีดำที่สร้าง annelloconidia คือ conidia ที่มี annelid หรือวงแหวน ซึ่งมักไถลลงด้านข้างของ conidiophore</b> ${S.mu}</li>
+ <li>ระบาดวิท drug: <b>เป็นภาวะของเขตร้อนหรือกึ่งเขตร้อน และน่าจะได้รับ organism จากการถูกทิ่มเข้าชั้น surface ของ epidermis</b> ${S.mu}</li>
+ <li>และ<b>พบมากที่สุดในแอฟริกา เอเชีย และอเมริกากลางกับอเมริกาใต้ · children และผู้ใหญ่วัยหนุ่มสาวเป็นบ่อยที่สุด โดยพบในหญิงมากกว่า</b> ${S.mu}</li>
+ <li>ลักษณะทางคลินิก: <b>ไม่มีสะเก็ดและไม่รุกล้ำ hair follicle และ infection ไม่ติดต่อ · เพราะอยู่ที่ชั้น surface จึงมีความไม่สบายหรือการตอบสนองของ host น้อยหรือไม่มี</b> ${S.mu}</li>
+ <li>และกับดักทางคลินิกที่สำคัญ: <b>เพราะรอยโรคอาจดูคล้าย malignant melanoma จึงอาจมีการพิจารณา biopsy หรือการตัดออก — ซึ่งหัตถการรุกล้ำเหล่านั้นหลีกเลี่ยงได้ด้วยการตรวจ skin scraping ด้วยกล้องจุลทรรศน์อย่างง่าย</b> ${S.mu}</li>
+ <li>what เห็น: <b>hyphae ที่มี pigment และรูป yeast จำกัดอยู่ที่ชั้นนอกของ stratum corneum และตรวจพบได้ง่ายในชิ้นที่ย้อม hematoxylin and eosin</b> ${S.mu}</li></ul>
+ <h3>The piedras</h3><ul>
+ <li><b>white piedra เป็น infection ที่ surface ของ hair ที่เกิดจาก fungus คล้าย yeast ในสกุล Trichosporon</b> ${S.mu}</li>
+ <li>ลักษณะ: <b>fungus ล้อม hair shaft และสร้างบวมสีขาวถึงน้ำตาลตามเส้น hair · บวมนั้นนุ่มเป็นแป้งเปียกและถูออกได้ง่ายด้วยการรูด hair ระหว่างนิ้ว</b> ${S.mu}</li>
+ <li>และข้อสำคัญ: <b>infection ไม่ทำลาย hair shaft</b> ${S.mu}</li>
+ <li>ข้อที่พลาดได้ในห้องปฏิบัติการ: <b>hair ที่ติด organism ต้องวางบน medium ที่ไม่มี cycloheximide เพราะ cycloheximide ยับยั้ง Trichosporon</b> ${S.mu}</li>
+ <li>และ<b>Trichosporon สร้าง colony สีครีม แห้ง ย่น ภายใน 48 ถึง 72 ชั่วโมงที่อุณหภูมิห้อง</b> ${S.mu}</li>
+ <li>การระบุ: <b>sugar assimilation, potassium nitrate assimilation ซึ่งเป็นลบ, การสร้าง urease ซึ่งเป็นบวก และรูปร่างบน cornmeal agar ซึ่งมีทั้ง arthroconidia และ blastoconidia</b> ${S.mu}</li>
+ <li>ส่วน<b>black piedra พบไม่บ่อย และมีรายงานจากเขตร้อนในแอฟริกา เอเชีย และอเมริกากลางกับอเมริกาใต้ · คิดว่าเป็นภาวะของสุขอนามัยที่ไม่ดี เช่นเดียวกับ white piedra</b> ${S.mu}</li>
+ <li>และ what พิเศษใน black piedra: <b>ก้อน hyphae แข็งเหมือนหินที่ล้อม hair shaft บรรจุ ascus กับ ascospore ซึ่งเป็นระยะอาศัยเพศของ fungus</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"derm-bio",k:"b",t:"Keratinophilic and keratinolytic",mm:"Dermatophytes",leg:[],
+draw:()=>tbl(["Ecologic niche","Habitat and transmission","Examples"],[
+ ["Geophilic","อยู่ใน soil และเป็น pathogen ของทั้งสัตว์และคนเป็นครั้งคราว","—"],
+ ["Zoophilic","เป็น parasite ของ hair และ skin ของสัตว์ แต่ถ่ายทอดมาถึงคนได้","Microsporum canis จาก cat, dog และ horse · Microsporum nanum จาก swine · Microsporum persicolor จาก vole"],
+ ["Anthropophilic","ติด organism ในคน และถ่ายทอดจากคนถึงคนได้ทั้งโดยตรงและโดยอ้อม","Trichophyton rubrum, Trichophyton tonsurans, Trichophyton mentagrophytes complex, Epidermophyton floccosum และ Microsporum audouinii ซึ่งพบทั่วโลก"]]),
+notes:()=>`<h3>What defines the group</h3><ul>
+ <li><b>dermatophytosis หมายถึงกลุ่มโรคที่เกิดจาก fungus ที่เป็นเส้นใยหลาย species ซึ่งเกี่ยวข้องกันทาง taxonomy ในสกุล Trichophyton, Epidermophyton และ Microsporum</b> ${S.mu}</li>
+ <li>และ<b>fungus เหล่านี้รู้จักรวมกันในชื่อ dermatophyte และทุกตัวก่อโรคในคนหรือในสัตว์ได้</b> ${S.mu}</li>
+ <li>what ทุกตัวมีร่วมกัน: <b>ความสามารถรุกล้ำ skin, hair หรือ nail</b> ${S.mu}</li>
+ <li>และกลไก: <b>ในแต่ละกรณี fungus เหล่านี้ keratinophilic และ keratinolytic จึงย่อย surface keratin ของโครงสร้างเหล่านั้นได้</b> ${S.mu}</li>
+ <li>ขอบเขตการรุกล้ำ: <b>ใน infection ที่ skin dermatophyte รุกล้ำเฉพาะชั้นนอกสุดของ epidermis คือ stratum corneum · การเจาะลงต่ำกว่า granular layer พบน้อย และใน hair กับ nail ซึ่งเป็นส่วนของ skin ก็มีเพียงชั้น keratin ที่ถูกรุกล้ำ</b> ${S.mu}</li>
+ <li>ชื่อโรค: <b>รูปต่าง ๆ ของ dermatophytosis เรียกว่า tinea หรือ ringworm</b> ${S.mu}</li>
+ <li>และ<b>อาการและอาการแสดงทางคลินิกของ dermatophytosis ต่างกันตาม agent, การตอบสนองของ host และตำแหน่งที่ติด organism</b> ${S.mu}</li></ul>
+ <h3>How it is caught</h3><ul>
+ <li><b>infection อาจได้จากการถ่ายทอด arthroconidia หรือ hyphae หรือสาร keratin ที่บรรจุสิ่งเหล่านั้น จาก host ที่ติด organism ถึง host ที่ยังไม่ติด organism และไวต่อโรค</b> ${S.mu}</li>
+ <li>และ what ทำให้มันคงอยู่: <b>dermatophyte อยู่รอดในสะเก็ด skin ที่หลุดหรือใน hair ได้นาน และ infection อาจเกิดจากการสัมผัสโดยตรงหรือโดยอ้อมผ่านของใช้</b> ${S.mu}</li>
+ <li>ใครเป็น: <b>ทั้งสองเพศและทุกวัยไวต่อ dermatophytosis แต่ tinea capitis พบบ่อยกว่าใน children ก่อนวัยรุ่น และ tinea cruris กับ tinea pedis เป็นโรคของผู้ชายผู้ใหญ่เป็นหลัก</b> ${S.mu}</li>
+ <li>การกระจาย: <b>dermatophytosis พบทั่วโลกโดยเฉพาะในเขตร้อนและกึ่งเขตร้อน แต่แต่ละ species ต่างกันทั้งการกระจายทางภูมิศาสตร์และความรุนแรงต่อคน</b> ${S.mu}</li>
+ <li>สองตัวอย่างที่ Murray ให้: <b>Trichophyton concentricum ซึ่งเป็นสาเหตุของ tinea imbricata จำกัดอยู่ที่หมู่เกาะแปซิฟิกใต้และเอเชีย · และ Trichophyton tonsurans แทนที่ Microsporum audouinii เป็น agent หลักของ tinea capitis ในสหรัฐ</b> ${S.mu}</li>
+ <li>และรูปแบบการระบาด: <b>infection จาก dermatophyte มักเป็นโรคประจำถิ่น แต่อาจเป็นการระบาดขนาดใหญ่ในบางสถานที่ เช่น tinea capitis ใน children นักเรียน</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"derm-tinea",k:"b",t:"The tineas by site, and what the hair looks like",mm:"Tineas",leg:[],
+draw:()=>tbl(["Tinea","Site"],[
+ ["Tinea capitis","scalp, eyebrow และ eyelash"],
+ ["Tinea barbae","beard"],
+ ["Tinea corporis","skin ที่เรียบหรือ glabrous skin"],
+ ["Tinea cruris","groin"],
+ ["Tinea pedis","foot"],
+ ["Tinea unguium","nail ซึ่งเรียกอีกชื่อว่า onychomycosis"]]),
+notes:()=>`<h3>The scalp</h3><ul>
+ <li>what เห็นใน tinea capitis รายรุนแรง: <b>vesicle และ kerion ซึ่งคือ inflammation รุนแรงที่กระทบ hair shaft</b> ${S.mu}</li>
+ <li>สามรูปของ infection ที่ hair: <b>ectothrix, endothrix และ favic</b> ${S.mu}</li>
+ <li>และ what เห็นใน ectothrix: <b>arthroconidia ล้อมรอบ hair shaft</b> ${S.mu}</li>
+ <li>Wood lamp: <b>hair ที่ติด organism บาง species เช่น Microsporum canis, Microsporum audouinii และ Trichophyton schoenleinii มักเรืองสีเหลืองอมเขียวเมื่อส่องด้วย Wood lamp</b> ${S.mu}</li></ul>
+ <h3>Smooth skin, foot and nail</h3><ul>
+ <li><b>infection ที่ skin เรียบมักมาด้วยหย่อมที่แดงและเป็นสะเก็ด ซึ่งข drug ยออกแบบ centripetal โดยมีส่วนกลางที่หายไปแล้ว</b> ${S.mu}</li>
+ <li>และ<b>dermatophytosis ที่ foot กับ hand มักซับซ้อนขึ้นด้วย onychomycosis ซึ่ง nail plate ถูกรุกล้ำและทำลายโดย fungus</b> ${S.mu}</li>
+ <li>ระบาดวิท drug ของ onychomycosis: <b>ประมาณว่ากระทบราว 3% ของประชากรในประเทศเขตอบอุ่นส่วนใหญ่ · พบในผู้ใหญ่เป็นหลัก และ nail ของ toe เป็นบ่อยกว่าของ finger</b> ${S.mu}</li>
+ <li>ลักษณะ: <b>infection มักเรื้อรัง และ nail หนาขึ้น สีเปลี่ยน ยกตัว เปราะและผิดรูป</b> ${S.mu}</li>
+ <li>และ<b>Trichophyton rubrum เป็น agent ที่พบบ่อยที่สุดในประเทศส่วนใหญ่</b> ${S.mu}</li>
+ <li>รูปที่ต้องนึกถึงใน patient เฉพาะกลุ่ม: <b>onychomycosis รูปที่ลุกลามเร็วซึ่งเริ่มจาก proximal nail fold และกระทบทั้งด้านบนกับด้านล่างของ nail พบใน patient acquired immunodeficiency syndrome</b> ${S.mu}</li></ul>
+ <h3>Onychomycosis that is not a dermatophyte</h3><ul>
+ <li><b>mold ที่ไม่ใช่ dermatophyte หลายตัวและ Candida ถูกเชื่อมกับ infection ที่ nail</b> ${S.mu}</li>
+ <li>สามตัวที่พิสูจน์แล้วว่าก่อโรคที่ nail: <b>Scopulariopsis brevicaulis, Neoscytalidium dimidiatum และ Scytalidium hyalinum</b> ${S.mu}</li>
+ <li>และข้อเตือนในการตีความ: <b>ควรตีความผล culture nail ที่ขึ้น fungus เหล่านี้อย่างระมัดระวัง เพราะมันอาจเป็นเพียงการตั้งรังแบบ saprophyte บนสาร nail ที่ผิดปกติ</b> ${S.mu}</li>
+ <li>เกณฑ์ที่ใช้: <b>การแยก organism ได้หลายครั้ง และการพบโครงสร้าง hyphae หรือ conidia ที่ผิดปกติในการตรวจสาร nail ด้วยกล้องจุลทรรศน์</b> ${S.mu}</li>
+ <li>และ treatment ที่ drug ก: <b>infection จากสามตัวนั้น treatdrug กขึ้นชื่อ เพราะมันมักไม่ไวต่อ drug ต้าน fungus ใดเลย</b> ${S.mu}</li>
+ <li>what อาจช่วย: <b>การตัด nail ที่ติด organism ออกบางส่วน ร่วมกับ itraconazole หรือ terbinafine กิน หรือ treatment เข้มข้นด้วย amorolfine nail lacquer 5% หรือ Whitfield ointment</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"derm-lab",k:"b",t:"Diagnosis and treatment of dermatophytosis",mm:"Diagnosis",leg:[],
+notes:()=>`<h3>Microscopy and culture</h3><ul>
+ <li><b>การวินิจฉัยทางห้องปฏิบัติการอาศัยการแสดง hyphae ด้วยกล้องจุลทรรศน์โดยตรงจากตัวอย่าง skin, hair หรือ nail และการแยก organism ด้วย culture</b> ${S.mu}</li>
+ <li>วิธีทำ: <b>ตัวอย่างถูกวางในหยด potassium hydroxide 10% ถึง 20% บน slide แล้วตรวจด้วยกล้องจุลทรรศน์</b> ${S.mu}</li>
+ <li>what เห็น: <b>hyphae ที่เป็นเส้นใยและใสซึ่งเป็นลักษณะของ dermatophyte ใน skin scraping, nail scraping และ hair</b> ${S.mu}</li>
+ <li>และ<b>calcofluor white ถูกใช้ร่วมกับผลที่ดีเยี่ยมในการตรวจหา organism</b> ${S.mu}</li>
+ <li>culture: <b>มีประโยชน์เสมอ และทำได้โดยขูดบริเวณที่เป็นแล้ววาง skin, hair หรือชิ้น nail บน medium มาตรฐานเช่น Sabouraud agar ทั้งที่มีและไม่มี drug ปฏิชีวนะ หรือ dermatophyte test medium</b> ${S.mu}</li>
+ <li>เวลา: <b>colony ขึ้นภายใน 7 ถึง 28 วัน</b> ${S.mu}</li>
+ <li>และ what ใช้ระบุ: <b>ลักษณะที่เห็นด้วยตาเปล่ากับด้วยกล้องจุลทรรศน์และความต้องการสาร medium · ล่าสุดวิธีทางอณูกับ proteomic ถูกใช้เพื่อระบุ organism ที่ระบุ drug กด้วยวิธี phenotype แบบเดิมอย่างเร็วและจำ culture</b> ${S.mu}</li></ul>
+ <h3>Topical or oral</h3><ul>
+ <li>กฎที่ใช้ตัดสิน: <b>dermatophytosis ที่เป็นเฉพาะที่และไม่กระทบ hair หรือ nail มัก treat ได้ผลด้วย drug ทา ส่วนที่เหลือทั้งหมดต้องให้ drug กิน</b> ${S.mu}</li>
+ <li>drug ทา: <b>azole คือ miconazole, clotrimazole, econazole, tioconazole และ itraconazole รวมถึง terbinafine และ haloprogin</b> ${S.mu}</li>
+ <li>และ<b>Whitfield ointment ซึ่งคือ benzoic acid กับ salicylic acid เป็นทางเลือก แต่การตอบสนองมักช้ากว่า drug ที่มีฤทธิ์ต้าน fungus จำ culture</b> ${S.mu}</li>
+ <li>drug กิน: <b>griseofulvin, itraconazole, fluconazole และ terbinafine</b> ${S.mu}</li>
+ <li>และข้อเทียบที่สำคัญ: <b>azole กับ terbinafine ได้ผลเร็วกว่าและกว้างกว่า griseofulvin โดยเฉพาะใน treatment onychomycosis</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"sporo",k:"c",t:"Lymphocutaneous sporotrichosis",mm:"Sporothrix",leg:[],
+notes:()=>`<h3>What subcutaneous means here</h3><ul>
+ <li><b>fungus ที่ก่อโรคหลายตัวสร้างรอยโรคใต้ skin ได้เป็นส่วนของโรค แต่ fungus บางตัวมักถูกนำเข้าโดยการถูกทิ่มผ่าน skin และมีแนวโน้มกระทบชั้นลึกของ dermis, tissue ใต้ skin และ bone</b> ${S.mu}</li>
+ <li>และ<b>แม้สุดท้ายมันอาจมาด้วยรอยโรคที่ surface skin มันแพร่ไปอวัยวะไกลได้น้อย</b> ${S.mu}</li>
+ <li>การดำเนินโรค: <b>โดยทั่วไปเรื้อรังและค่อยเป็นค่อยไป และเมื่อตั้งตัวแล้ว infection ดื้อต่อ treatment ด้วย drug ต้าน fungus ส่วนใหญ่</b> ${S.mu}</li>
+ <li>ห้าโรคหลัก: <b>lymphocutaneous sporotrichosis, chromoblastomycosis, eumycotic mycetoma, subcutaneous entomophthoromycosis และ subcutaneous phaeohyphomycosis</b> ${S.mu}</li>
+ <li>และ whatagent เหล่านี้มีร่วมกัน: <b>มันถือว่ามีศักยภาพก่อโรคต่ำ และมักแยกได้จาก soil ไม้ หรือพืชที่เน่า · การสัมผัสมักเกี่ยวกับอาชีพหรืองานอดิเรกเช่นการทำสวนและการเก็บไม้ และผู้ติด organism มักไม่มีความบกพร่องทางภูมิคุ้มกัน</b> ${S.mu}</li></ul>
+ <h3>Sporothrix</h3><ul>
+ <li><b>lymphocutaneous sporotrichosis เกิดจาก Sporothrix schenckii ซึ่งเป็น dimorphic fungus ที่พบทั่วไปใน soil และพืชที่เน่า</b> ${S.mu}</li>
+ <li>และ<b>การศึกษาทางอณูล่าสุดแสดงว่า Sporothrix schenckii sensu lato เป็น complex ของ phylogenetic species หลายตัว</b> ${S.mu}</li>
+ <li>species อื่นที่เกี่ยวข้อง: <b>Sporothrix brasiliensis ซึ่งรุนแรงมากและทำให้เกิดการระบาดใหญ่ในบราซิลโดยแพร่ผ่าน cat จรเป็นพิเศษ · Sporothrix globosa ซึ่งดูรุนแรงน้อยกว่าและพบมากในเอเชียซึ่ง children มักติด organism · และ Sporothrix luriei ซึ่งพบน้อยและมีรายงานจากแอฟริกาใต้ อินเดียและอิตาลีเท่านั้น</b> ${S.mu}</li>
+ <li>ลักษณะของโรค: <b>infection เรื้อรัง และมี nodule กับแผลที่เกิดตาม lymphatic ที่ระบายจากตำแหน่งที่ organism เข้า</b> ${S.mu}</li>
+ <li>และ<b>การแพร่ไปที่อื่นเช่น bone, eye, lung และ central nervous system พบน้อยมากคือน้อยกว่า 1% ของ patient ทั้งหมด</b> ${S.mu}</li>
+ <li>thermal dimorphism: <b>ที่อุณหภูมิห้องเช่น 25 °C มันโตเป็น mold และที่ 37 °C กับใน tissue มันเป็น yeast ที่มีรูปร่างหลากหลาย</b> ${S.mu}</li>
+ <li>what พบใน tissue: <b>asteroid body — cell ทรงกลมคล้าย yeast ที่ล้อมด้วยสาร Splendore-Hoeppli</b> ${S.mu}</li>
+ <li>ระบาดวิท drug: <b>เกิดประปราย พบบ่อยที่สุดในภูมิอากาศอุ่น คือญี่ปุ่น อเมริกาเหนือและอเมริกาใต้ · การระบาดเกี่ยวกับงานป่า การทำเหมืองและการทำสวน</b> ${S.mu}</li>
+ <li>infection แบบคลาสสิก: <b>สัมพันธ์กับการถูกทิ่มด้วย soil พืช หรือสารอินทรีย์ที่ปนเปื้อน fungus</b> ${S.mu}</li>
+ <li>และ<b>มีรายงานการแพร่แบบ zoonosis ในนักล่า armadillo และสัมพันธ์กับ cat ที่ติด organism</b> ${S.mu}</li>
+ <li>การวินิจฉัย: <b>infection ใต้ skin ที่แพร่ตาม lymphatic · การวินิจฉัยที่แน่นอนต้อง culture หนองหรือ tissue ที่ติด organism</b> ${S.mu}</li>
+ <li>treatment: <b>treatment แบบคลาสสิกคือ potassium iodide กินในรูปสารละลายอิ่มตัว · itraconazole ปลอดภัย ได้ผลสูงและเป็น treatment ที่เลือก · ทางเลือกคือ terbinafine, fluconazole และ posaconazole · และการให้ความร้อนเฉพาะที่แสดงว่าได้ผล</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"chromo",k:"c",t:"Chromoblastomycosis and the Medlar body",mm:"Chromoblastomycosis",leg:[],
+notes:()=>`<h3>The disease</h3><ul>
+ <li><b>chromoblastomycosis ซึ่งเรียกอีกชื่อว่า chromomycosis เป็น infection fungus เรื้อรังที่กระทบ skin และ tissue ใต้ skin</b> ${S.mu}</li>
+ <li>ลักษณะ: <b>มี nodule หรือ plaque ที่เป็นตุ่มหูดและโตช้า</b> ${S.mu}</li>
+ <li>และเหตุที่พบในเขตร้อน: <b>สภาพอุ่นและชื้นร่วมกับการไม่มีรองเท้าและเสื้อผ้าป้องกัน ทำให้คนเสี่ยงต่อการถูกนำ organism เข้าโดยตรงจาก soil หรือสารอินทรีย์ที่ติด organism</b> ${S.mu}</li>
+ <li>agent: <b>fungus ที่มี pigment คือ dematiaceous ในสกุล Fonsecaea, Exophiala, Cladosporium, Cladophialophora, Rhinocladiella และ Phialophora</b> ${S.mu}</li>
+ <li>ชื่อที่ต้องจำ: <b>Cladophialophora carrionii, Fonsecaea pedrosoi และ Phialophora verrucosa</b> ${S.mu}</li></ul>
+ <h3>Diverse in culture, uniform in tissue</h3><ul>
+ <li><b>fungus ที่ก่อ chromoblastomycosis ทั้งหมดเป็น mold ที่มี pigment ตามธรรมชาติ แต่รูปร่างหลากหลาย และส่วนใหญ่สร้างได้หลายรูปเมื่อเลี้ยงใน medium</b> ${S.mu}</li>
+ <li>ตัวอย่าง: <b>Exophiala อาจโตเป็น mold และสร้าง cell ที่มี conidia เรียกว่า annelid และโตเป็นรูปคล้าย yeast ที่อาจพบใน colony ที่เพิ่งแยกได้</b> ${S.mu}</li>
+ <li>แต่ใน tissue: <b>fungus ที่ก่อ chromoblastomycosis ทั้งหมดสร้าง muriform cell ซึ่งเรียกอีกชื่อว่า sclerotic body หรือ Medlar body ที่เป็นสีน้ำตาลเกาลัดเพราะ melanin ในผนัง cell</b> ${S.mu}</li>
+ <li>ขนาดและรูป: <b>ใหญ่คือ 6 ถึง 12 μm ทรงกลม ผนังหนา สีน้ำตาล และมี septum ตามระนาบหนึ่งหรือสองระนาบ</b> ${S.mu}</li>
+ <li>วิธีแบ่งตัว: <b>muriform cell แบ่งด้วยการสร้าง septum ภายใน จึงเห็นเป็น cell ที่มีเส้นตั้งและเส้นนอนในระนาบเดียวกันหรือต่างระนาบ</b> ${S.mu}</li>
+ <li>และตำแหน่งใน tissue: <b>นอกจาก muriform cell อาจมี hyphae ที่มี pigment ด้วย · cell ของ fungus อาจอยู่อิสระใน tissue แต่มักอยู่ใน macrophage หรือ giant cell</b> ${S.mu}</li>
+ <li>พ drug ธิสภาพของ host: <b>ปฏิกิริ drug แบบผสมคือมีทั้ง suppurative และ granuloma ร่วมกับ pseudoepitheliomatous hyperplasia</b> ${S.mu}</li>
+ <li>การวินิจฉัย: <b>ลักษณะทางคลินิก, การพบ muriform cell สีน้ำตาลเกาลัดทาง histopathology และการแยก organismagent ตัวหนึ่งด้วย culture</b> ${S.mu}</li>
+ <li>และ what แยกจาก phaeohyphomycosis: <b>subcutaneous phaeohyphomycosis เกิดจาก fungus ที่มี pigment เช่นกัน แต่อยู่ใน tissue ในรูป hyphae ที่ไม่สม่ำเสมอ ไม่ใช่ sclerotic muriform cell</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"mycetoma",k:"c",t:"Eumycotic mycetoma",mm:"Mycetoma",leg:[],
+notes:()=>`<h3>The grain in the sinus tract</h3><ul>
+ <li>ข้อแรกที่ต้องแยก: <b>eumycotic mycetoma เกิดจาก fungus จริงหลายชนิด ต่างจาก actinomycotic mycetoma ซึ่งเกิดจาก bacteria</b> ${S.mu}</li>
+ <li>สกุลที่ก่อโรค: <b>Phaeoacremonium, Curvularia, Fusarium, Madurella, Mediacopsis, Nigrograna, Trematosphaeria, Exophiala, Falciformispora และ Scedosporium</b> ${S.mu}</li>
+ <li>ลักษณะโรค: <b>กระบวน infection เรื้อรังแบบ granuloma ที่อยู่เฉพาะที่ ซึ่งกระทบ tissue ของ skin และใต้ skin</b> ${S.mu}</li>
+ <li>การดำเนินโรค: <b>nodule ใต้ skin ที่ไม่เจ็บ ซึ่งโตขึ้นช้าแต่ต่อเนื่อง</b> ${S.mu}</li>
+ <li>และความเสียหายที่ตามมา: <b>การแพร่เฉพาะที่อาจทะลุระนาบของ tissue และทำลาย muscle, fascia และ bone</b> ${S.mu}</li>
+ <li>แต่<b>การแพร่ทางเลือดหรือทาง lymphatic พบน้อย</b> ${S.mu}</li>
+ <li>ระบาดวิท drug: <b>พบในเขตร้อนที่ฝนน้อยเป็นหลัก และพบบ่อยที่สุดในแอฟริกาและอินเดีย</b> ${S.mu}</li>
+ <li>การเข้าของ organism: <b>การถูกทิ่มเข้าส่วนของร่างกายที่เปิด โดย foot และ hand พบบ่อยที่สุด ส่วน back, shoulder และผนัง chest ก็เป็นได้</b> ${S.mu}</li>
+ <li>และ<b>ผู้ชายเป็นบ่อยกว่าผู้หญิง · agent ต่างกันไปในแต่ละประเทศ · และ mycetoma ไม่ติดต่อ</b> ${S.mu}</li>
+ <li>การวินิจฉัย: <b>การแสดง grain หรือ granule ที่เห็นได้ด้วยตาเปล่าใน sinus tract ที่ระบายออก ซึ่งอาจเห็นใน tissue biopsy ด้วย · การตรวจ granule ด้วยกล้องจุลทรรศน์ · และ culture ซึ่งมักจำเป็นต่อการระบุ organism</b> ${S.mu}</li>
+ <li>treatment: <b>มักไม่สำเร็จ และตอบสนองต่อ drug ต้าน fungus ส่วนใหญ่ไม่ดี</b> ${S.mu}</li>
+ <li>และ<b>drug จำ culture อาจชะลอการลุกลามคือ terbinafine, voriconazole และ posaconazole · การตัดออกเฉพาะที่มักไม่ได้ผล และการตัดอวัยวะเป็น treatment เดียวที่ขาด</b> ${S.mu}</li></ul>`});
+
+SEC.push({id:"entomo",k:"c",t:"Subcutaneous entomophthoromycosis",mm:"Entomophthorales",leg:[],
+draw:()=>tbl(["","Basidiobolus ranarum","Conidiobolus coronatus"],[
+ ["Presentation","ก้อนรูปจานที่ยืดหยุ่นและเคลื่อนได้ อยู่ที่ shoulder, pelvis, hip และ thigh · อาจใหญ่มากและเป็นแผล","จำกัดอยู่ที่บริเวณ rhinofacial · ความผิดรูปของ face อาจมากอย่างชัดเจน"],
+ ["How it is acquired","หลังการถูกทิ่มของ fungus เข้า tissue ใต้ skin ที่ thigh, buttock และลำตัว","หลังการสูด spore ของ fungus แล้วรุกล้ำ tissue ของ nasal cavity, paranasal sinus และเนื้อเยื่ออ่อนของ face"],
+ ["Who","เกิดใน children เป็นหลัก · อัตราชายต่อหญิง 3 ต่อ 1","พบในผู้ใหญ่วัยหนุ่มสาวเป็นหลัก · อัตราชายต่อหญิง 10 ต่อ 1"]]),
+notes:()=>`<h3>A chronic form of mucormycosis</h3><ul>
+ <li><b>subcutaneous entomophthoromycosis เกิดจาก Mucormycetes ในอันดับ Entomophthorales คือ Conidiobolus coronatus และ Basidiobolus ranarum</b> ${S.mu}</li>
+ <li>และนิ drug ม: <b>มันเป็น mucormycosis รูปเรื้อรังที่อยู่ใต้ skin</b> ${S.mu}</li>
+ <li>การเกิด: <b>เกิดประปรายจากการถูกฝังใต้ skin หรือการสูด fungus ที่อยู่ในซากพืช</b> ${S.mu}</li>
+ <li>ข้อที่ต่างจาก mucormycosis แบบเฉียบพลันอย่างชัดเจน: <b>มันไม่รุกล้ำหลอดเลือด และการแพร่หรือการกระทบโครงสร้างลึกพบน้อย</b> ${S.mu}</li>
+ <li>การกระจาย: <b>ทั้งสองแบบพบบ่อยที่สุดในแอฟริกาและอินเดีย</b> ${S.mu}</li>
+ <li>แหล่ง organism: <b>fungus ทั้งสองเป็น saprophyte ที่อยู่ในซากใบไม้และซากพืช</b> ${S.mu}</li>
+ <li>และ<b>ทั้งสองเป็นโรคที่พบน้อยและไม่มีปัจจัยเสี่ยงที่ทราบ</b> ${S.mu}</li>
+ <li>การวินิจฉัย: <b>การวินิจฉัยทางคลินิกมักชัดจากลักษณะที่เห็นด้วยตาเปล่า แต่ทั้งสองแบบต้อง biopsy เพื่อการวินิจฉัยที่แน่นอน</b> ${S.mu}</li>
+ <li>treatment: <b>ทั้งสองแบบ treat ได้ด้วย itraconazole และอาจใช้ potassium iodide กินในรูปสารละลายอิ่มตัว</b> ${S.mu}</li>
+ <li>และ<b>การผ่าตัดสร้าง face ใหม่อาจจำเป็นในกรณี infection Conidiobolus coronatus</b> ${S.mu}</li></ul>`});
+
+atlasFinish();
+</script>
+<script src="../atlas/render.js"></script>
+</body>
+</html>

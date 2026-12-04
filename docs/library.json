@@ -3077,6 +3077,138 @@
         "ch": "Murray Ch 55–56",
         "sort": 21
        }
+      },
+      {
+       "id": "micro-myco-1",
+       "title": "Fungal biology, diagnosis and antifungal drugs",
+       "subs": [
+        "Mycology"
+       ],
+       "src": "Murray 9e Ch 57, 58, 60, 61",
+       "href": "micro/micro-myco-1.html",
+       "thumb": "thumbs/micro-myco-1.jpg",
+       "desc": "Kingdom Fungi กับสองลักษณะที่แยกมันจาก eukaryote อื่นคือผนังที่มี chitin และ glucan และ ergosterol ในเยื่อหุ้ม, yeast เทียบ mold, pseudohyphae, septate เทียบ coenocytic hyphae, arthroconidium, sporangiospore เทียบ conidium, teleomorph เทียบ anamorph และเหตุที่ fungus หนึ่งตัวเคยมีสองชื่อ, สี่ phylum ที่ก่อโรคในคน, primary pathogen สี่ตัวที่เป็น dimorphic กับ thermal dimorphism, opportunistic pathogen, mycotoxicosis, สีย้อมแต่ละตัวตั้งแต่ calcofluor white ถึง Gomori methenamine silver และ mucicarmine, อาหารเลี้ยงเชื้อกับ cycloheximide, PNA FISH กับ MALDI-TOF และยาต้าน fungus ทุกกลุ่มพร้อมเป้าของแต่ละกลุ่ม",
+       "tags": [
+        "microbiology"
+       ],
+       "topics": [
+        [
+         "Topic map",
+         "map"
+        ],
+        [
+         "Two features define Kingdom Fungi",
+         "myco-kingdom"
+        ],
+        [
+         "Yeast, mold and the forms in between",
+         "yeast-mold"
+        ],
+        [
+         "Teleomorph, anamorph and why one fungus had two names",
+         "myco-spores"
+        ],
+        [
+         "Primary pathogens versus opportunists",
+         "myco-primary"
+        ],
+        [
+         "Mycotoxicosis is not an infection",
+         "mycotoxin"
+        ],
+        [
+         "Choosing the stain",
+         "myco-stain"
+        ],
+        [
+         "Culture and identification",
+         "myco-culture"
+        ],
+        [
+         "From colony to species name",
+         "myco-id"
+        ],
+        [
+         "Every antifungal drug by its target",
+         "af-classes"
+        ],
+        [
+         "The azoles, drug by drug",
+         "af-azoles"
+        ],
+        [
+         "Polyenes, echinocandins and flucytosine",
+         "af-others"
+        ]
+       ],
+       "ref": {
+        "b": "murray",
+        "l": "Mu",
+        "ch": "Murray Ch 57–61",
+        "sort": 22
+       }
+      },
+      {
+       "id": "micro-myco-2",
+       "title": "Superficial, cutaneous and subcutaneous mycoses",
+       "subs": [
+        "Mycology"
+       ],
+       "src": "Murray 9e Ch 62–63",
+       "href": "micro/micro-myco-2.html",
+       "thumb": "thumbs/micro-myco-2.jpg",
+       "desc": "Malassezia furfur complex กับ pityriasis versicolor และเหตุที่รอยโรคจางในคนผิวเข้ม, collarette รอบจุดที่ bud แยกออก, tinea nigra จาก Hortaea werneckii ที่ดูคล้าย melanoma, white piedra จาก Trichosporon กับ black piedra จาก Piedraia hortae, dermatophyte สามสกุลที่ keratinophilic และ keratinolytic, การแบ่งเป็น geophilic zoophilic และ anthropophilic, tinea ทั้งหกชื่อตามตำแหน่ง, ectothrix เทียบ endothrix เทียบ favic, Wood lamp, onychomycosis, lymphocutaneous sporotrichosis กับ asteroid body, chromoblastomycosis กับ muriform cell ที่เรียกว่า Medlar body, eumycotic mycetoma กับ grain ใน sinus tract และ entomophthoromycosis",
+       "tags": [
+        "microbiology"
+       ],
+       "topics": [
+        [
+         "Topic map",
+         "map"
+        ],
+        [
+         "Pityriasis versicolor",
+         "pityriasis"
+        ],
+        [
+         "Tinea nigra and the two piedras",
+         "tinea-nigra"
+        ],
+        [
+         "Keratinophilic and keratinolytic",
+         "derm-bio"
+        ],
+        [
+         "The tineas by site, and what the hair looks like",
+         "derm-tinea"
+        ],
+        [
+         "Diagnosis and treatment of dermatophytosis",
+         "derm-lab"
+        ],
+        [
+         "Lymphocutaneous sporotrichosis",
+         "sporo"
+        ],
+        [
+         "Chromoblastomycosis and the Medlar body",
+         "chromo"
+        ],
+        [
+         "Eumycotic mycetoma",
+         "mycetoma"
+        ],
+        [
+         "Subcutaneous entomophthoromycosis",
+         "entomo"
+        ]
+       ],
+       "ref": {
+        "b": "murray",
+        "l": "Mu",
+        "ch": "Murray Ch 62–63",
+        "sort": 23
+       }
       }
      ],
      "checklist": [

@@ -1,7 +1,7 @@
 /* Med Study Bible service worker.
    To publish an update: change VERSION (any new string). Installed apps
    download the new files in the background and show "New version" banner. */
-const VERSION = "6.116";
+const VERSION = "6.118";
 const CACHE = "bible-" + VERSION;
 const FONT_CACHE = "bible-fonts";
 const FILES = [
@@ -177,7 +177,11 @@ const FILES = [
  "micro/micro-virol-8.html",
  "thumbs/micro-virol-8.jpg",
  "micro/micro-virol-9.html",
- "thumbs/micro-virol-9.jpg"
+ "thumbs/micro-virol-9.jpg",
+ "micro/micro-myco-1.html",
+ "thumbs/micro-myco-1.jpg",
+ "micro/micro-myco-2.html",
+ "thumbs/micro-myco-2.jpg"
 ];
 /* figure images (renal/img/**) are cached the first time they are viewed, so installing stays light */
 self.addEventListener("install", e => {

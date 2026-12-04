@@ -1,0 +1,28 @@
+{
+ "id": "micro-myco-1",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Mycology",
+ "draft": false,
+ "title_tag": "Fungal biology, diagnosis and antifungal drugs",
+ "h1": "Fungal biology, diagnosis and antifungal drugs",
+ "lede": "เซลล์ที่มี chitin กับ glucan ในผนังและ ergosterol แทน cholesterol ในเยื่อหุ้ม · ความต่างระหว่าง yeast กับ mold, เหตุที่ fungus ก่อโรคในคนที่ภูมิคุ้มกันปกติได้น้อยมาก, สีย้อมที่ใช้ในห้องปฏิบัติการ และยาที่โจมตีผนังกับเยื่อหุ้มของมัน · อ่านจาก Murray บท 57, 58, 60 และ 61",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 57 Fungal Classification Structure and Replication, Ch 58 Pathogenesis of Fungal Disease, Ch 60 Laboratory Diagnosis of Fungal Disease และ Ch 61 Antifungal Agents"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Mycology"],
+  "title": "Fungal biology, diagnosis and antifungal drugs",
+  "src": "Murray 9e Ch 57, 58, 60, 61",
+  "desc": "Kingdom Fungi กับสองลักษณะที่แยกมันจาก eukaryote อื่นคือผนังที่มี chitin และ glucan และ ergosterol ในเยื่อหุ้ม, yeast เทียบ mold, pseudohyphae, septate เทียบ coenocytic hyphae, arthroconidium, sporangiospore เทียบ conidium, teleomorph เทียบ anamorph และเหตุที่ fungus หนึ่งตัวเคยมีสองชื่อ, สี่ phylum ที่ก่อโรคในคน, primary pathogen สี่ตัวที่เป็น dimorphic กับ thermal dimorphism, opportunistic pathogen, mycotoxicosis, สีย้อมแต่ละตัวตั้งแต่ calcofluor white ถึง Gomori methenamine silver และ mucicarmine, อาหารเลี้ยงเชื้อกับ cycloheximide, PNA FISH กับ MALDI-TOF และยาต้าน fungus ทุกกลุ่มพร้อมเป้าของแต่ละกลุ่ม",
+  "ch": "Murray Ch 57–61",
+  "sort": 22,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}
