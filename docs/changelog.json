@@ -1,5 +1,19 @@
 [
  {
+  "v": "6.130",
+  "date": "2026-12-04",
+  "th": [
+   "เพิ่ม atlas Microbiome, sterilization and laboratory safety เป็นบทเปิดของ Microbiology — ปิดช่องว่างตามเกณฑ์แพทยสภา B1.5",
+   "human microbiome: core เทียบ secondary, functional redundancy, การตั้งรังของ normal flora, ผลของ antibiotic ต่อ gut microbiota และ fecal transplant",
+   "ตารางนิยามสี่คำที่มักใช้สลับกันผิด คือ sterilization, high/intermediate/low-level disinfectant และ antisepsis พร้อมสิ่งที่รอดจากแต่ละระดับ",
+   "ตารางวิธี sterilization กับ disinfection ทุกวิธีพร้อมความเข้มข้น และกลไกของ moist heat, ethylene oxide, aldehyde และ oxidizing agent",
+   "ตาราง antiseptic agent พร้อม spectrum ฤทธิ์คงเหลือ และการถูกทำให้หมดฤทธิ์โดย organic matter",
+   "biosafety level ที่ตำราระบุไว้สำหรับแต่ละเชื้อ, Tier 1 select agent และ PPE",
+   "สี่จุดที่ตัดวงจรพาหะได้ เหตุที่บางวงจรตัดไม่ได้ และ emerging infections กับแนวทาง One Health",
+   "exogenous เทียบ endogenous infection พร้อมสี่คำถามที่ต้องตอบในผู้ป่วยติดเชื้อ"
+  ]
+ },
+ {
   "v": "6.128",
   "date": "2026-12-04",
   "th": [

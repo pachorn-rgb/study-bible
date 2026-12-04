@@ -1,0 +1,29 @@
+{
+ "id": "micro-lab-safety",
+ "kind": "patho",
+ "override": {"root": "Microbiology"},
+ "sys": "Microbiology",
+ "eyebrow": "Microbiology · Foundations",
+ "draft": false,
+ "title_tag": "Microbiome, sterilization and laboratory safety",
+ "h1": "Microbiome, sterilization and laboratory safety",
+ "lede": "สิ่งที่ต้องรู้ก่อนเปิดบทเชื้อแต่ละตัว · microbiome ที่เป็นแหล่งของ pathogen ส่วนใหญ่, ความต่างระหว่าง sterilization กับ disinfection กับ antisepsis, biosafety level, หลักการควบคุมพาหะ และ emerging infections · อ่านจาก Murray บท 1–3 เสริมด้วย Harrison",
+ "sources": [
+  ["murray", "Mu", "Murray Medical Microbiology 9e · Ch 1 Introduction, Ch 2 Human Microbiome, Ch 3 Sterilization, Disinfection and Antisepsis · and the control sections of Ch 75–77"],
+  ["harrison", "H", "Harrison's Principles of Internal Medicine · biosafety levels, select agents, emerging infections and the One Health view of resistance"]
+ ],
+ "css": ["micro.css"],
+ "lib": {
+  "cid": "micro",
+  "folder": "micro",
+  "subs": ["Foundations"],
+  "title": "Microbiome, sterilization and laboratory safety",
+  "src": "Murray 9e Ch 1–3 + Harrison",
+  "desc": "core เทียบ secondary microbiome กับ functional redundancy, การตั้งรังของ normal flora และสิ่งที่รบกวนมัน, gut microbiome กับผลของ antibiotic และ fecal transplant, ตารางนิยามสี่คำที่ไม่ใช่คำแทนกัน คือ sterilization, high/intermediate/low-level disinfectant และ antisepsis, ตารางวิธี sterilization ทุกวิธีพร้อมกลไกของ moist heat, ethylene oxide, aldehyde และ oxidizing agent, ตารางวิธี disinfection แยกตามระดับ, ตาราง antiseptic agent พร้อม spectrum กับฤทธิ์คงเหลือ, ตาราง biosafety level ที่ตำราระบุไว้สำหรับแต่ละเชื้อ พร้อม select agent และ PPE, สี่จุดที่ตัดวงจรพาหะได้กับเหตุที่บางวงจรตัดไม่ได้, emerging infections กับแนวทาง One Health และ exogenous เทียบ endogenous infection พร้อมสี่คำถามที่ต้องตอบในผู้ป่วยติดเชื้อ",
+  "ch": "Murray Ch 1–3",
+  "sort": 1,
+  "refb": "murray",
+  "refl": "Mu",
+  "tags": ["microbiology"]
+ }
+}
