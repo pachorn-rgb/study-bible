@@ -1,0 +1,56 @@
+/* Skin figure language — extends the micro kit for B4 structure figures.
+   Loaded only by skin pages (meta.css), so no other chapter is affected.
+   One accent at a time on a quiet ground; nothing here is a flat tint. */
+
+/* ---- dermo-epidermal junction, outside in --------------------------- */
+.m-lucida{fill:color-mix(in srgb,#0E8A7E 5%,var(--sb-surface));stroke:none}
+.m-densa {fill:color-mix(in srgb,#0E8A7E 34%,var(--sb-surface));stroke:none}
+.m-fibro {fill:color-mix(in srgb,#0E8A7E 12%,var(--sb-surface));stroke:none}
+.m-tono  {fill:none;stroke:color-mix(in srgb,var(--sb-ink) 46%,var(--sb-surface));stroke-width:1.15;stroke-linecap:round}
+.m-hemi  {fill:color-mix(in srgb,var(--sb-ink) 54%,var(--sb-surface));stroke:none}
+.m-anch  {fill:none;stroke:color-mix(in srgb,#0E8A7E 52%,var(--sb-surface));stroke-width:.85;stroke-linecap:round}
+.m-fib7  {fill:none;stroke:color-mix(in srgb,#C2410C 62%,var(--sb-surface));stroke-width:1.5;stroke-linecap:round}
+.m-coll2 {fill:color-mix(in srgb,#B7791F 26%,var(--sb-surface));stroke:color-mix(in srgb,#B7791F 44%,var(--sb-surface));stroke-width:.7}
+
+/* ---- melanocyte ----------------------------------------------------- */
+.m-mela {fill:color-mix(in srgb,#6B4FC8 13%,var(--sb-surface));stroke:color-mix(in srgb,#6B4FC8 40%,var(--sb-surface));stroke-width:.9}
+.m-dend {fill:none;stroke:color-mix(in srgb,#6B4FC8 46%,var(--sb-surface));stroke-width:1.5;stroke-linecap:round}
+.m-msome{fill:color-mix(in srgb,#3b2a16 76%,var(--sb-surface));stroke:none}
+.m-cap  {fill:none;stroke:color-mix(in srgb,#3b2a16 62%,var(--sb-surface));stroke-width:2.6;stroke-linecap:round}
+
+/* ---- hair follicle --------------------------------------------------- */
+.m-irs  {fill:color-mix(in srgb,#B7791F 10%,var(--sb-surface));stroke:color-mix(in srgb,#B7791F 30%,var(--sb-surface));stroke-width:.8}
+.m-cut  {fill:color-mix(in srgb,var(--sb-ink) 16%,var(--sb-surface));stroke:color-mix(in srgb,var(--sb-ink) 34%,var(--sb-surface));stroke-width:.7}
+.m-cx   {fill:color-mix(in srgb,var(--sb-ink) 30%,var(--sb-surface));stroke:none}
+.m-med  {fill:color-mix(in srgb,var(--sb-ink) 50%,var(--sb-surface));stroke:none}
+.m-pap  {fill:color-mix(in srgb,#C2185B 11%,var(--sb-surface));stroke:color-mix(in srgb,#C2185B 36%,var(--sb-surface));stroke-width:.9}
+.m-vessel{fill:none;stroke:color-mix(in srgb,#C2185B 56%,var(--sb-surface));stroke-width:1.5;stroke-linecap:round}
+.m-germ {fill:color-mix(in srgb,#3E6FB0 20%,var(--sb-surface));stroke:color-mix(in srgb,#3E6FB0 44%,var(--sb-surface));stroke-width:.7}
+.m-gm   {fill:none;stroke:color-mix(in srgb,var(--sb-ink) 24%,var(--sb-surface));stroke-width:1.6;stroke-dasharray:4 3}
+.m-musc2{fill:none;stroke:color-mix(in srgb,#C2410C 48%,var(--sb-surface));stroke-width:3.2;stroke-linecap:round}
+
+/* ---- glands ---------------------------------------------------------- */
+.m-seb  {fill:color-mix(in srgb,#B7791F 15%,var(--sb-surface));stroke:color-mix(in srgb,#B7791F 42%,var(--sb-surface));stroke-width:.9}
+.m-lip  {fill:var(--sb-surface);opacity:.5}
+.m-ecc  {fill:none;stroke:color-mix(in srgb,#3E6FB0 52%,var(--sb-surface));stroke-width:2.1;stroke-linecap:round}
+.m-apo  {fill:color-mix(in srgb,#C2185B 12%,var(--sb-surface));stroke:color-mix(in srgb,#C2185B 42%,var(--sb-surface));stroke-width:1}
+.m-duct {fill:none;stroke:color-mix(in srgb,var(--sb-ink) 38%,var(--sb-surface));stroke-width:1.4;stroke-linecap:round}
+.m-duct2{fill:none;stroke:color-mix(in srgb,#3E6FB0 46%,var(--sb-surface));stroke-width:1.6;stroke-linecap:round}
+
+/* ---- circulation ------------------------------------------------------ */
+.m-plex {fill:none;stroke:color-mix(in srgb,#C2185B 54%,var(--sb-surface));stroke-width:2.2;stroke-linecap:round}
+.m-cap3 {fill:none;stroke:color-mix(in srgb,#C2185B 38%,var(--sb-surface));stroke-width:1.1;stroke-linecap:round}
+.m-art  {fill:none;stroke:color-mix(in srgb,#C2185B 64%,var(--sb-surface));stroke-width:2.6;stroke-linecap:round}
+.m-conn {fill:none;stroke:color-mix(in srgb,#C2185B 30%,var(--sb-surface));stroke-width:1.2;stroke-linecap:round}
+.m-glom {fill:color-mix(in srgb,#6B4FC8 16%,var(--sb-surface));stroke:color-mix(in srgb,#6B4FC8 46%,var(--sb-surface));stroke-width:1.1}
+.m-shunt{fill:none;stroke:color-mix(in srgb,#6B4FC8 50%,var(--sb-surface));stroke-width:1.8;stroke-linecap:round}
+
+/* ---- grounds added for the structure figures ------------------------- */
+.m-papd {fill:color-mix(in srgb,#C2185B 6%,var(--sb-surface));stroke:none}
+.m-lucid{fill:color-mix(in srgb,#B7791F 7%,var(--sb-surface));stroke:none}
+.m-nuc  {fill:color-mix(in srgb,#3E6FB0 40%,var(--sb-surface));stroke:none}
+.m-nuc2 {fill:color-mix(in srgb,#6B4FC8 34%,var(--sb-surface));stroke:none}
+.m-basal{fill:color-mix(in srgb,#3E6FB0 11%,var(--sb-surface));stroke:color-mix(in srgb,#3E6FB0 34%,var(--sb-surface));stroke-width:.8}
+.m-khg  {fill:color-mix(in srgb,#3E6FB0 54%,var(--sb-surface));stroke:none}
+.m-lam  {fill:none;stroke:color-mix(in srgb,#0E8A7E 54%,var(--sb-surface));stroke-width:1.6;stroke-linecap:round}
+.m-spec {fill:var(--sb-surface);opacity:.55}

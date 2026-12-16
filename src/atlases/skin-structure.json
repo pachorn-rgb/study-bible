@@ -1,0 +1,29 @@
+{
+ "id": "skin-structure",
+ "kind": "patho",
+ "override": {"root": "Skin"},
+ "sys": "Skin",
+ "eyebrow": "Skin and related connective tissue · Structure and function",
+ "draft": false,
+ "title_tag": "Skin Structure and Function",
+ "h1": "Skin Structure and Function",
+ "lede": "เกณฑ์แพทยสภา B4.1 · สามชั้นของผิวหนัง, การ keratinise ตั้งแต่ basale ถึง corneum, dermo-epidermal junction ที่บอกว่าตุ่มน้ำจะแยกตรงไหน, melanocyte กับ Langerhans กับ Merkel cell, appendage ทั้งหมด และหน้าที่ของผิวหนัง · อ่านจาก Wheater บท 9 และ Junqueira บท 18",
+ "sources": [
+  ["wheat", "W", "Wheater's Functional Histology 6e · Ch 9 Skin"],
+  ["junq", "J", "Junqueira's Basic Histology 17e · Ch 18 Skin"]
+ ],
+ "css": ["micro.css", "skin.css"],
+ "lib": {
+  "cid": "skin",
+  "folder": "skin",
+  "subs": ["Histology"],
+  "title": "Skin Structure and Function",
+  "src": "Wheater 6e Ch 9 · Junqueira 17e Ch 18",
+  "desc": "สามชั้นคือ epidermis, dermis และ subcutis พร้อม rete ridge และตารางเทียบ thick กับ thin skin, การ keratinise ทีละชั้นตั้งแต่ basale ถึง corneum พร้อม keratohyaline granule กับ lamellar granule ที่สร้าง barrier, ภาพ dermo-epidermal junction ครบทุกชั้นพร้อมตารางว่าโรคไหนโจมตีระดับไหน, melanocyte กับ epidermal-melanin unit และการขนส่ง melanosome ด้วย kinesin กับ dynein, Langerhans cell กับ Birbeck granule, Merkel cell กับตารางเทียบ cell ทั้งสาม, hair follicle ห้าชั้น, nail กับ matrix, sebaceous เทียบ eccrine เทียบ apocrine gland, papillary เทียบ reticular dermis, plexus สองชั้นของการไหลเวียน และหน้าที่ของผิวหนังทั้ง barrier, UV, thermoregulation, sensation และ immune surveillance",
+  "ch": "B4.1",
+  "sort": 1,
+  "refb": "wheat",
+  "refl": "W",
+  "tags": ["histology", "anatomy"]
+ }
+}

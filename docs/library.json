@@ -6173,9 +6173,118 @@
      "name": "Skin and related connective tissue",
      "th": "ผิวหนังและเนื้อเยื่อเกี่ยวพัน",
      "subs": [
+      "Histology",
       "Pharmacology"
      ],
      "checklist": [
+      {
+       "id": "skin-structure:skin-arch",
+       "sub": "Histology",
+       "t": "Skin architecture",
+       "link": {
+        "m": "skin-structure",
+        "h": "skin-arch"
+       }
+      },
+      {
+       "id": "skin-structure:epidermis",
+       "sub": "Histology",
+       "t": "Epidermal layers and keratinisation",
+       "link": {
+        "m": "skin-structure",
+        "h": "epidermis"
+       }
+      },
+      {
+       "id": "skin-structure:dej",
+       "sub": "Histology",
+       "t": "The dermo-epidermal junction",
+       "link": {
+        "m": "skin-structure",
+        "h": "dej"
+       }
+      },
+      {
+       "id": "skin-structure:melanocyte",
+       "sub": "Histology",
+       "t": "Melanocytes and the epidermal-melanin unit",
+       "link": {
+        "m": "skin-structure",
+        "h": "melanocyte"
+       }
+      },
+      {
+       "id": "skin-structure:langerhans",
+       "sub": "Histology",
+       "t": "Langerhans cells",
+       "link": {
+        "m": "skin-structure",
+        "h": "langerhans"
+       }
+      },
+      {
+       "id": "skin-structure:merkel",
+       "sub": "Histology",
+       "t": "Merkel cells",
+       "link": {
+        "m": "skin-structure",
+        "h": "merkel"
+       }
+      },
+      {
+       "id": "skin-structure:hair",
+       "sub": "Histology",
+       "t": "The hair follicle",
+       "link": {
+        "m": "skin-structure",
+        "h": "hair"
+       }
+      },
+      {
+       "id": "skin-structure:nail",
+       "sub": "Histology",
+       "t": "The nail",
+       "link": {
+        "m": "skin-structure",
+        "h": "nail"
+       }
+      },
+      {
+       "id": "skin-structure:glands",
+       "sub": "Histology",
+       "t": "Sebaceous, eccrine and apocrine glands",
+       "link": {
+        "m": "skin-structure",
+        "h": "glands"
+       }
+      },
+      {
+       "id": "skin-structure:dermis",
+       "sub": "Histology",
+       "t": "Papillary and reticular dermis",
+       "link": {
+        "m": "skin-structure",
+        "h": "dermis"
+       }
+      },
+      {
+       "id": "skin-structure:circulation",
+       "sub": "Histology",
+       "t": "The skin circulation",
+       "link": {
+        "m": "skin-structure",
+        "h": "circulation"
+       }
+      },
+      {
+       "id": "skin-structure:function",
+       "sub": "Histology",
+       "t": "What the skin actually does",
+       "link": {
+        "m": "skin-structure",
+        "h": "function"
+       }
+      },
       {
        "id": "pharm-msk:psobio",
        "sub": "Pharmacology",
@@ -6280,6 +6389,81 @@
         "l": "K",
         "ch": "Ch 61",
         "sort": 61
+       }
+      },
+      {
+       "id": "skin-structure",
+       "title": "Skin Structure and Function",
+       "subs": [
+        "Histology"
+       ],
+       "src": "Wheater 6e Ch 9 · Junqueira 17e Ch 18",
+       "href": "skin/skin-structure.html",
+       "thumb": "thumbs/skin-structure.jpg",
+       "desc": "สามชั้นคือ epidermis, dermis และ subcutis พร้อม rete ridge และตารางเทียบ thick กับ thin skin, การ keratinise ทีละชั้นตั้งแต่ basale ถึง corneum พร้อม keratohyaline granule กับ lamellar granule ที่สร้าง barrier, ภาพ dermo-epidermal junction ครบทุกชั้นพร้อมตารางว่าโรคไหนโจมตีระดับไหน, melanocyte กับ epidermal-melanin unit และการขนส่ง melanosome ด้วย kinesin กับ dynein, Langerhans cell กับ Birbeck granule, Merkel cell กับตารางเทียบ cell ทั้งสาม, hair follicle ห้าชั้น, nail กับ matrix, sebaceous เทียบ eccrine เทียบ apocrine gland, papillary เทียบ reticular dermis, plexus สองชั้นของการไหลเวียน และหน้าที่ของผิวหนังทั้ง barrier, UV, thermoregulation, sensation และ immune surveillance",
+       "tags": [
+        "histology",
+        "anatomy"
+       ],
+       "topics": [
+        [
+         "Topic map",
+         "map"
+        ],
+        [
+         "Skin architecture",
+         "skin-arch"
+        ],
+        [
+         "Epidermal layers and keratinisation",
+         "epidermis"
+        ],
+        [
+         "The dermo-epidermal junction",
+         "dej"
+        ],
+        [
+         "Melanocytes and the epidermal-melanin unit",
+         "melanocyte"
+        ],
+        [
+         "Langerhans cells",
+         "langerhans"
+        ],
+        [
+         "Merkel cells",
+         "merkel"
+        ],
+        [
+         "The hair follicle",
+         "hair"
+        ],
+        [
+         "The nail",
+         "nail"
+        ],
+        [
+         "Sebaceous, eccrine and apocrine glands",
+         "glands"
+        ],
+        [
+         "Papillary and reticular dermis",
+         "dermis"
+        ],
+        [
+         "The skin circulation",
+         "circulation"
+        ],
+        [
+         "What the skin actually does",
+         "function"
+        ]
+       ],
+       "ref": {
+        "b": "wheat",
+        "l": "W",
+        "ch": "B4.1",
+        "sort": 1
        }
       }
      ]
