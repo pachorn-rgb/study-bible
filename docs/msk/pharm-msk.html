@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#0B0D11"><link rel="apple-touch-icon" href="../icons/icon-180.png">
 <script src="../app.js" defer></script>
-<title>MSK & Skin Pharmacology</title>
+<title>MSK Pharmacology</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../design/sb.css">
 <link rel="stylesheet" href="../atlas/atlas.css">
@@ -14,10 +14,10 @@
 <body>
 <div class="wrap">
   <header class="sb-hero">
-    <div class="sb-eyebrow">Musculoskeletal, Skin & CT · Pharmacology</div>
-    <h1>MSK & Skin Pharmacology</h1>
-    <p class="sb-lede">เริ่มจากแผนที่กลุ่มยาด้านล่าง แล้วแตะเข้าไปในแต่ละกลุ่ม · หัวข้อเรียงตามโครง First Aid เนื้อหาจาก Katzung (บท 36, 42, 61) และ Pharmacotherapy</p>
-    <div class="sb-sources"><span class="sb-src"><i class="katzung">K</i>Katzung 16e · Ch 36, 42, 61</span><span class="sb-src"><i class="pt">PT</i>Pharmacotherapy 5e · Ch 56–59, 64–65</span><span class="sb-src"><i class="gen">Gen</i>ความรู้ทั่วไปที่ใช้เติม</span></div>
+    <div class="sb-eyebrow">Musculoskeletal system and connective tissue · Pharmacology</div>
+    <h1>MSK Pharmacology</h1>
+    <p class="sb-lede">เริ่มจากแผนที่กลุ่มยาด้านล่าง แล้วแตะเข้าไปในแต่ละกลุ่ม · หัวข้อเรียงตามโครง First Aid เนื้อหาจาก Katzung (บท 36, 42) และ Pharmacotherapy</p>
+    <div class="sb-sources"><span class="sb-src"><i class="katzung">K</i>Katzung 16e · Ch 36, 42</span><span class="sb-src"><i class="pt">PT</i>Pharmacotherapy 5e · Ch 56–59</span><span class="sb-src"><i class="gen">Gen</i>ความรู้ทั่วไปที่ใช้เติม</span></div>
     <div class="pstats" id="pstats"></div>
   </header>
   <div class="mbar"><button class="ar" type="button" id="mprev" aria-label="Previous topic">‹</button><button class="open" type="button" id="mopen" aria-label="Open contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><small id="mgrp"></small><b id="mtop"></b></span></button><button class="ar" type="button" id="mnext" aria-label="Next topic">›</button></div>
@@ -28,10 +28,10 @@
 </div>
 <div class="drawer" id="drawer" hidden><div class="pane toc" id="dpane" role="dialog" aria-modal="true" aria-label="Contents"></div><div class="dim" id="ddim"></div></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true"><div class="bar"><b id="lbt"></b><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="lbx" aria-label="Close">✕</button></div><div class="sc" id="lbsc"><img id="lbi" alt=""></div></div>
-<script>const ATLAS={"id": "pharm-msk", "kind": "pharm", "sys": "MSK & Skin", "root": "Pharmacology", "mmh": "drug classes", "mapT": "Drug class map", "leg": true, "drugs": true};</script>
+<script>const ATLAS={"id": "pharm-msk", "kind": "pharm", "sys": "Musculoskeletal", "root": "Pharmacology", "mmh": "drug classes", "mapT": "Drug class map", "leg": true, "drugs": true};</script>
 <script src="../atlas/core.js"></script>
 <script>
-/* ================= MSK, skin & connective tissue pharmacology ================= */
+/* ================= MSK & connective tissue pharmacology ================= */
 function mskMap(){let b="";
  /* A · arachidonic acid */
  b+=panel(10,10,440,240,"ARACHIDONIC ACID");
@@ -57,21 +57,10 @@ function mskMap(){let b="";
  b+=pill(604,380,"Methotrexate · Leflunomide","inh","dmard")+pill(560,406,"Abatacept","bl","abat")+pill(674,406,"IL-17 · IL-23 mAb","mab","il17");
  b+=pill(560,464,"Rituximab","mab","ritux");
  return psvg(b,"0 0 760 520")}
-function skinMap(){let b="";
- b+=`<rect class="p-lum" fill="url(#gLum)" x="10" y="10" width="740" height="26" rx="8"/>`+T(24,28,"Stratum corneum",{a:"start",c:"s"});
- for(let i=0;i<12;i++)b+=`<rect class="p-epi" fill="url(#gEpi)" x="${10+i*61.6}" y="40" width="58" height="34" rx="8"/>`;
- b+=T(24,62,"Epidermis (keratinocytes)",{a:"start",c:"s"})+`<rect class="p-cellm" fill="url(#gCell)" x="10" y="80" width="740" height="200" rx="14"/>`+T(24,268,"Dermis",{a:"start",c:"s m"});
- b+=`<path class="p-tube" fill="url(#gTube)" d="M210,40 L210,190 C210,214 250,214 250,190 L250,40 Z"/>`+`<ellipse class="p-imm" cx="286" cy="168" rx="30" ry="22" fill="url(#gGr)"/>`+T(286,172,"sebum",{c:"s"})+T(230,232,"follicle",{c:"s m"})+T(230,120,"C. acnes",{c:"s"});
- b+=glow(230,120,"cacnes",14)+glow(286,168,"seb",22)+glow(420,58,"kera",18)+glow(470,170,"dc",28)+glow(620,170,"th17",28);
- b+=cellC(470,170,28,"gTh2","DC","TLR7")+cellC(620,170,28,"gEos","Th17","IL-17 · IL-23")+arr("M498,170 L590,170")+T(544,160,"IL-23",{c:"s"});
- b+=pill(420,100,"Retinoids · Calcipotriene","ag","kera")+pill(110,128,"BPO · Clindamycin","mod","cacnes")+pill(330,232,"Isotretinoin","ag","seb");
- b+=pill(480,250,"Topical corticosteroids","st","tcs")+pill(470,122,"Imiquimod","ag","dc")+pill(640,116,"IL-17 · IL-23 · IL-12/23 mAb","mab","th17")+pill(620,232,"Apremilast (PDE4)","inh","th17b");
- if(on("tcs"))b+=`<rect class="hring" x="14" y="84" width="732" height="192" rx="12"/>`;
- return psvg(b,"0 0 760 290")}
-const MM=MAPOF(mskMap),SM=MAPOF(skinMap);
+const MM=MAPOF(mskMap);
 const MT=[["all","Show all drugs"]];
 
-Object.assign(GN,{a:"Analgesics & NSAIDs",b:"DMARDs",c:"Bone",d:"Gout",e:"Biologics & targeted therapy",f:"Dermatologic drugs",g:"Treating MSK disease"});
+Object.assign(GN,{a:"Analgesics & NSAIDs",b:"DMARDs",c:"Bone",d:"Gout",e:"Biologics & targeted therapy",g:"Treating MSK disease"});
 
 /* ---------- a · analgesics & NSAIDs ---------- */
 SEC.push({id:"aa",k:"a",t:"Arachidonic acid pathway & drug targets",mm:"Drug target map",drugs:"",act:[],tools:MT,leg:["inh","mab","ag","st","bl","mod"],draw:MM(["pla2","aspirin","nsaid","coxib","apap","xo","urat","uricase","colch","bisph","denos","pth","romo","tnf","il6","jak","dmard","abat","il17","ritux"]),
@@ -143,35 +132,6 @@ SEC.push({id:"ra-bio",k:"e",t:"Other RA biologics & JAK inhibitors",mm:"Other bi
 notes:()=>`${tbl(["ยา","เป้าหมาย","ระวัง"],[["Abatacept","CTLA-4–Ig: บล็อก CD80/86–CD28 (costimulation T cell)","infection · COPD แย่ลง"],["Rituximab","anti-CD20 → B cell หมด","infusion reaction · HBV reactivation · PML"],["Tocilizumab, sarilumab","anti-IL-6 receptor","GI perforation, LFT ↑, lipid ↑, neutropenia"],["Anakinra","IL-1 receptor antagonist","injection site, infection"],["Tofacitinib, baricitinib, upadacitinib","ยับยั้ง JAK (oral)","<b>herpes zoster</b>, thrombosis, MACE, malignancy"]])}${S.k}
  <div class="pearl">ไม่ใช้ biologic 2 ตัวร่วมกัน (infection สูงขึ้นโดยไม่ได้ผลเพิ่ม) ${S.k}</div>`});
 
-SEC.push({id:"psobio",k:"e",t:"Psoriasis biologics",mm:"Psoriasis biologics",drugs:"ustekinumab · secukinumab · ixekizumab · guselkumab · risankizumab",act:["mab"],tools:MT,leg:["mab"],draw:SM(["th17"]),
-notes:()=>`<h3>แกน IL-23 → Th17 → IL-17</h3><ul><li>IL-23 จาก dendritic cell ทำให้ Th17 สร้าง IL-17 → keratinocyte แบ่งตัวมาก ${S.k}</li></ul>
- ${tbl(["เป้าหมาย","ยา","ระวัง"],[["IL-12/23 (p40)","ustekinumab","infection, TB"],["IL-23 (p19)","guselkumab, tildrakizumab, risankizumab","infection"],["IL-17A","secukinumab, ixekizumab","<b>candidiasis</b>, IBD แย่ลง"],["IL-17 receptor","brodalumab","suicidality"],["TNF-α","etanercept, adalimumab, infliximab","ดูหัวข้อ TNF"]])}${S.k}
- <ul><li>ตรวจ TB ก่อนเริ่มทุกตัว ${S.k}</li></ul>`});
-
-/* ---------- f · dermatology ---------- */
-SEC.push({id:"skinmap",k:"f",t:"Skin drug target map",mm:"Skin drug map",drugs:"",act:[],tools:MT,leg:["ag","mod","st","mab","inh"],draw:SM(["kera","cacnes","seb","tcs","dc","th17","th17b"]),
-notes:()=>`<h3>ยาผิวหนังทำงานตรงไหน</h3>${tbl(["เป้าหมาย","ยา"],[["Keratinocyte differentiation","retinoids, calcipotriene (vitamin D)"],["Follicle: C. acnes","benzoyl peroxide, clindamycin, erythromycin"],["Sebaceous gland","isotretinoin, (spironolactone, OCP)"],["Inflammation ทั่วไป","topical corticosteroids, calcineurin inhibitors"],["Dendritic cell TLR7","imiquimod"],["Th17 / IL-23","IL-17, IL-23 mAb · apremilast (PDE4)"]])}${S.k}
- <h3>หลักการให้ยาทางผิวหนัง</h3><ul><li>การดูดซึมขึ้นกับความหนาของ stratum corneum และตำแหน่ง: หน้า, ตา, ขาหนีบ, อวัยวะเพศ ดูดซึมมาก · ฝ่ามือฝ่าเท้าน้อย ${S.k}</li><li>Occlusion และ ointment เพิ่มการดูดซึม · เด็กมี surface area/น้ำหนักสูง → systemic effect ง่าย ${S.k}</li></ul>`});
-
-SEC.push({id:"tcs",k:"f",t:"Topical corticosteroids",mm:"Topical corticosteroids",drugs:"clobetasol · betamethasone · triamcinolone · hydrocortisone",act:["st"],tools:MT,leg:["st"],draw:SM(["tcs"]),
-notes:()=>`<h3>ความแรง</h3>${tbl(["Class","ตัวอย่าง","ใช้ที่"],[["I super-high","clobetasol propionate","plaque หนา ฝ่ามือฝ่าเท้า ระยะสั้น"],["II–III high","betamethasone dipropionate, fluocinonide","ลำตัว แขนขา"],["IV–V medium","triamcinolone acetonide","ลำตัว"],["VI–VII low","hydrocortisone, desonide","หน้า ข้อพับ เด็ก"]])}${S.k}
- <h3>ADR</h3><ul><li>Local: <b>skin atrophy</b>, striae, telangiectasia, perioral dermatitis, acneiform, hypopigmentation ${S.k}</li><li>Systemic: HPA axis suppression (ใช้มาก, occlusion, เด็ก) · glaucoma/cataract ถ้าใช้รอบตา ${S.k}</li></ul>
- <div class="pearl">ใช้ตัวอ่อนที่สุดที่ได้ผล · เลี่ยงตัวแรงที่หน้าและข้อพับ ${S.k}</div>`});
-
-SEC.push({id:"acne",k:"f",t:"Acne drugs",mm:"Acne drugs",drugs:"tretinoin · adapalene · benzoyl peroxide · clindamycin · isotretinoin",act:["ag","mod"],tools:MT,leg:["ag","mod"],draw:SM(["kera","cacnes","seb"]),
-notes:()=>`${tbl(["ยา","กลไก","ADR"],[["Tretinoin, adapalene, tazarotene (topical retinoids)","ปรับ differentiation ของ keratinocyte → comedolytic","ระคายเคือง แพ้แดด · tazarotene ห้ามในครรภ์"],["Benzoyl peroxide","ฆ่า C. acnes (oxidizing) · ไม่ดื้อยา","ระคายเคือง ผ้า/ผมซีด"],["Clindamycin, erythromycin (topical)","antibacterial","ดื้อยา → ใช้คู่ BPO"],["Doxycycline, minocycline (oral)","antibacterial + anti-inflammatory","photosensitivity, ฟันเปลี่ยนสี"],["Isotretinoin (oral)","ลดขนาดและการสร้าง sebum มาก","<b>teratogen</b> (iPLEDGE, ต้องคุมกำเนิด 2 วิธี), ผิว/ปากแห้ง, TG และ LFT ↑"]])}${S.k}
- <ul><li>Isotretinoin สำหรับ acne รุนแรงแบบ nodulocystic ที่ดื้อยาอื่น ${S.k}</li><li>ผู้หญิง: OCP หรือ spironolactone ลด androgen ${S.k}</li></ul>`});
-
-SEC.push({id:"psotop",k:"f",t:"Psoriasis: topical & systemic",mm:"Psoriasis non-biologics",drugs:"calcipotriene · methotrexate · acitretin · cyclosporine · apremilast",act:["ag","inh"],tools:MT,leg:["ag","inh"],draw:SM(["kera","th17b","tcs"]),
-notes:()=>`<h3>Topical</h3><ul><li>Corticosteroid · <b>calcipotriene</b> (vitamin D analog ยับยั้ง keratinocyte proliferation; ระวัง hypercalcemia ถ้าใช้มาก) · tazarotene · coal tar, anthralin ${S.k}</li></ul>
- <h3>Phototherapy & systemic</h3><ul><li>NB-UVB, PUVA ${S.k}</li><li><b>Methotrexate</b> · <b>cyclosporine</b> (nephrotoxic, HTN) · <b>acitretin</b> (retinoid; teratogen นาน หลังหยุดต้องคุมกำเนิด 3 ปี) ${S.k}</li><li><b>Apremilast</b>: oral PDE4 inhibitor → cAMP ↑ → cytokine ↓ · ท้องเสีย น้ำหนักลด depression ${S.k}</li></ul>
- <div class="pearl">หลีกเลี่ยง systemic steroid ใน psoriasis: หยุดแล้ว flare รุนแรง (pustular) ${S.x}</div>`});
-
-SEC.push({id:"imiq",k:"f",t:"Imiquimod & actinic keratosis drugs",mm:"Imiquimod · AK",drugs:"imiquimod · 5-fluorouracil · podofilox",act:["ag","inh"],tools:MT,leg:["ag"],draw:SM(["dc"]),
-notes:()=>`<h3>Imiquimod</h3><ul><li><b>TLR7 agonist</b> → IFN-α, TNF, IL-12 → ภูมิคุ้มกันเฉพาะที่ ${S.k}</li><li>ใช้: <b>genital/perianal warts</b>, actinic keratosis, <b>superficial BCC</b> ${S.k}</li><li>ADR: ผิวอักเสบ แดง ลอก ณ ที่ทา ${S.k}</li></ul>
- <h3>อื่น ๆ</h3><ul><li><b>Topical 5-FU</b>: actinic keratosis, superficial BCC (ยับยั้ง thymidylate synthase) ${S.k}</li><li>Podofilox: warts (antimitotic) · ห้ามในครรภ์ ${S.k}</li></ul>`});
-
-/* ---------- g · treating ---------- */
 SEC.push({id:"ra",k:"g",t:"Rheumatoid arthritis treatment",mm:"RA treatment",drugs:"",act:[],leg:[],
 draw:()=>flowD([["วินิจฉัยแล้วเริ่ม DMARD เร็ว","ลด joint damage ที่เกิดใน 2 ปีแรก","vn"],["Methotrexate","nonbiologic DMARD หลัก · ± leflunomide, SSZ, HCQ","gl"],["Bridge ระหว่างรอ DMARD","glucocorticoid ขนาดต่ำระยะสั้น, NSAID",""],["ยังไม่ถึงเป้า","เพิ่ม biologic (TNF-α inhibitor ฯลฯ) หรือ JAK inhibitor ร่วม MTX","ar"],["ก่อน biologic","ตรวจ TB, HBV · วัคซีนให้ครบ","ar"]]),
 notes:()=>`<ul><li>Methotrexate คือ nonbiologic DMARD ที่เลือกเป็นหลัก · เป็น abortifacient ต้องคุมกำเนิด ${S.p}</li><li>Glucocorticoid ใช้ระยะสั้นระหว่างรอ DMARD ออกฤทธิ์ ${S.p}</li><li>ไม่ใช้ biologic ร่วมกัน 2 ตัว ${S.k}</li></ul>`});

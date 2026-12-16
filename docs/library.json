@@ -5436,8 +5436,1349 @@
    "th": "ระบบอวัยวะ",
    "chapters": [
     {
+     "id": "heme",
+     "name": "Hematopoietic and lymphoreticular system",
+     "th": "ระบบเลือดและน้ำเหลือง",
+     "color": "#DC2626",
+     "glyph": "cell",
+     "subs": [
+      "Embryology",
+      "Anatomy",
+      "Histology",
+      "Physiology",
+      "Pathology",
+      "Pharmacology"
+     ],
+     "modules": [
+      {
+       "id": "pharm-heme",
+       "title": "Hematology & Oncology Pharmacology",
+       "subs": [
+        "Pharmacology"
+       ],
+       "src": "Katzung 16e Ch 33, 34, 54 · Pharmacotherapy 5e Ch 10, 66–68, 88",
+       "href": "heme/pharm-heme.html",
+       "thumb": "thumbs/pharm-heme.jpg",
+       "desc": "แผนที่กลุ่มยาเลือดและมะเร็ง: heparin, warfarin, DOAC, reversal, antiplatelet, thrombolytic, ยาแก้ภาวะซีด/เม็ดเลือดต่ำ, chemotherapy ทุกกลุ่มตาม cell cycle, targeted therapy และพิษของยาเคมีบำบัด",
+       "tags": [
+        "pharmacology"
+       ],
+       "topics": [
+        [
+         "Drug class map",
+         "map"
+        ],
+        [
+         "Coagulation & platelet drug map",
+         "coagmap"
+        ],
+        [
+         "Heparin & HIT",
+         "heparin"
+        ],
+        [
+         "Warfarin",
+         "warfarin"
+        ],
+        [
+         "Heparin vs warfarin",
+         "hepvswar"
+        ],
+        [
+         "Direct coagulation factor inhibitors",
+         "doac"
+        ],
+        [
+         "Antiplatelets",
+         "antiplt"
+        ],
+        [
+         "Thrombolytics",
+         "lytic"
+        ],
+        [
+         "Cancer therapy: cell cycle & targets",
+         "cycle"
+        ],
+        [
+         "Antitumor antibiotics",
+         "antibiotic"
+        ],
+        [
+         "Antimetabolites",
+         "antimet"
+        ],
+        [
+         "Alkylating agents & platinum",
+         "alkyl"
+        ],
+        [
+         "Microtubule & topoisomerase inhibitors",
+         "mitosis"
+        ],
+        [
+         "Hormonal therapy: tamoxifen & others",
+         "tamox"
+        ],
+        [
+         "Anticancer monoclonal antibodies",
+         "mabs"
+        ],
+        [
+         "Small molecule inhibitors",
+         "smi"
+        ],
+        [
+         "Chemotoxicity amelioration",
+         "ameliorate"
+        ],
+        [
+         "Key chemotoxicities",
+         "keytox"
+        ],
+        [
+         "Agents for anemias & cytopenias",
+         "hematinic"
+        ]
+       ],
+       "ref": {
+        "b": "katzung",
+        "l": "K",
+        "ch": "Ch 34",
+        "sort": 34
+       }
+      }
+     ],
+     "checklist": [
+      {
+       "id": "pharm-heme:coagmap",
+       "sub": "Pharmacology",
+       "t": "Coagulation & platelet drug map",
+       "link": {
+        "m": "pharm-heme",
+        "h": "coagmap"
+       }
+      },
+      {
+       "id": "pharm-heme:heparin",
+       "sub": "Pharmacology",
+       "t": "Heparin & HIT",
+       "link": {
+        "m": "pharm-heme",
+        "h": "heparin"
+       }
+      },
+      {
+       "id": "pharm-heme:warfarin",
+       "sub": "Pharmacology",
+       "t": "Warfarin",
+       "link": {
+        "m": "pharm-heme",
+        "h": "warfarin"
+       }
+      },
+      {
+       "id": "pharm-heme:hepvswar",
+       "sub": "Pharmacology",
+       "t": "Heparin vs warfarin",
+       "link": {
+        "m": "pharm-heme",
+        "h": "hepvswar"
+       }
+      },
+      {
+       "id": "pharm-heme:doac",
+       "sub": "Pharmacology",
+       "t": "Direct coagulation factor inhibitors",
+       "link": {
+        "m": "pharm-heme",
+        "h": "doac"
+       }
+      },
+      {
+       "id": "pharm-heme:antiplt",
+       "sub": "Pharmacology",
+       "t": "Antiplatelets",
+       "link": {
+        "m": "pharm-heme",
+        "h": "antiplt"
+       }
+      },
+      {
+       "id": "pharm-heme:lytic",
+       "sub": "Pharmacology",
+       "t": "Thrombolytics",
+       "link": {
+        "m": "pharm-heme",
+        "h": "lytic"
+       }
+      },
+      {
+       "id": "pharm-heme:cycle",
+       "sub": "Pharmacology",
+       "t": "Cancer therapy: cell cycle & targets",
+       "link": {
+        "m": "pharm-heme",
+        "h": "cycle"
+       }
+      },
+      {
+       "id": "pharm-heme:antibiotic",
+       "sub": "Pharmacology",
+       "t": "Antitumor antibiotics",
+       "link": {
+        "m": "pharm-heme",
+        "h": "antibiotic"
+       }
+      },
+      {
+       "id": "pharm-heme:antimet",
+       "sub": "Pharmacology",
+       "t": "Antimetabolites",
+       "link": {
+        "m": "pharm-heme",
+        "h": "antimet"
+       }
+      },
+      {
+       "id": "pharm-heme:alkyl",
+       "sub": "Pharmacology",
+       "t": "Alkylating agents & platinum",
+       "link": {
+        "m": "pharm-heme",
+        "h": "alkyl"
+       }
+      },
+      {
+       "id": "pharm-heme:mitosis",
+       "sub": "Pharmacology",
+       "t": "Microtubule & topoisomerase inhibitors",
+       "link": {
+        "m": "pharm-heme",
+        "h": "mitosis"
+       }
+      },
+      {
+       "id": "pharm-heme:tamox",
+       "sub": "Pharmacology",
+       "t": "Hormonal therapy: tamoxifen & others",
+       "link": {
+        "m": "pharm-heme",
+        "h": "tamox"
+       }
+      },
+      {
+       "id": "pharm-heme:mabs",
+       "sub": "Pharmacology",
+       "t": "Anticancer monoclonal antibodies",
+       "link": {
+        "m": "pharm-heme",
+        "h": "mabs"
+       }
+      },
+      {
+       "id": "pharm-heme:smi",
+       "sub": "Pharmacology",
+       "t": "Small molecule inhibitors",
+       "link": {
+        "m": "pharm-heme",
+        "h": "smi"
+       }
+      },
+      {
+       "id": "pharm-heme:ameliorate",
+       "sub": "Pharmacology",
+       "t": "Chemotoxicity amelioration",
+       "link": {
+        "m": "pharm-heme",
+        "h": "ameliorate"
+       }
+      },
+      {
+       "id": "pharm-heme:keytox",
+       "sub": "Pharmacology",
+       "t": "Key chemotoxicities",
+       "link": {
+        "m": "pharm-heme",
+        "h": "keytox"
+       }
+      },
+      {
+       "id": "pharm-heme:hematinic",
+       "sub": "Pharmacology",
+       "t": "Agents for anemias & cytopenias",
+       "link": {
+        "m": "pharm-heme",
+        "h": "hematinic"
+       }
+      }
+     ],
+     "resources": []
+    },
+    {
+     "id": "neuro",
+     "name": "Central and peripheral nervous system",
+     "th": "ระบบประสาทส่วนกลางและส่วนปลาย",
+     "color": "#0D9488",
+     "glyph": "neuron",
+     "subs": [
+      "Embryology",
+      "Anatomy & Physiology",
+      "Pathology",
+      "Otology",
+      "Ophthalmology",
+      "Pharmacology"
+     ],
+     "modules": [
+      {
+       "id": "pharm-neuro",
+       "title": "Neurology Pharmacology",
+       "subs": [
+        "Pharmacology"
+       ],
+       "src": "Katzung 16e Ch 21–28, 31 · Pharmacotherapy 5e Ch 29–35, 61",
+       "href": "neuro/pharm-neuro.html",
+       "thumb": "thumbs/pharm-neuro.jpg",
+       "desc": "แผนที่กลุ่มยาระบบประสาท: anticonvulsants, ยานอนหลับ, triptans, Parkinson, Alzheimer/ALS/HD, local & general anesthetics, NM blockers, muscle relaxants, opioids และ glaucoma",
+       "tags": [
+        "pharmacology"
+       ],
+       "topics": [
+        [
+         "Drug class map",
+         "map"
+        ],
+        [
+         "Neuron & synapse drug map",
+         "neuromap"
+        ],
+        [
+         "Narrow-spectrum: phenytoin, carbamazepine, gabapentinoids",
+         "aed-focal"
+        ],
+        [
+         "Ethosuximide (absence)",
+         "aed-absence"
+        ],
+        [
+         "Broad-spectrum: valproate, lamotrigine, levetiracetam, topiramate",
+         "aed-broad"
+        ],
+        [
+         "Barbiturates & benzodiazepines",
+         "barb-bzd"
+        ],
+        [
+         "Insomnia therapy",
+         "insomnia"
+        ],
+        [
+         "Triptans & migraine drugs",
+         "triptans"
+        ],
+        [
+         "Parkinson disease therapy",
+         "pd"
+        ],
+        [
+         "Alzheimer, ALS & Huntington drugs",
+         "neurodeg"
+        ],
+        [
+         "Local anesthetics",
+         "localanes"
+        ],
+        [
+         "General anesthetics",
+         "genanes"
+        ],
+        [
+         "Neuromuscular blocking drugs",
+         "nmb"
+        ],
+        [
+         "Skeletal muscle relaxants",
+         "relax"
+        ],
+        [
+         "Opioid analgesics",
+         "opioids"
+        ],
+        [
+         "Tramadol, mixed agonists & capsaicin",
+         "mixed"
+        ],
+        [
+         "Glaucoma therapy",
+         "glaucoma"
+        ],
+        [
+         "Status epilepticus",
+         "status"
+        ]
+       ],
+       "ref": {
+        "b": "katzung",
+        "l": "K",
+        "ch": "Ch 24",
+        "sort": 24
+       }
+      }
+     ],
+     "checklist": [
+      {
+       "id": "pharm-neuro:neuromap",
+       "sub": "Pharmacology",
+       "t": "Neuron & synapse drug map",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "neuromap"
+       }
+      },
+      {
+       "id": "pharm-neuro:aed-focal",
+       "sub": "Pharmacology",
+       "t": "Narrow-spectrum: phenytoin, carbamazepine, gabapentinoids",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "aed-focal"
+       }
+      },
+      {
+       "id": "pharm-neuro:aed-absence",
+       "sub": "Pharmacology",
+       "t": "Ethosuximide (absence)",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "aed-absence"
+       }
+      },
+      {
+       "id": "pharm-neuro:aed-broad",
+       "sub": "Pharmacology",
+       "t": "Broad-spectrum: valproate, lamotrigine, levetiracetam, topiramate",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "aed-broad"
+       }
+      },
+      {
+       "id": "pharm-neuro:barb-bzd",
+       "sub": "Pharmacology",
+       "t": "Barbiturates & benzodiazepines",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "barb-bzd"
+       }
+      },
+      {
+       "id": "pharm-neuro:insomnia",
+       "sub": "Pharmacology",
+       "t": "Insomnia therapy",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "insomnia"
+       }
+      },
+      {
+       "id": "pharm-neuro:triptans",
+       "sub": "Pharmacology",
+       "t": "Triptans & migraine drugs",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "triptans"
+       }
+      },
+      {
+       "id": "pharm-neuro:pd",
+       "sub": "Pharmacology",
+       "t": "Parkinson disease therapy",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "pd"
+       }
+      },
+      {
+       "id": "pharm-neuro:neurodeg",
+       "sub": "Pharmacology",
+       "t": "Alzheimer, ALS & Huntington drugs",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "neurodeg"
+       }
+      },
+      {
+       "id": "pharm-neuro:localanes",
+       "sub": "Pharmacology",
+       "t": "Local anesthetics",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "localanes"
+       }
+      },
+      {
+       "id": "pharm-neuro:genanes",
+       "sub": "Pharmacology",
+       "t": "General anesthetics",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "genanes"
+       }
+      },
+      {
+       "id": "pharm-neuro:nmb",
+       "sub": "Pharmacology",
+       "t": "Neuromuscular blocking drugs",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "nmb"
+       }
+      },
+      {
+       "id": "pharm-neuro:relax",
+       "sub": "Pharmacology",
+       "t": "Skeletal muscle relaxants",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "relax"
+       }
+      },
+      {
+       "id": "pharm-neuro:opioids",
+       "sub": "Pharmacology",
+       "t": "Opioid analgesics",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "opioids"
+       }
+      },
+      {
+       "id": "pharm-neuro:mixed",
+       "sub": "Pharmacology",
+       "t": "Tramadol, mixed agonists & capsaicin",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "mixed"
+       }
+      },
+      {
+       "id": "pharm-neuro:glaucoma",
+       "sub": "Pharmacology",
+       "t": "Glaucoma therapy",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "glaucoma"
+       }
+      },
+      {
+       "id": "pharm-neuro:status",
+       "sub": "Pharmacology",
+       "t": "Status epilepticus",
+       "link": {
+        "m": "pharm-neuro",
+        "h": "status"
+       }
+      }
+     ],
+     "resources": []
+    },
+    {
+     "id": "psych",
+     "name": "Psychiatry",
+     "th": "จิตเวชศาสตร์",
+     "color": "#4F46E5",
+     "glyph": "mind",
+     "subs": [
+      "Psychology",
+      "Pathology",
+      "Pharmacology"
+     ],
+     "modules": [
+      {
+       "id": "pharm-psych",
+       "title": "Psychiatry Pharmacology",
+       "subs": [
+        "Pharmacology"
+       ],
+       "src": "Katzung 16e Ch 29, 30, 32 · Pharmacotherapy 5e Ch 36–42",
+       "href": "psych/pharm-psych.html",
+       "thumb": "thumbs/pharm-psych.jpg",
+       "desc": "แผนที่กลุ่มยาจิตเวช: stimulants, antipsychotics, lithium, buspirone, SSRI/SNRI, TCA, MAOI, atypical antidepressants, ยาเลิกบุหรี่/opioid/alcohol และการเลือกยาตามโรค",
+       "tags": [
+        "pharmacology"
+       ],
+       "topics": [
+        [
+         "Drug class map",
+         "map"
+        ],
+        [
+         "Psychiatric drug target map",
+         "psymap"
+        ],
+        [
+         "CNS stimulants",
+         "stim"
+        ],
+        [
+         "Antipsychotics",
+         "antipsych"
+        ],
+        [
+         "Lithium",
+         "lithium"
+        ],
+        [
+         "Buspirone & anxiolytics",
+         "buspirone"
+        ],
+        [
+         "SSRIs & SNRIs",
+         "ssri"
+        ],
+        [
+         "Tricyclic antidepressants",
+         "tca"
+        ],
+        [
+         "MAO inhibitors",
+         "maoi"
+        ],
+        [
+         "Atypical antidepressants",
+         "atypicalad"
+        ],
+        [
+         "Smoking, opioid & alcohol use disorder",
+         "sud"
+        ],
+        [
+         "Choosing psychiatric drugs",
+         "psyrx"
+        ]
+       ],
+       "ref": {
+        "b": "katzung",
+        "l": "K",
+        "ch": "Ch 30",
+        "sort": 30
+       }
+      }
+     ],
+     "checklist": [
+      {
+       "id": "pharm-psych:psymap",
+       "sub": "Pharmacology",
+       "t": "Psychiatric drug target map",
+       "link": {
+        "m": "pharm-psych",
+        "h": "psymap"
+       }
+      },
+      {
+       "id": "pharm-psych:stim",
+       "sub": "Pharmacology",
+       "t": "CNS stimulants",
+       "link": {
+        "m": "pharm-psych",
+        "h": "stim"
+       }
+      },
+      {
+       "id": "pharm-psych:antipsych",
+       "sub": "Pharmacology",
+       "t": "Antipsychotics",
+       "link": {
+        "m": "pharm-psych",
+        "h": "antipsych"
+       }
+      },
+      {
+       "id": "pharm-psych:lithium",
+       "sub": "Pharmacology",
+       "t": "Lithium",
+       "link": {
+        "m": "pharm-psych",
+        "h": "lithium"
+       }
+      },
+      {
+       "id": "pharm-psych:buspirone",
+       "sub": "Pharmacology",
+       "t": "Buspirone & anxiolytics",
+       "link": {
+        "m": "pharm-psych",
+        "h": "buspirone"
+       }
+      },
+      {
+       "id": "pharm-psych:ssri",
+       "sub": "Pharmacology",
+       "t": "SSRIs & SNRIs",
+       "link": {
+        "m": "pharm-psych",
+        "h": "ssri"
+       }
+      },
+      {
+       "id": "pharm-psych:tca",
+       "sub": "Pharmacology",
+       "t": "Tricyclic antidepressants",
+       "link": {
+        "m": "pharm-psych",
+        "h": "tca"
+       }
+      },
+      {
+       "id": "pharm-psych:maoi",
+       "sub": "Pharmacology",
+       "t": "MAO inhibitors",
+       "link": {
+        "m": "pharm-psych",
+        "h": "maoi"
+       }
+      },
+      {
+       "id": "pharm-psych:atypicalad",
+       "sub": "Pharmacology",
+       "t": "Atypical antidepressants",
+       "link": {
+        "m": "pharm-psych",
+        "h": "atypicalad"
+       }
+      },
+      {
+       "id": "pharm-psych:sud",
+       "sub": "Pharmacology",
+       "t": "Smoking, opioid & alcohol use disorder",
+       "link": {
+        "m": "pharm-psych",
+        "h": "sud"
+       }
+      },
+      {
+       "id": "pharm-psych:psyrx",
+       "sub": "Pharmacology",
+       "t": "Choosing psychiatric drugs",
+       "link": {
+        "m": "pharm-psych",
+        "h": "psyrx"
+       }
+      }
+     ],
+     "resources": []
+    },
+    {
+     "id": "skin",
+     "name": "Skin and related connective tissue",
+     "th": "ผิวหนังและเนื้อเยื่อเกี่ยวพัน",
+     "subs": [
+      "Pharmacology"
+     ],
+     "checklist": [
+      {
+       "id": "pharm-msk:psobio",
+       "sub": "Pharmacology",
+       "t": "Psoriasis biologics",
+       "link": {
+        "m": "pharm-skin",
+        "h": "psobio"
+       }
+      },
+      {
+       "id": "pharm-msk:imiq",
+       "sub": "Pharmacology",
+       "t": "Imiquimod & actinic keratosis drugs",
+       "link": {
+        "m": "pharm-skin",
+        "h": "imiq"
+       }
+      },
+      {
+       "id": "pharm-msk:skinmap",
+       "sub": "Pharmacology",
+       "t": "Skin drug target map",
+       "link": {
+        "m": "pharm-skin",
+        "h": "skinmap"
+       }
+      },
+      {
+       "id": "pharm-msk:tcs",
+       "sub": "Pharmacology",
+       "t": "Topical corticosteroids",
+       "link": {
+        "m": "pharm-skin",
+        "h": "tcs"
+       }
+      },
+      {
+       "id": "pharm-msk:acne",
+       "sub": "Pharmacology",
+       "t": "Acne drugs",
+       "link": {
+        "m": "pharm-skin",
+        "h": "acne"
+       }
+      },
+      {
+       "id": "pharm-msk:psotop",
+       "sub": "Pharmacology",
+       "t": "Psoriasis: topical & systemic",
+       "link": {
+        "m": "pharm-skin",
+        "h": "psotop"
+       }
+      }
+     ],
+     "modules": [
+      {
+       "id": "pharm-skin",
+       "title": "Skin Pharmacology",
+       "subs": [
+        "Pharmacology"
+       ],
+       "src": "Katzung 16e Ch 61 · Pharmacotherapy 5e Ch 64–65",
+       "href": "skin/pharm-skin.html",
+       "thumb": "thumbs/pharm-skin.jpg",
+       "desc": "แผนที่เป้าหมายของยาในชั้นผิวหนัง, topical corticosteroid พร้อมระดับความแรงและ ADR, ยา acne ตั้งแต่ retinoid ถึง isotretinoin, psoriasis ทั้ง topical systemic และ phototherapy, imiquimod กับยา actinic keratosis และ biologics ที่เล็งแกน IL-23 ถึง Th17 ถึง IL-17",
+       "tags": [
+        "pharmacology"
+       ],
+       "topics": [
+        [
+         "Drug class map",
+         "map"
+        ],
+        [
+         "Skin drug target map",
+         "skinmap"
+        ],
+        [
+         "Topical corticosteroids",
+         "tcs"
+        ],
+        [
+         "Acne drugs",
+         "acne"
+        ],
+        [
+         "Psoriasis: topical & systemic",
+         "psotop"
+        ],
+        [
+         "Imiquimod & actinic keratosis drugs",
+         "imiq"
+        ],
+        [
+         "Psoriasis biologics",
+         "psobio"
+        ]
+       ],
+       "ref": {
+        "b": "katzung",
+        "l": "K",
+        "ch": "Ch 61",
+        "sort": 61
+       }
+      }
+     ]
+    },
+    {
+     "id": "msk",
+     "name": "Musculoskeletal system and connective tissue",
+     "th": "ระบบกระดูกและกล้ามเนื้อ",
+     "color": "#78716C",
+     "glyph": "bone",
+     "subs": [
+      "Anatomy & Physiology",
+      "Pathology",
+      "Pharmacology"
+     ],
+     "modules": [
+      {
+       "id": "pharm-msk",
+       "title": "MSK Pharmacology",
+       "subs": [
+        "Pharmacology"
+       ],
+       "src": "Katzung 16e Ch 36, 42 · Pharmacotherapy 5e Ch 56–59",
+       "href": "msk/pharm-msk.html",
+       "thumb": "thumbs/pharm-msk.jpg",
+       "desc": "แผนที่กลุ่มยา MSK: NSAIDs, acetaminophen, DMARDs, bisphosphonate และยาสร้างกระดูก, ยา gout, biologics กับ JAK inhibitor และการรักษา RA, OA, osteoporosis",
+       "tags": [
+        "pharmacology"
+       ],
+       "topics": [
+        [
+         "Drug class map",
+         "map"
+        ],
+        [
+         "Arachidonic acid pathway & drug targets",
+         "aa"
+        ],
+        [
+         "Acetaminophen",
+         "apap"
+        ],
+        [
+         "Aspirin",
+         "aspirin"
+        ],
+        [
+         "Celecoxib (COX-2 selective)",
+         "coxib"
+        ],
+        [
+         "NSAIDs",
+         "nsaids"
+        ],
+        [
+         "Conventional DMARDs",
+         "dmards"
+        ],
+        [
+         "Bisphosphonates",
+         "bisph"
+        ],
+        [
+         "Teriparatide, denosumab & romosozumab",
+         "anabolic"
+        ],
+        [
+         "Chronic gout: urate-lowering therapy",
+         "goutchronic"
+        ],
+        [
+         "Acute gout flare",
+         "goutacute"
+        ],
+        [
+         "TNF-α inhibitors",
+         "tnf"
+        ],
+        [
+         "Other RA biologics & JAK inhibitors",
+         "ra-bio"
+        ],
+        [
+         "Rheumatoid arthritis treatment",
+         "ra"
+        ],
+        [
+         "Osteoarthritis & osteoporosis treatment",
+         "oa-op"
+        ]
+       ],
+       "ref": {
+        "b": "katzung",
+        "l": "K",
+        "ch": "Ch 36",
+        "sort": 36
+       }
+      }
+     ],
+     "checklist": [
+      {
+       "id": "pharm-msk:aa",
+       "sub": "Pharmacology",
+       "t": "Arachidonic acid pathway & drug targets",
+       "link": {
+        "m": "pharm-msk",
+        "h": "aa"
+       }
+      },
+      {
+       "id": "pharm-msk:apap",
+       "sub": "Pharmacology",
+       "t": "Acetaminophen",
+       "link": {
+        "m": "pharm-msk",
+        "h": "apap"
+       }
+      },
+      {
+       "id": "pharm-msk:aspirin",
+       "sub": "Pharmacology",
+       "t": "Aspirin",
+       "link": {
+        "m": "pharm-msk",
+        "h": "aspirin"
+       }
+      },
+      {
+       "id": "pharm-msk:coxib",
+       "sub": "Pharmacology",
+       "t": "Celecoxib (COX-2 selective)",
+       "link": {
+        "m": "pharm-msk",
+        "h": "coxib"
+       }
+      },
+      {
+       "id": "pharm-msk:nsaids",
+       "sub": "Pharmacology",
+       "t": "NSAIDs",
+       "link": {
+        "m": "pharm-msk",
+        "h": "nsaids"
+       }
+      },
+      {
+       "id": "pharm-msk:dmards",
+       "sub": "Pharmacology",
+       "t": "Conventional DMARDs",
+       "link": {
+        "m": "pharm-msk",
+        "h": "dmards"
+       }
+      },
+      {
+       "id": "pharm-msk:bisph",
+       "sub": "Pharmacology",
+       "t": "Bisphosphonates",
+       "link": {
+        "m": "pharm-msk",
+        "h": "bisph"
+       }
+      },
+      {
+       "id": "pharm-msk:anabolic",
+       "sub": "Pharmacology",
+       "t": "Teriparatide, denosumab & romosozumab",
+       "link": {
+        "m": "pharm-msk",
+        "h": "anabolic"
+       }
+      },
+      {
+       "id": "pharm-msk:goutchronic",
+       "sub": "Pharmacology",
+       "t": "Chronic gout: urate-lowering therapy",
+       "link": {
+        "m": "pharm-msk",
+        "h": "goutchronic"
+       }
+      },
+      {
+       "id": "pharm-msk:goutacute",
+       "sub": "Pharmacology",
+       "t": "Acute gout flare",
+       "link": {
+        "m": "pharm-msk",
+        "h": "goutacute"
+       }
+      },
+      {
+       "id": "pharm-msk:tnf",
+       "sub": "Pharmacology",
+       "t": "TNF-α inhibitors",
+       "link": {
+        "m": "pharm-msk",
+        "h": "tnf"
+       }
+      },
+      {
+       "id": "pharm-msk:ra-bio",
+       "sub": "Pharmacology",
+       "t": "Other RA biologics & JAK inhibitors",
+       "link": {
+        "m": "pharm-msk",
+        "h": "ra-bio"
+       }
+      },
+      {
+       "id": "pharm-msk:ra",
+       "sub": "Pharmacology",
+       "t": "Rheumatoid arthritis treatment",
+       "link": {
+        "m": "pharm-msk",
+        "h": "ra"
+       }
+      },
+      {
+       "id": "pharm-msk:oa-op",
+       "sub": "Pharmacology",
+       "t": "Osteoarthritis & osteoporosis treatment",
+       "link": {
+        "m": "pharm-msk",
+        "h": "oa-op"
+       }
+      }
+     ],
+     "resources": []
+    },
+    {
+     "id": "resp",
+     "name": "Respiratory system",
+     "th": "ระบบหายใจ",
+     "color": "#0284C7",
+     "glyph": "lung",
+     "subs": [
+      "Embryology",
+      "Anatomy",
+      "Histology",
+      "Physiology",
+      "Pathology",
+      "Pharmacology"
+     ],
+     "modules": [
+      {
+       "id": "pharm-resp",
+       "title": "Respiratory Pharmacology",
+       "subs": [
+        "Pharmacology"
+       ],
+       "src": "Katzung 16e Ch 20 · Pharmacotherapy 5e Ch 14–16, 63",
+       "href": "resp/pharm-resp.html",
+       "thumb": "thumbs/pharm-resp.jpg",
+       "desc": "แผนที่กลุ่มยาระบบหายใจ: bronchodilator, ICS, leukotriene, biologics, antihistamine, ยาแก้ไอ/เสมหะ, CFTR modulator, PAH และการรักษา asthma/COPD · ยาทุกกลุ่มวางบนแผนที่เป้าหมายเดียวกัน",
+       "tags": [
+        "pharmacology"
+       ],
+       "topics": [
+        [
+         "Drug class map",
+         "map"
+        ],
+        [
+         "Pathogenesis & drug targets",
+         "targets"
+        ],
+        [
+         "β₂ agonists (SABA · LABA)",
+         "beta2"
+        ],
+        [
+         "Corticosteroids (ICS · systemic)",
+         "steroids"
+        ],
+        [
+         "Antimuscarinics (SAMA · LAMA)",
+         "antimusc"
+        ],
+        [
+         "Leukotriene modifiers",
+         "lt"
+        ],
+        [
+         "Monoclonal antibodies for severe asthma",
+         "biologics"
+        ],
+        [
+         "Methylxanthines & PDE4 inhibitors",
+         "pde"
+        ],
+        [
+         "H₁ antihistamines & decongestants",
+         "antihist"
+        ],
+        [
+         "Cough & mucus",
+         "cough"
+        ],
+        [
+         "Pulmonary arterial hypertension",
+         "pah"
+        ],
+        [
+         "Inhaled delivery & devices",
+         "delivery"
+        ],
+        [
+         "Mast cell stabilizers",
+         "cromolyn"
+        ],
+        [
+         "CFTR modulators (cystic fibrosis)",
+         "cftr"
+        ],
+        [
+         "Chronic asthma: stepwise therapy",
+         "chronicasthma"
+        ],
+        [
+         "Acute asthma exacerbation",
+         "acuteasthma"
+        ],
+        [
+         "Stable COPD: GOLD groups",
+         "stablecopd"
+        ],
+        [
+         "COPD exacerbation",
+         "copdexac"
+        ]
+       ],
+       "ref": {
+        "b": "katzung",
+        "l": "K",
+        "ch": "Ch 20",
+        "sort": 20
+       }
+      }
+     ],
+     "checklist": [
+      {
+       "id": "pharm-resp:targets",
+       "sub": "Pharmacology",
+       "t": "Pathogenesis & drug targets",
+       "link": {
+        "m": "pharm-resp",
+        "h": "targets"
+       }
+      },
+      {
+       "id": "pharm-resp:beta2",
+       "sub": "Pharmacology",
+       "t": "β₂ agonists (SABA · LABA)",
+       "link": {
+        "m": "pharm-resp",
+        "h": "beta2"
+       }
+      },
+      {
+       "id": "pharm-resp:steroids",
+       "sub": "Pharmacology",
+       "t": "Corticosteroids (ICS · systemic)",
+       "link": {
+        "m": "pharm-resp",
+        "h": "steroids"
+       }
+      },
+      {
+       "id": "pharm-resp:antimusc",
+       "sub": "Pharmacology",
+       "t": "Antimuscarinics (SAMA · LAMA)",
+       "link": {
+        "m": "pharm-resp",
+        "h": "antimusc"
+       }
+      },
+      {
+       "id": "pharm-resp:lt",
+       "sub": "Pharmacology",
+       "t": "Leukotriene modifiers",
+       "link": {
+        "m": "pharm-resp",
+        "h": "lt"
+       }
+      },
+      {
+       "id": "pharm-resp:biologics",
+       "sub": "Pharmacology",
+       "t": "Monoclonal antibodies for severe asthma",
+       "link": {
+        "m": "pharm-resp",
+        "h": "biologics"
+       }
+      },
+      {
+       "id": "pharm-resp:pde",
+       "sub": "Pharmacology",
+       "t": "Methylxanthines & PDE4 inhibitors",
+       "link": {
+        "m": "pharm-resp",
+        "h": "pde"
+       }
+      },
+      {
+       "id": "pharm-resp:antihist",
+       "sub": "Pharmacology",
+       "t": "H₁ antihistamines & decongestants",
+       "link": {
+        "m": "pharm-resp",
+        "h": "antihist"
+       }
+      },
+      {
+       "id": "pharm-resp:cough",
+       "sub": "Pharmacology",
+       "t": "Cough & mucus",
+       "link": {
+        "m": "pharm-resp",
+        "h": "cough"
+       }
+      },
+      {
+       "id": "pharm-resp:pah",
+       "sub": "Pharmacology",
+       "t": "Pulmonary arterial hypertension",
+       "link": {
+        "m": "pharm-resp",
+        "h": "pah"
+       }
+      },
+      {
+       "id": "pharm-resp:delivery",
+       "sub": "Pharmacology",
+       "t": "Inhaled delivery & devices",
+       "link": {
+        "m": "pharm-resp",
+        "h": "delivery"
+       }
+      },
+      {
+       "id": "pharm-resp:cromolyn",
+       "sub": "Pharmacology",
+       "t": "Mast cell stabilizers",
+       "link": {
+        "m": "pharm-resp",
+        "h": "cromolyn"
+       }
+      },
+      {
+       "id": "pharm-resp:cftr",
+       "sub": "Pharmacology",
+       "t": "CFTR modulators (cystic fibrosis)",
+       "link": {
+        "m": "pharm-resp",
+        "h": "cftr"
+       }
+      },
+      {
+       "id": "pharm-resp:chronicasthma",
+       "sub": "Pharmacology",
+       "t": "Chronic asthma: stepwise therapy",
+       "link": {
+        "m": "pharm-resp",
+        "h": "chronicasthma"
+       }
+      },
+      {
+       "id": "pharm-resp:acuteasthma",
+       "sub": "Pharmacology",
+       "t": "Acute asthma exacerbation",
+       "link": {
+        "m": "pharm-resp",
+        "h": "acuteasthma"
+       }
+      },
+      {
+       "id": "pharm-resp:stablecopd",
+       "sub": "Pharmacology",
+       "t": "Stable COPD: GOLD groups",
+       "link": {
+        "m": "pharm-resp",
+        "h": "stablecopd"
+       }
+      },
+      {
+       "id": "pharm-resp:copdexac",
+       "sub": "Pharmacology",
+       "t": "COPD exacerbation",
+       "link": {
+        "m": "pharm-resp",
+        "h": "copdexac"
+       }
+      }
+     ],
+     "resources": []
+    },
+    {
      "id": "cvs",
-     "name": "Cardiovascular",
+     "name": "Cardiovascular system",
      "th": "ระบบหัวใจและหลอดเลือด",
      "color": "#E11D48",
      "glyph": "heart",
@@ -6782,1159 +8123,8 @@
      "resources": []
     },
     {
-     "id": "endo",
-     "name": "Endocrine",
-     "th": "ระบบต่อมไร้ท่อ",
-     "color": "#7C3AED",
-     "glyph": "gland",
-     "subs": [
-      "Embryology",
-      "Anatomy",
-      "Histology",
-      "Physiology",
-      "Pathology",
-      "Pharmacology"
-     ],
-     "modules": [
-      {
-       "id": "pharm-endo",
-       "title": "Endocrine Pharmacology",
-       "subs": [
-        "Pharmacology"
-       ],
-       "src": "Katzung 16e Ch 37–39, 41 · Pharmacotherapy 5e Ch 43–46",
-       "href": "endo/pharm-endo.html",
-       "thumb": "thumbs/pharm-endo.jpg",
-       "desc": "แผนที่กลุ่มยาต่อมไร้ท่อ: insulin, metformin, TZD, sulfonylurea, GLP-1/DPP-4, SGLT2, thionamide, levothyroxine, ยา pituitary (DDAVP, vaptans, GH, octreotide), corticosteroid, cinacalcet และการรักษา T2DM",
-       "tags": [
-        "pharmacology"
-       ],
-       "topics": [
-        [
-         "Drug class map",
-         "map"
-        ],
-        [
-         "Endocrine drug target map",
-         "endomap"
-        ],
-        [
-         "Insulin preparations",
-         "insulin"
-        ],
-        [
-         "Metformin & pioglitazone",
-         "sensitizer"
-        ],
-        [
-         "Sulfonylureas & meglitinides",
-         "secretagog"
-        ],
-        [
-         "GLP-1 agonists, DPP-4 inhibitors & pramlintide",
-         "incretin"
-        ],
-        [
-         "SGLT2 & α-glucosidase inhibitors",
-         "glucose-other"
-        ],
-        [
-         "Thionamides",
-         "thionamide"
-        ],
-        [
-         "Levothyroxine & liothyronine",
-         "thyroxine"
-        ],
-        [
-         "Hypothalamic & pituitary drugs",
-         "pituitary"
-        ],
-        [
-         "Glucocorticoids, fludrocortisone & adrenal inhibitors",
-         "adrenal"
-        ],
-        [
-         "Cinacalcet, sevelamer & cation exchange resins",
-         "calcium"
-        ],
-        [
-         "Type 2 diabetes treatment",
-         "dmrx"
-        ]
-       ],
-       "ref": {
-        "b": "katzung",
-        "l": "K",
-        "ch": "Ch 41",
-        "sort": 41
-       }
-      },
-      {
-       "id": "endo-physio-1",
-       "title": "Pituitary, Thyroid & Calcium Hormones",
-       "subs": [
-        "Physiology"
-       ],
-       "src": "Guyton & Hall Ch 74–76, 79 · Boron Ch 47–49, 52",
-       "href": "endo/endo-physio-1.html",
-       "thumb": "thumbs/endo-physio-1.jpg",
-       "desc": "Hypothalamic–pituitary axes, GH/IGF-1, ADH (V1/V2, osmolality curve), prolactin, การสังเคราะห์ thyroid hormone, TBG และ deiodinases, ฤทธิ์ 7 B's, PTH กับ CaSR, Ca²⁺ อิสระกับ pH/albumin, vitamin D, FGF23 และ calcitonin",
-       "tags": [
-        "physiology"
-       ],
-       "topics": [
-        [
-         "Topic map",
-         "map"
-        ],
-        [
-         "Hypothalamic–pituitary hormones",
-         "hp"
-        ],
-        [
-         "Growth hormone & IGF-1",
-         "gh"
-        ],
-        [
-         "Antidiuretic hormone (ADH)",
-         "adh"
-        ],
-        [
-         "Prolactin",
-         "prl"
-        ],
-        [
-         "Thyroid hormone synthesis",
-         "thsyn"
-        ],
-        [
-         "Thyroid axis, binding proteins & deiodinases",
-         "threg"
-        ],
-        [
-         "Thyroid hormone actions",
-         "thact"
-        ],
-        [
-         "Parathyroid hormone (PTH)",
-         "pth"
-        ],
-        [
-         "Calcium homeostasis: albumin & pH",
-         "ca"
-        ],
-        [
-         "Vitamin D & FGF23",
-         "vitd"
-        ],
-        [
-         "Calcitonin & Ca²⁺/PO₄³⁻ hormones compared",
-         "calcit"
-        ]
-       ],
-       "ref": {
-        "b": "guyton",
-        "l": "G",
-        "ch": "Ch 74–79",
-        "sort": 10
-       }
-      },
-      {
-       "id": "endo-physio-2",
-       "title": "Pancreas, Adrenal & Hormone Signaling",
-       "subs": [
-        "Physiology"
-       ],
-       "src": "Guyton & Hall Ch 71, 74, 77, 78 · Boron Ch 50, 51",
-       "href": "endo/endo-physio-2.html",
-       "thumb": "thumbs/endo-physio-2.jpg",
-       "desc": "Glucagon และการสลับ fed–fast, β cell หลั่ง insulin แบบปรับ glucose ได้, insulin receptor และ GLUTs, OGTT กับ incretin, steroidogenesis และ CAH แบบกดบล็อก enzyme, cortisol (A BIG FIB), ghrelin/leptin, signaling pathways, SHBG และ counter-regulatory hormones",
-       "tags": [
-        "physiology"
-       ],
-       "topics": [
-        [
-         "Topic map",
-         "map"
-        ],
-        [
-         "Glucagon & the fed–fasting switch",
-         "glucagon"
-        ],
-        [
-         "Insulin: synthesis & secretion",
-         "insulin"
-        ],
-        [
-         "Insulin actions & glucose transporters",
-         "insact"
-        ],
-        [
-         "Glucose–insulin dynamics: OGTT & incretins",
-         "ogtt"
-        ],
-        [
-         "Adrenal steroids & congenital adrenal hyperplasia",
-         "cah"
-        ],
-        [
-         "Cortisol",
-         "cortisol"
-        ],
-        [
-         "Appetite regulation",
-         "appetite"
-        ],
-        [
-         "Signaling pathways of endocrine hormones",
-         "signal"
-        ],
-        [
-         "Steroid hormone signaling & binding globulins",
-         "steroid"
-        ],
-        [
-         "Cortisol vs other stress & counter-regulatory hormones",
-         "stress"
-        ]
-       ],
-       "ref": {
-        "b": "guyton",
-        "l": "G",
-        "ch": "Ch 71–78",
-        "sort": 11
-       }
-      },
-      {
-       "id": "endo-patho-1",
-       "title": "Pituitary & Thyroid Pathology",
-       "subs": [
-        "Pathology"
-       ],
-       "src": "Robbins Ch 24 · First Aid Endocrine Pathology · Step 2 CK",
-       "href": "endo/endo-patho-1.html",
-       "thumb": "thumbs/endo-patho-1.jpg",
-       "desc": "pituitary adenoma และ hyperprolactinemia, SIADH, DI กับ water deprivation test, hypopituitarism (Sheehan, empty sella, apoplexy), acromegaly, hypo/hyperthyroid, การอ่าน TSH/T4, thyroiditis, Graves, thyrotoxicosis และ thyroid storm, goiter, มะเร็งไทรอยด์, work-up ก้อนไทรอยด์ · ส่วนเสริม craniopharyngioma",
-       "tags": [
-        "pathology"
-       ],
-       "topics": [
-        [
-         "Topic map",
-         "map"
-        ],
-        [
-         "Pituitary adenomas & hyperprolactinemia",
-         "pit-adenoma"
-        ],
-        [
-         "Syndrome of inappropriate ADH secretion",
-         "siadh"
-        ],
-        [
-         "Diabetes insipidus vs primary polydipsia",
-         "di"
-        ],
-        [
-         "Hypopituitarism, Sheehan syndrome & empty sella",
-         "hypopit"
-        ],
-        [
-         "Acromegaly & gigantism",
-         "acro"
-        ],
-        [
-         "Hypothyroidism vs hyperthyroidism",
-         "thy-func"
-        ],
-        [
-         "Thyroid function tests: reading the axis",
-         "thy-labs"
-        ],
-        [
-         "Thyroiditis: Hashimoto, painless, de Quervain & Riedel",
-         "thyroiditis"
-        ],
-        [
-         "Congenital hypothyroidism & other causes",
-         "cong-hypo"
-        ],
-        [
-         "Graves disease",
-         "graves"
-        ],
-        [
-         "Thyrotoxicosis: RAIU patterns, toxic nodules & thyroid storm",
-         "thyrotox"
-        ],
-        [
-         "Goiter & thyroid adenoma",
-         "goiter"
-        ],
-        [
-         "Thyroid cancers",
-         "thy-ca"
-        ],
-        [
-         "Thyroid nodule work-up",
-         "nodule-wu"
-        ],
-        [
-         "Craniopharyngioma & other sellar masses",
-         "sellar"
-        ]
-       ],
-       "ref": {
-        "b": "robbins",
-        "l": "R",
-        "ch": "Robbins Ch 24",
-        "sort": 12
-       }
-      },
-      {
-       "id": "endo-patho-2",
-       "title": "Parathyroid & Diabetes Pathology",
-       "subs": [
-        "Pathology"
-       ],
-       "src": "Robbins Ch 24 · First Aid Endocrine Pathology · Step 2 CK",
-       "href": "endo/endo-patho-2.html",
-       "thumb": "thumbs/endo-patho-2.jpg",
-       "desc": "แผนที่ PTH–Ca, hypoparathyroidism, PHP/PPHP, lab ของ hypocalcemia, 1°/2°/3° hyperparathyroidism, FHH, work-up hypercalcemia, เกณฑ์วินิจฉัย DM, กลไกขาด insulin, T1 vs T2, DKA vs HHS, ภาวะแทรกซ้อนเรื้อรัง, hypoglycemia · ส่วนเสริม diabetic nephropathy",
-       "tags": [
-        "pathology"
-       ],
-       "topics": [
-        [
-         "Topic map",
-         "map"
-        ],
-        [
-         "Diagnosing parathyroid disease",
-         "pth-map"
-        ],
-        [
-         "Hypoparathyroidism, PHP & PPHP",
-         "hypopara"
-        ],
-        [
-         "Lab values in hypocalcemic disorders",
-         "hypoca-labs"
-        ],
-        [
-         "Primary, secondary & tertiary hyperparathyroidism",
-         "hyperpara"
-        ],
-        [
-         "Familial hypocalciuric hypercalcemia",
-         "fhh"
-        ],
-        [
-         "Hypercalcemia work-up & acute care",
-         "hyperca-wu"
-        ],
-        [
-         "Diabetes mellitus: manifestations & diagnosis",
-         "dm-dx"
-        ],
-        [
-         "Insulin deficiency: the metabolic cascade",
-         "dm-meta"
-        ],
-        [
-         "Type 1 vs type 2 diabetes mellitus",
-         "t1-t2"
-        ],
-        [
-         "Hyperglycemic emergencies: DKA vs HHS",
-         "dka-hhs"
-        ],
-        [
-         "Chronic complications of diabetes",
-         "dm-comp"
-        ],
-        [
-         "Hypoglycemia in diabetes mellitus",
-         "hypogly"
-        ],
-        [
-         "Diabetic nephropathy & microangiopathy",
-         "dm-kidney"
-        ]
-       ],
-       "ref": {
-        "b": "robbins",
-        "l": "R",
-        "ch": "Robbins Ch 24",
-        "sort": 13
-       }
-      },
-      {
-       "id": "endo-patho-3",
-       "title": "Adrenal & Neuroendocrine Tumors",
-       "subs": [
-        "Pathology"
-       ],
-       "src": "Robbins Ch 24 · First Aid Endocrine Pathology · Harrison",
-       "href": "endo/endo-patho-3.html",
-       "thumb": "thumbs/endo-patho-3.jpg",
-       "desc": "Cushing syndrome และ work-up, adrenal insufficiency (Addison, 2°/3°, Waterhouse-Friderichsen), hyperaldosteronism, CAH, adrenal incidentaloma, neuroendocrine tumors, neuroblastoma, pheochromocytoma, MEN1/2A/2B, islet cell tumors, carcinoid, Zollinger-Ellison · ส่วนเสริม APS-1/APS-2",
-       "tags": [
-        "pathology"
-       ],
-       "topics": [
-        [
-         "Topic map",
-         "map"
-        ],
-        [
-         "Cushing syndrome: causes & findings",
-         "cushing"
-        ],
-        [
-         "Cushing syndrome work-up",
-         "cush-wu"
-        ],
-        [
-         "Adrenal insufficiency: primary, secondary & crisis",
-         "adrenal-insuf"
-        ],
-        [
-         "Hyperaldosteronism",
-         "aldo"
-        ],
-        [
-         "Congenital adrenal hyperplasias",
-         "cah"
-        ],
-        [
-         "Adrenal incidentaloma work-up",
-         "incidentaloma"
-        ],
-        [
-         "Neuroendocrine tumors: overview",
-         "net"
-        ],
-        [
-         "Neuroblastoma",
-         "neuroblastoma"
-        ],
-        [
-         "Pheochromocytoma",
-         "pheo"
-        ],
-        [
-         "Multiple endocrine neoplasias",
-         "men"
-        ],
-        [
-         "Pancreatic islet cell tumors",
-         "islet"
-        ],
-        [
-         "Carcinoid tumors & carcinoid syndrome",
-         "carcinoid"
-        ],
-        [
-         "Zollinger-Ellison syndrome",
-         "zes"
-        ],
-        [
-         "Autoimmune polyendocrine syndromes",
-         "aps"
-        ]
-       ],
-       "ref": {
-        "b": "robbins",
-        "l": "R",
-        "ch": "Robbins Ch 24",
-        "sort": 14
-       }
-      }
-     ],
-     "checklist": [
-      {
-       "id": "pharm-endo:endomap",
-       "sub": "Pharmacology",
-       "t": "Endocrine drug target map",
-       "link": {
-        "m": "pharm-endo",
-        "h": "endomap"
-       }
-      },
-      {
-       "id": "pharm-endo:insulin",
-       "sub": "Pharmacology",
-       "t": "Insulin preparations",
-       "link": {
-        "m": "pharm-endo",
-        "h": "insulin"
-       }
-      },
-      {
-       "id": "pharm-endo:sensitizer",
-       "sub": "Pharmacology",
-       "t": "Metformin & pioglitazone",
-       "link": {
-        "m": "pharm-endo",
-        "h": "sensitizer"
-       }
-      },
-      {
-       "id": "pharm-endo:secretagog",
-       "sub": "Pharmacology",
-       "t": "Sulfonylureas & meglitinides",
-       "link": {
-        "m": "pharm-endo",
-        "h": "secretagog"
-       }
-      },
-      {
-       "id": "pharm-endo:incretin",
-       "sub": "Pharmacology",
-       "t": "GLP-1 agonists, DPP-4 inhibitors & pramlintide",
-       "link": {
-        "m": "pharm-endo",
-        "h": "incretin"
-       }
-      },
-      {
-       "id": "pharm-endo:glucose-other",
-       "sub": "Pharmacology",
-       "t": "SGLT2 & α-glucosidase inhibitors",
-       "link": {
-        "m": "pharm-endo",
-        "h": "glucose-other"
-       }
-      },
-      {
-       "id": "pharm-endo:thionamide",
-       "sub": "Pharmacology",
-       "t": "Thionamides",
-       "link": {
-        "m": "pharm-endo",
-        "h": "thionamide"
-       }
-      },
-      {
-       "id": "pharm-endo:thyroxine",
-       "sub": "Pharmacology",
-       "t": "Levothyroxine & liothyronine",
-       "link": {
-        "m": "pharm-endo",
-        "h": "thyroxine"
-       }
-      },
-      {
-       "id": "pharm-endo:pituitary",
-       "sub": "Pharmacology",
-       "t": "Hypothalamic & pituitary drugs",
-       "link": {
-        "m": "pharm-endo",
-        "h": "pituitary"
-       }
-      },
-      {
-       "id": "pharm-endo:adrenal",
-       "sub": "Pharmacology",
-       "t": "Glucocorticoids, fludrocortisone & adrenal inhibitors",
-       "link": {
-        "m": "pharm-endo",
-        "h": "adrenal"
-       }
-      },
-      {
-       "id": "pharm-endo:calcium",
-       "sub": "Pharmacology",
-       "t": "Cinacalcet, sevelamer & cation exchange resins",
-       "link": {
-        "m": "pharm-endo",
-        "h": "calcium"
-       }
-      },
-      {
-       "id": "pharm-endo:dmrx",
-       "sub": "Pharmacology",
-       "t": "Type 2 diabetes treatment",
-       "link": {
-        "m": "pharm-endo",
-        "h": "dmrx"
-       }
-      },
-      {
-       "id": "endo-patho-1:pit-adenoma",
-       "sub": "Pathology",
-       "t": "Pituitary adenomas & hyperprolactinemia",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "pit-adenoma"
-       }
-      },
-      {
-       "id": "endo-patho-1:siadh",
-       "sub": "Pathology",
-       "t": "Syndrome of inappropriate ADH secretion",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "siadh"
-       }
-      },
-      {
-       "id": "endo-patho-1:di",
-       "sub": "Pathology",
-       "t": "Diabetes insipidus vs primary polydipsia",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "di"
-       }
-      },
-      {
-       "id": "endo-patho-1:hypopit",
-       "sub": "Pathology",
-       "t": "Hypopituitarism, Sheehan syndrome & empty sella",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "hypopit"
-       }
-      },
-      {
-       "id": "endo-patho-1:acro",
-       "sub": "Pathology",
-       "t": "Acromegaly & gigantism",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "acro"
-       }
-      },
-      {
-       "id": "endo-patho-1:thy-func",
-       "sub": "Pathology",
-       "t": "Hypothyroidism vs hyperthyroidism",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "thy-func"
-       }
-      },
-      {
-       "id": "endo-patho-1:thy-labs",
-       "sub": "Pathology",
-       "t": "Thyroid function tests: reading the axis",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "thy-labs"
-       }
-      },
-      {
-       "id": "endo-patho-1:thyroiditis",
-       "sub": "Pathology",
-       "t": "Thyroiditis: Hashimoto, painless, de Quervain & Riedel",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "thyroiditis"
-       }
-      },
-      {
-       "id": "endo-patho-1:cong-hypo",
-       "sub": "Pathology",
-       "t": "Congenital hypothyroidism & other causes",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "cong-hypo"
-       }
-      },
-      {
-       "id": "endo-patho-1:graves",
-       "sub": "Pathology",
-       "t": "Graves disease",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "graves"
-       }
-      },
-      {
-       "id": "endo-patho-1:thyrotox",
-       "sub": "Pathology",
-       "t": "Thyrotoxicosis: RAIU patterns, toxic nodules & thyroid storm",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "thyrotox"
-       }
-      },
-      {
-       "id": "endo-patho-1:goiter",
-       "sub": "Pathology",
-       "t": "Goiter & thyroid adenoma",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "goiter"
-       }
-      },
-      {
-       "id": "endo-patho-1:thy-ca",
-       "sub": "Pathology",
-       "t": "Thyroid cancers",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "thy-ca"
-       }
-      },
-      {
-       "id": "endo-patho-1:nodule-wu",
-       "sub": "Pathology",
-       "t": "Thyroid nodule work-up",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "nodule-wu"
-       }
-      },
-      {
-       "id": "endo-patho-1:sellar",
-       "sub": "Pathology",
-       "t": "Craniopharyngioma & other sellar masses",
-       "link": {
-        "m": "endo-patho-1",
-        "h": "sellar"
-       }
-      },
-      {
-       "id": "endo-patho-2:pth-map",
-       "sub": "Pathology",
-       "t": "Diagnosing parathyroid disease",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "pth-map"
-       }
-      },
-      {
-       "id": "endo-patho-2:hypopara",
-       "sub": "Pathology",
-       "t": "Hypoparathyroidism, PHP & PPHP",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "hypopara"
-       }
-      },
-      {
-       "id": "endo-patho-2:hypoca-labs",
-       "sub": "Pathology",
-       "t": "Lab values in hypocalcemic disorders",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "hypoca-labs"
-       }
-      },
-      {
-       "id": "endo-patho-2:hyperpara",
-       "sub": "Pathology",
-       "t": "Primary, secondary & tertiary hyperparathyroidism",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "hyperpara"
-       }
-      },
-      {
-       "id": "endo-patho-2:fhh",
-       "sub": "Pathology",
-       "t": "Familial hypocalciuric hypercalcemia",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "fhh"
-       }
-      },
-      {
-       "id": "endo-patho-2:hyperca-wu",
-       "sub": "Pathology",
-       "t": "Hypercalcemia work-up & acute care",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "hyperca-wu"
-       }
-      },
-      {
-       "id": "endo-patho-2:dm-dx",
-       "sub": "Pathology",
-       "t": "Diabetes mellitus: manifestations & diagnosis",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "dm-dx"
-       }
-      },
-      {
-       "id": "endo-patho-2:dm-meta",
-       "sub": "Pathology",
-       "t": "Insulin deficiency: the metabolic cascade",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "dm-meta"
-       }
-      },
-      {
-       "id": "endo-patho-2:t1-t2",
-       "sub": "Pathology",
-       "t": "Type 1 vs type 2 diabetes mellitus",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "t1-t2"
-       }
-      },
-      {
-       "id": "endo-patho-2:dka-hhs",
-       "sub": "Pathology",
-       "t": "Hyperglycemic emergencies: DKA vs HHS",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "dka-hhs"
-       }
-      },
-      {
-       "id": "endo-patho-2:dm-comp",
-       "sub": "Pathology",
-       "t": "Chronic complications of diabetes",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "dm-comp"
-       }
-      },
-      {
-       "id": "endo-patho-2:hypogly",
-       "sub": "Pathology",
-       "t": "Hypoglycemia in diabetes mellitus",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "hypogly"
-       }
-      },
-      {
-       "id": "endo-patho-2:dm-kidney",
-       "sub": "Pathology",
-       "t": "Diabetic nephropathy & microangiopathy",
-       "link": {
-        "m": "endo-patho-2",
-        "h": "dm-kidney"
-       }
-      },
-      {
-       "id": "endo-patho-3:cushing",
-       "sub": "Pathology",
-       "t": "Cushing syndrome: causes & findings",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "cushing"
-       }
-      },
-      {
-       "id": "endo-patho-3:cush-wu",
-       "sub": "Pathology",
-       "t": "Cushing syndrome work-up",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "cush-wu"
-       }
-      },
-      {
-       "id": "endo-patho-3:adrenal-insuf",
-       "sub": "Pathology",
-       "t": "Adrenal insufficiency: primary, secondary & crisis",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "adrenal-insuf"
-       }
-      },
-      {
-       "id": "endo-patho-3:aldo",
-       "sub": "Pathology",
-       "t": "Hyperaldosteronism",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "aldo"
-       }
-      },
-      {
-       "id": "endo-patho-3:cah",
-       "sub": "Pathology",
-       "t": "Congenital adrenal hyperplasias",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "cah"
-       }
-      },
-      {
-       "id": "endo-patho-3:incidentaloma",
-       "sub": "Pathology",
-       "t": "Adrenal incidentaloma work-up",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "incidentaloma"
-       }
-      },
-      {
-       "id": "endo-patho-3:net",
-       "sub": "Pathology",
-       "t": "Neuroendocrine tumors: overview",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "net"
-       }
-      },
-      {
-       "id": "endo-patho-3:neuroblastoma",
-       "sub": "Pathology",
-       "t": "Neuroblastoma",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "neuroblastoma"
-       }
-      },
-      {
-       "id": "endo-patho-3:pheo",
-       "sub": "Pathology",
-       "t": "Pheochromocytoma",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "pheo"
-       }
-      },
-      {
-       "id": "endo-patho-3:men",
-       "sub": "Pathology",
-       "t": "Multiple endocrine neoplasias",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "men"
-       }
-      },
-      {
-       "id": "endo-patho-3:islet",
-       "sub": "Pathology",
-       "t": "Pancreatic islet cell tumors",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "islet"
-       }
-      },
-      {
-       "id": "endo-patho-3:carcinoid",
-       "sub": "Pathology",
-       "t": "Carcinoid tumors & carcinoid syndrome",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "carcinoid"
-       }
-      },
-      {
-       "id": "endo-patho-3:zes",
-       "sub": "Pathology",
-       "t": "Zollinger-Ellison syndrome",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "zes"
-       }
-      },
-      {
-       "id": "endo-patho-3:aps",
-       "sub": "Pathology",
-       "t": "Autoimmune polyendocrine syndromes",
-       "link": {
-        "m": "endo-patho-3",
-        "h": "aps"
-       }
-      },
-      {
-       "id": "endo-physio-1:hp",
-       "sub": "Physiology",
-       "t": "Hypothalamic–pituitary hormones",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "hp"
-       }
-      },
-      {
-       "id": "endo-physio-1:gh",
-       "sub": "Physiology",
-       "t": "Growth hormone & IGF-1",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "gh"
-       }
-      },
-      {
-       "id": "endo-physio-1:adh",
-       "sub": "Physiology",
-       "t": "Antidiuretic hormone (ADH)",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "adh"
-       }
-      },
-      {
-       "id": "endo-physio-1:prl",
-       "sub": "Physiology",
-       "t": "Prolactin",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "prl"
-       }
-      },
-      {
-       "id": "endo-physio-1:thsyn",
-       "sub": "Physiology",
-       "t": "Thyroid hormone synthesis",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "thsyn"
-       }
-      },
-      {
-       "id": "endo-physio-1:threg",
-       "sub": "Physiology",
-       "t": "Thyroid axis, binding proteins & deiodinases",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "threg"
-       }
-      },
-      {
-       "id": "endo-physio-1:thact",
-       "sub": "Physiology",
-       "t": "Thyroid hormone actions",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "thact"
-       }
-      },
-      {
-       "id": "endo-physio-1:pth",
-       "sub": "Physiology",
-       "t": "Parathyroid hormone (PTH)",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "pth"
-       }
-      },
-      {
-       "id": "endo-physio-1:ca",
-       "sub": "Physiology",
-       "t": "Calcium homeostasis: albumin & pH",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "ca"
-       }
-      },
-      {
-       "id": "endo-physio-1:vitd",
-       "sub": "Physiology",
-       "t": "Vitamin D & FGF23",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "vitd"
-       }
-      },
-      {
-       "id": "endo-physio-1:calcit",
-       "sub": "Physiology",
-       "t": "Calcitonin & Ca²⁺/PO₄³⁻ hormones compared",
-       "link": {
-        "m": "endo-physio-1",
-        "h": "calcit"
-       }
-      },
-      {
-       "id": "endo-physio-2:glucagon",
-       "sub": "Physiology",
-       "t": "Glucagon & the fed–fasting switch",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "glucagon"
-       }
-      },
-      {
-       "id": "endo-physio-2:insulin",
-       "sub": "Physiology",
-       "t": "Insulin: synthesis & secretion",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "insulin"
-       }
-      },
-      {
-       "id": "endo-physio-2:insact",
-       "sub": "Physiology",
-       "t": "Insulin actions & glucose transporters",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "insact"
-       }
-      },
-      {
-       "id": "endo-physio-2:ogtt",
-       "sub": "Physiology",
-       "t": "Glucose–insulin dynamics: OGTT & incretins",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "ogtt"
-       }
-      },
-      {
-       "id": "endo-physio-2:cah",
-       "sub": "Physiology",
-       "t": "Adrenal steroids & congenital adrenal hyperplasia",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "cah"
-       }
-      },
-      {
-       "id": "endo-physio-2:cortisol",
-       "sub": "Physiology",
-       "t": "Cortisol",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "cortisol"
-       }
-      },
-      {
-       "id": "endo-physio-2:appetite",
-       "sub": "Physiology",
-       "t": "Appetite regulation",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "appetite"
-       }
-      },
-      {
-       "id": "endo-physio-2:signal",
-       "sub": "Physiology",
-       "t": "Signaling pathways of endocrine hormones",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "signal"
-       }
-      },
-      {
-       "id": "endo-physio-2:steroid",
-       "sub": "Physiology",
-       "t": "Steroid hormone signaling & binding globulins",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "steroid"
-       }
-      },
-      {
-       "id": "endo-physio-2:stress",
-       "sub": "Physiology",
-       "t": "Cortisol vs other stress & counter-regulatory hormones",
-       "link": {
-        "m": "endo-physio-2",
-        "h": "stress"
-       }
-      }
-     ],
-     "resources": []
-    },
-    {
      "id": "gi",
-     "name": "Gastrointestinal",
+     "name": "Gastrointestinal system",
      "th": "ระบบทางเดินอาหาร",
      "color": "#D97706",
      "glyph": "gut",
@@ -9071,1045 +9261,8 @@
      "resources": []
     },
     {
-     "id": "heme",
-     "name": "Hematology & Oncology",
-     "th": "โลหิตวิทยาและมะเร็ง",
-     "color": "#DC2626",
-     "glyph": "cell",
-     "subs": [
-      "Embryology",
-      "Anatomy",
-      "Histology",
-      "Physiology",
-      "Pathology",
-      "Pharmacology"
-     ],
-     "modules": [
-      {
-       "id": "pharm-heme",
-       "title": "Hematology & Oncology Pharmacology",
-       "subs": [
-        "Pharmacology"
-       ],
-       "src": "Katzung 16e Ch 33, 34, 54 · Pharmacotherapy 5e Ch 10, 66–68, 88",
-       "href": "heme/pharm-heme.html",
-       "thumb": "thumbs/pharm-heme.jpg",
-       "desc": "แผนที่กลุ่มยาเลือดและมะเร็ง: heparin, warfarin, DOAC, reversal, antiplatelet, thrombolytic, ยาแก้ภาวะซีด/เม็ดเลือดต่ำ, chemotherapy ทุกกลุ่มตาม cell cycle, targeted therapy และพิษของยาเคมีบำบัด",
-       "tags": [
-        "pharmacology"
-       ],
-       "topics": [
-        [
-         "Drug class map",
-         "map"
-        ],
-        [
-         "Coagulation & platelet drug map",
-         "coagmap"
-        ],
-        [
-         "Heparin & HIT",
-         "heparin"
-        ],
-        [
-         "Warfarin",
-         "warfarin"
-        ],
-        [
-         "Heparin vs warfarin",
-         "hepvswar"
-        ],
-        [
-         "Direct coagulation factor inhibitors",
-         "doac"
-        ],
-        [
-         "Antiplatelets",
-         "antiplt"
-        ],
-        [
-         "Thrombolytics",
-         "lytic"
-        ],
-        [
-         "Cancer therapy: cell cycle & targets",
-         "cycle"
-        ],
-        [
-         "Antitumor antibiotics",
-         "antibiotic"
-        ],
-        [
-         "Antimetabolites",
-         "antimet"
-        ],
-        [
-         "Alkylating agents & platinum",
-         "alkyl"
-        ],
-        [
-         "Microtubule & topoisomerase inhibitors",
-         "mitosis"
-        ],
-        [
-         "Hormonal therapy: tamoxifen & others",
-         "tamox"
-        ],
-        [
-         "Anticancer monoclonal antibodies",
-         "mabs"
-        ],
-        [
-         "Small molecule inhibitors",
-         "smi"
-        ],
-        [
-         "Chemotoxicity amelioration",
-         "ameliorate"
-        ],
-        [
-         "Key chemotoxicities",
-         "keytox"
-        ],
-        [
-         "Agents for anemias & cytopenias",
-         "hematinic"
-        ]
-       ],
-       "ref": {
-        "b": "katzung",
-        "l": "K",
-        "ch": "Ch 34",
-        "sort": 34
-       }
-      }
-     ],
-     "checklist": [
-      {
-       "id": "pharm-heme:coagmap",
-       "sub": "Pharmacology",
-       "t": "Coagulation & platelet drug map",
-       "link": {
-        "m": "pharm-heme",
-        "h": "coagmap"
-       }
-      },
-      {
-       "id": "pharm-heme:heparin",
-       "sub": "Pharmacology",
-       "t": "Heparin & HIT",
-       "link": {
-        "m": "pharm-heme",
-        "h": "heparin"
-       }
-      },
-      {
-       "id": "pharm-heme:warfarin",
-       "sub": "Pharmacology",
-       "t": "Warfarin",
-       "link": {
-        "m": "pharm-heme",
-        "h": "warfarin"
-       }
-      },
-      {
-       "id": "pharm-heme:hepvswar",
-       "sub": "Pharmacology",
-       "t": "Heparin vs warfarin",
-       "link": {
-        "m": "pharm-heme",
-        "h": "hepvswar"
-       }
-      },
-      {
-       "id": "pharm-heme:doac",
-       "sub": "Pharmacology",
-       "t": "Direct coagulation factor inhibitors",
-       "link": {
-        "m": "pharm-heme",
-        "h": "doac"
-       }
-      },
-      {
-       "id": "pharm-heme:antiplt",
-       "sub": "Pharmacology",
-       "t": "Antiplatelets",
-       "link": {
-        "m": "pharm-heme",
-        "h": "antiplt"
-       }
-      },
-      {
-       "id": "pharm-heme:lytic",
-       "sub": "Pharmacology",
-       "t": "Thrombolytics",
-       "link": {
-        "m": "pharm-heme",
-        "h": "lytic"
-       }
-      },
-      {
-       "id": "pharm-heme:cycle",
-       "sub": "Pharmacology",
-       "t": "Cancer therapy: cell cycle & targets",
-       "link": {
-        "m": "pharm-heme",
-        "h": "cycle"
-       }
-      },
-      {
-       "id": "pharm-heme:antibiotic",
-       "sub": "Pharmacology",
-       "t": "Antitumor antibiotics",
-       "link": {
-        "m": "pharm-heme",
-        "h": "antibiotic"
-       }
-      },
-      {
-       "id": "pharm-heme:antimet",
-       "sub": "Pharmacology",
-       "t": "Antimetabolites",
-       "link": {
-        "m": "pharm-heme",
-        "h": "antimet"
-       }
-      },
-      {
-       "id": "pharm-heme:alkyl",
-       "sub": "Pharmacology",
-       "t": "Alkylating agents & platinum",
-       "link": {
-        "m": "pharm-heme",
-        "h": "alkyl"
-       }
-      },
-      {
-       "id": "pharm-heme:mitosis",
-       "sub": "Pharmacology",
-       "t": "Microtubule & topoisomerase inhibitors",
-       "link": {
-        "m": "pharm-heme",
-        "h": "mitosis"
-       }
-      },
-      {
-       "id": "pharm-heme:tamox",
-       "sub": "Pharmacology",
-       "t": "Hormonal therapy: tamoxifen & others",
-       "link": {
-        "m": "pharm-heme",
-        "h": "tamox"
-       }
-      },
-      {
-       "id": "pharm-heme:mabs",
-       "sub": "Pharmacology",
-       "t": "Anticancer monoclonal antibodies",
-       "link": {
-        "m": "pharm-heme",
-        "h": "mabs"
-       }
-      },
-      {
-       "id": "pharm-heme:smi",
-       "sub": "Pharmacology",
-       "t": "Small molecule inhibitors",
-       "link": {
-        "m": "pharm-heme",
-        "h": "smi"
-       }
-      },
-      {
-       "id": "pharm-heme:ameliorate",
-       "sub": "Pharmacology",
-       "t": "Chemotoxicity amelioration",
-       "link": {
-        "m": "pharm-heme",
-        "h": "ameliorate"
-       }
-      },
-      {
-       "id": "pharm-heme:keytox",
-       "sub": "Pharmacology",
-       "t": "Key chemotoxicities",
-       "link": {
-        "m": "pharm-heme",
-        "h": "keytox"
-       }
-      },
-      {
-       "id": "pharm-heme:hematinic",
-       "sub": "Pharmacology",
-       "t": "Agents for anemias & cytopenias",
-       "link": {
-        "m": "pharm-heme",
-        "h": "hematinic"
-       }
-      }
-     ],
-     "resources": []
-    },
-    {
-     "id": "msk",
-     "name": "Musculoskeletal, Skin & CT",
-     "th": "กล้ามเนื้อ กระดูก ผิวหนัง",
-     "color": "#78716C",
-     "glyph": "bone",
-     "subs": [
-      "Anatomy & Physiology",
-      "Pathology",
-      "Dermatology",
-      "Pharmacology"
-     ],
-     "modules": [
-      {
-       "id": "pharm-msk",
-       "title": "MSK & Skin Pharmacology",
-       "subs": [
-        "Pharmacology"
-       ],
-       "src": "Katzung 16e Ch 36, 42, 61 · Pharmacotherapy 5e Ch 56–59, 64–65",
-       "href": "msk/pharm-msk.html",
-       "thumb": "thumbs/pharm-msk.jpg",
-       "desc": "แผนที่กลุ่มยา MSK และผิวหนัง: NSAIDs, acetaminophen, DMARDs, bisphosphonate และยาสร้างกระดูก, ยา gout, biologics, ยาผิวหนัง (steroid, acne, psoriasis, imiquimod) และการรักษา RA, OA, osteoporosis",
-       "tags": [
-        "pharmacology"
-       ],
-       "topics": [
-        [
-         "Drug class map",
-         "map"
-        ],
-        [
-         "Arachidonic acid pathway & drug targets",
-         "aa"
-        ],
-        [
-         "Acetaminophen",
-         "apap"
-        ],
-        [
-         "Aspirin",
-         "aspirin"
-        ],
-        [
-         "Celecoxib (COX-2 selective)",
-         "coxib"
-        ],
-        [
-         "NSAIDs",
-         "nsaids"
-        ],
-        [
-         "Conventional DMARDs",
-         "dmards"
-        ],
-        [
-         "Bisphosphonates",
-         "bisph"
-        ],
-        [
-         "Teriparatide, denosumab & romosozumab",
-         "anabolic"
-        ],
-        [
-         "Chronic gout: urate-lowering therapy",
-         "goutchronic"
-        ],
-        [
-         "Acute gout flare",
-         "goutacute"
-        ],
-        [
-         "TNF-α inhibitors",
-         "tnf"
-        ],
-        [
-         "Psoriasis biologics",
-         "psobio"
-        ],
-        [
-         "Imiquimod & actinic keratosis drugs",
-         "imiq"
-        ],
-        [
-         "Other RA biologics & JAK inhibitors",
-         "ra-bio"
-        ],
-        [
-         "Skin drug target map",
-         "skinmap"
-        ],
-        [
-         "Topical corticosteroids",
-         "tcs"
-        ],
-        [
-         "Acne drugs",
-         "acne"
-        ],
-        [
-         "Psoriasis: topical & systemic",
-         "psotop"
-        ],
-        [
-         "Rheumatoid arthritis treatment",
-         "ra"
-        ],
-        [
-         "Osteoarthritis & osteoporosis treatment",
-         "oa-op"
-        ]
-       ],
-       "ref": {
-        "b": "katzung",
-        "l": "K",
-        "ch": "Ch 36",
-        "sort": 36
-       }
-      }
-     ],
-     "checklist": [
-      {
-       "id": "pharm-msk:aa",
-       "sub": "Pharmacology",
-       "t": "Arachidonic acid pathway & drug targets",
-       "link": {
-        "m": "pharm-msk",
-        "h": "aa"
-       }
-      },
-      {
-       "id": "pharm-msk:apap",
-       "sub": "Pharmacology",
-       "t": "Acetaminophen",
-       "link": {
-        "m": "pharm-msk",
-        "h": "apap"
-       }
-      },
-      {
-       "id": "pharm-msk:aspirin",
-       "sub": "Pharmacology",
-       "t": "Aspirin",
-       "link": {
-        "m": "pharm-msk",
-        "h": "aspirin"
-       }
-      },
-      {
-       "id": "pharm-msk:coxib",
-       "sub": "Pharmacology",
-       "t": "Celecoxib (COX-2 selective)",
-       "link": {
-        "m": "pharm-msk",
-        "h": "coxib"
-       }
-      },
-      {
-       "id": "pharm-msk:nsaids",
-       "sub": "Pharmacology",
-       "t": "NSAIDs",
-       "link": {
-        "m": "pharm-msk",
-        "h": "nsaids"
-       }
-      },
-      {
-       "id": "pharm-msk:dmards",
-       "sub": "Pharmacology",
-       "t": "Conventional DMARDs",
-       "link": {
-        "m": "pharm-msk",
-        "h": "dmards"
-       }
-      },
-      {
-       "id": "pharm-msk:bisph",
-       "sub": "Pharmacology",
-       "t": "Bisphosphonates",
-       "link": {
-        "m": "pharm-msk",
-        "h": "bisph"
-       }
-      },
-      {
-       "id": "pharm-msk:anabolic",
-       "sub": "Pharmacology",
-       "t": "Teriparatide, denosumab & romosozumab",
-       "link": {
-        "m": "pharm-msk",
-        "h": "anabolic"
-       }
-      },
-      {
-       "id": "pharm-msk:goutchronic",
-       "sub": "Pharmacology",
-       "t": "Chronic gout: urate-lowering therapy",
-       "link": {
-        "m": "pharm-msk",
-        "h": "goutchronic"
-       }
-      },
-      {
-       "id": "pharm-msk:goutacute",
-       "sub": "Pharmacology",
-       "t": "Acute gout flare",
-       "link": {
-        "m": "pharm-msk",
-        "h": "goutacute"
-       }
-      },
-      {
-       "id": "pharm-msk:tnf",
-       "sub": "Pharmacology",
-       "t": "TNF-α inhibitors",
-       "link": {
-        "m": "pharm-msk",
-        "h": "tnf"
-       }
-      },
-      {
-       "id": "pharm-msk:psobio",
-       "sub": "Pharmacology",
-       "t": "Psoriasis biologics",
-       "link": {
-        "m": "pharm-msk",
-        "h": "psobio"
-       }
-      },
-      {
-       "id": "pharm-msk:imiq",
-       "sub": "Pharmacology",
-       "t": "Imiquimod & actinic keratosis drugs",
-       "link": {
-        "m": "pharm-msk",
-        "h": "imiq"
-       }
-      },
-      {
-       "id": "pharm-msk:ra-bio",
-       "sub": "Pharmacology",
-       "t": "Other RA biologics & JAK inhibitors",
-       "link": {
-        "m": "pharm-msk",
-        "h": "ra-bio"
-       }
-      },
-      {
-       "id": "pharm-msk:skinmap",
-       "sub": "Pharmacology",
-       "t": "Skin drug target map",
-       "link": {
-        "m": "pharm-msk",
-        "h": "skinmap"
-       }
-      },
-      {
-       "id": "pharm-msk:tcs",
-       "sub": "Pharmacology",
-       "t": "Topical corticosteroids",
-       "link": {
-        "m": "pharm-msk",
-        "h": "tcs"
-       }
-      },
-      {
-       "id": "pharm-msk:acne",
-       "sub": "Pharmacology",
-       "t": "Acne drugs",
-       "link": {
-        "m": "pharm-msk",
-        "h": "acne"
-       }
-      },
-      {
-       "id": "pharm-msk:psotop",
-       "sub": "Pharmacology",
-       "t": "Psoriasis: topical & systemic",
-       "link": {
-        "m": "pharm-msk",
-        "h": "psotop"
-       }
-      },
-      {
-       "id": "pharm-msk:ra",
-       "sub": "Pharmacology",
-       "t": "Rheumatoid arthritis treatment",
-       "link": {
-        "m": "pharm-msk",
-        "h": "ra"
-       }
-      },
-      {
-       "id": "pharm-msk:oa-op",
-       "sub": "Pharmacology",
-       "t": "Osteoarthritis & osteoporosis treatment",
-       "link": {
-        "m": "pharm-msk",
-        "h": "oa-op"
-       }
-      }
-     ],
-     "resources": []
-    },
-    {
-     "id": "neuro",
-     "name": "Neurology & Special Senses",
-     "th": "ระบบประสาทและอวัยวะรับสัมผัส",
-     "color": "#0D9488",
-     "glyph": "neuron",
-     "subs": [
-      "Embryology",
-      "Anatomy & Physiology",
-      "Pathology",
-      "Otology",
-      "Ophthalmology",
-      "Pharmacology"
-     ],
-     "modules": [
-      {
-       "id": "pharm-neuro",
-       "title": "Neurology Pharmacology",
-       "subs": [
-        "Pharmacology"
-       ],
-       "src": "Katzung 16e Ch 21–28, 31 · Pharmacotherapy 5e Ch 29–35, 61",
-       "href": "neuro/pharm-neuro.html",
-       "thumb": "thumbs/pharm-neuro.jpg",
-       "desc": "แผนที่กลุ่มยาระบบประสาท: anticonvulsants, ยานอนหลับ, triptans, Parkinson, Alzheimer/ALS/HD, local & general anesthetics, NM blockers, muscle relaxants, opioids และ glaucoma",
-       "tags": [
-        "pharmacology"
-       ],
-       "topics": [
-        [
-         "Drug class map",
-         "map"
-        ],
-        [
-         "Neuron & synapse drug map",
-         "neuromap"
-        ],
-        [
-         "Narrow-spectrum: phenytoin, carbamazepine, gabapentinoids",
-         "aed-focal"
-        ],
-        [
-         "Ethosuximide (absence)",
-         "aed-absence"
-        ],
-        [
-         "Broad-spectrum: valproate, lamotrigine, levetiracetam, topiramate",
-         "aed-broad"
-        ],
-        [
-         "Barbiturates & benzodiazepines",
-         "barb-bzd"
-        ],
-        [
-         "Insomnia therapy",
-         "insomnia"
-        ],
-        [
-         "Triptans & migraine drugs",
-         "triptans"
-        ],
-        [
-         "Parkinson disease therapy",
-         "pd"
-        ],
-        [
-         "Alzheimer, ALS & Huntington drugs",
-         "neurodeg"
-        ],
-        [
-         "Local anesthetics",
-         "localanes"
-        ],
-        [
-         "General anesthetics",
-         "genanes"
-        ],
-        [
-         "Neuromuscular blocking drugs",
-         "nmb"
-        ],
-        [
-         "Skeletal muscle relaxants",
-         "relax"
-        ],
-        [
-         "Opioid analgesics",
-         "opioids"
-        ],
-        [
-         "Tramadol, mixed agonists & capsaicin",
-         "mixed"
-        ],
-        [
-         "Glaucoma therapy",
-         "glaucoma"
-        ],
-        [
-         "Status epilepticus",
-         "status"
-        ]
-       ],
-       "ref": {
-        "b": "katzung",
-        "l": "K",
-        "ch": "Ch 24",
-        "sort": 24
-       }
-      }
-     ],
-     "checklist": [
-      {
-       "id": "pharm-neuro:neuromap",
-       "sub": "Pharmacology",
-       "t": "Neuron & synapse drug map",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "neuromap"
-       }
-      },
-      {
-       "id": "pharm-neuro:aed-focal",
-       "sub": "Pharmacology",
-       "t": "Narrow-spectrum: phenytoin, carbamazepine, gabapentinoids",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "aed-focal"
-       }
-      },
-      {
-       "id": "pharm-neuro:aed-absence",
-       "sub": "Pharmacology",
-       "t": "Ethosuximide (absence)",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "aed-absence"
-       }
-      },
-      {
-       "id": "pharm-neuro:aed-broad",
-       "sub": "Pharmacology",
-       "t": "Broad-spectrum: valproate, lamotrigine, levetiracetam, topiramate",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "aed-broad"
-       }
-      },
-      {
-       "id": "pharm-neuro:barb-bzd",
-       "sub": "Pharmacology",
-       "t": "Barbiturates & benzodiazepines",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "barb-bzd"
-       }
-      },
-      {
-       "id": "pharm-neuro:insomnia",
-       "sub": "Pharmacology",
-       "t": "Insomnia therapy",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "insomnia"
-       }
-      },
-      {
-       "id": "pharm-neuro:triptans",
-       "sub": "Pharmacology",
-       "t": "Triptans & migraine drugs",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "triptans"
-       }
-      },
-      {
-       "id": "pharm-neuro:pd",
-       "sub": "Pharmacology",
-       "t": "Parkinson disease therapy",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "pd"
-       }
-      },
-      {
-       "id": "pharm-neuro:neurodeg",
-       "sub": "Pharmacology",
-       "t": "Alzheimer, ALS & Huntington drugs",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "neurodeg"
-       }
-      },
-      {
-       "id": "pharm-neuro:localanes",
-       "sub": "Pharmacology",
-       "t": "Local anesthetics",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "localanes"
-       }
-      },
-      {
-       "id": "pharm-neuro:genanes",
-       "sub": "Pharmacology",
-       "t": "General anesthetics",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "genanes"
-       }
-      },
-      {
-       "id": "pharm-neuro:nmb",
-       "sub": "Pharmacology",
-       "t": "Neuromuscular blocking drugs",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "nmb"
-       }
-      },
-      {
-       "id": "pharm-neuro:relax",
-       "sub": "Pharmacology",
-       "t": "Skeletal muscle relaxants",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "relax"
-       }
-      },
-      {
-       "id": "pharm-neuro:opioids",
-       "sub": "Pharmacology",
-       "t": "Opioid analgesics",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "opioids"
-       }
-      },
-      {
-       "id": "pharm-neuro:mixed",
-       "sub": "Pharmacology",
-       "t": "Tramadol, mixed agonists & capsaicin",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "mixed"
-       }
-      },
-      {
-       "id": "pharm-neuro:glaucoma",
-       "sub": "Pharmacology",
-       "t": "Glaucoma therapy",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "glaucoma"
-       }
-      },
-      {
-       "id": "pharm-neuro:status",
-       "sub": "Pharmacology",
-       "t": "Status epilepticus",
-       "link": {
-        "m": "pharm-neuro",
-        "h": "status"
-       }
-      }
-     ],
-     "resources": []
-    },
-    {
-     "id": "psych",
-     "name": "Psychiatry",
-     "th": "จิตเวชศาสตร์",
-     "color": "#4F46E5",
-     "glyph": "mind",
-     "subs": [
-      "Psychology",
-      "Pathology",
-      "Pharmacology"
-     ],
-     "modules": [
-      {
-       "id": "pharm-psych",
-       "title": "Psychiatry Pharmacology",
-       "subs": [
-        "Pharmacology"
-       ],
-       "src": "Katzung 16e Ch 29, 30, 32 · Pharmacotherapy 5e Ch 36–42",
-       "href": "psych/pharm-psych.html",
-       "thumb": "thumbs/pharm-psych.jpg",
-       "desc": "แผนที่กลุ่มยาจิตเวช: stimulants, antipsychotics, lithium, buspirone, SSRI/SNRI, TCA, MAOI, atypical antidepressants, ยาเลิกบุหรี่/opioid/alcohol และการเลือกยาตามโรค",
-       "tags": [
-        "pharmacology"
-       ],
-       "topics": [
-        [
-         "Drug class map",
-         "map"
-        ],
-        [
-         "Psychiatric drug target map",
-         "psymap"
-        ],
-        [
-         "CNS stimulants",
-         "stim"
-        ],
-        [
-         "Antipsychotics",
-         "antipsych"
-        ],
-        [
-         "Lithium",
-         "lithium"
-        ],
-        [
-         "Buspirone & anxiolytics",
-         "buspirone"
-        ],
-        [
-         "SSRIs & SNRIs",
-         "ssri"
-        ],
-        [
-         "Tricyclic antidepressants",
-         "tca"
-        ],
-        [
-         "MAO inhibitors",
-         "maoi"
-        ],
-        [
-         "Atypical antidepressants",
-         "atypicalad"
-        ],
-        [
-         "Smoking, opioid & alcohol use disorder",
-         "sud"
-        ],
-        [
-         "Choosing psychiatric drugs",
-         "psyrx"
-        ]
-       ],
-       "ref": {
-        "b": "katzung",
-        "l": "K",
-        "ch": "Ch 30",
-        "sort": 30
-       }
-      }
-     ],
-     "checklist": [
-      {
-       "id": "pharm-psych:psymap",
-       "sub": "Pharmacology",
-       "t": "Psychiatric drug target map",
-       "link": {
-        "m": "pharm-psych",
-        "h": "psymap"
-       }
-      },
-      {
-       "id": "pharm-psych:stim",
-       "sub": "Pharmacology",
-       "t": "CNS stimulants",
-       "link": {
-        "m": "pharm-psych",
-        "h": "stim"
-       }
-      },
-      {
-       "id": "pharm-psych:antipsych",
-       "sub": "Pharmacology",
-       "t": "Antipsychotics",
-       "link": {
-        "m": "pharm-psych",
-        "h": "antipsych"
-       }
-      },
-      {
-       "id": "pharm-psych:lithium",
-       "sub": "Pharmacology",
-       "t": "Lithium",
-       "link": {
-        "m": "pharm-psych",
-        "h": "lithium"
-       }
-      },
-      {
-       "id": "pharm-psych:buspirone",
-       "sub": "Pharmacology",
-       "t": "Buspirone & anxiolytics",
-       "link": {
-        "m": "pharm-psych",
-        "h": "buspirone"
-       }
-      },
-      {
-       "id": "pharm-psych:ssri",
-       "sub": "Pharmacology",
-       "t": "SSRIs & SNRIs",
-       "link": {
-        "m": "pharm-psych",
-        "h": "ssri"
-       }
-      },
-      {
-       "id": "pharm-psych:tca",
-       "sub": "Pharmacology",
-       "t": "Tricyclic antidepressants",
-       "link": {
-        "m": "pharm-psych",
-        "h": "tca"
-       }
-      },
-      {
-       "id": "pharm-psych:maoi",
-       "sub": "Pharmacology",
-       "t": "MAO inhibitors",
-       "link": {
-        "m": "pharm-psych",
-        "h": "maoi"
-       }
-      },
-      {
-       "id": "pharm-psych:atypicalad",
-       "sub": "Pharmacology",
-       "t": "Atypical antidepressants",
-       "link": {
-        "m": "pharm-psych",
-        "h": "atypicalad"
-       }
-      },
-      {
-       "id": "pharm-psych:sud",
-       "sub": "Pharmacology",
-       "t": "Smoking, opioid & alcohol use disorder",
-       "link": {
-        "m": "pharm-psych",
-        "h": "sud"
-       }
-      },
-      {
-       "id": "pharm-psych:psyrx",
-       "sub": "Pharmacology",
-       "t": "Choosing psychiatric drugs",
-       "link": {
-        "m": "pharm-psych",
-        "h": "psyrx"
-       }
-      }
-     ],
-     "resources": []
-    },
-    {
      "id": "renal",
-     "name": "Renal",
+     "name": "Kidney and urinary system",
      "th": "ระบบไตและทางเดินปัสสาวะ",
      "color": "#BE185D",
      "glyph": "kidney",
@@ -13491,8 +12644,8 @@
     },
     {
      "id": "repro",
-     "name": "Reproductive",
-     "th": "ระบบสืบพันธุ์",
+     "name": "Reproductive system and perinatal period",
+     "th": "ระบบสืบพันธุ์และระยะปริกำเนิด",
      "color": "#DB2777",
      "glyph": "repro",
      "subs": [
@@ -13666,11 +12819,11 @@
      "resources": []
     },
     {
-     "id": "resp",
-     "name": "Respiratory",
-     "th": "ระบบหายใจ",
-     "color": "#0284C7",
-     "glyph": "lung",
+     "id": "endo",
+     "name": "Endocrine system, nutrition and metabolic disorders",
+     "th": "ระบบต่อมไร้ท่อ โภชนาการและเมแทบอลิซึม",
+     "color": "#7C3AED",
+     "glyph": "gland",
      "subs": [
       "Embryology",
       "Anatomy",
@@ -13681,15 +12834,15 @@
      ],
      "modules": [
       {
-       "id": "pharm-resp",
-       "title": "Respiratory Pharmacology",
+       "id": "pharm-endo",
+       "title": "Endocrine Pharmacology",
        "subs": [
         "Pharmacology"
        ],
-       "src": "Katzung 16e Ch 20 · Pharmacotherapy 5e Ch 14–16, 63",
-       "href": "resp/pharm-resp.html",
-       "thumb": "thumbs/pharm-resp.jpg",
-       "desc": "แผนที่กลุ่มยาระบบหายใจ: bronchodilator, ICS, leukotriene, biologics, antihistamine, ยาแก้ไอ/เสมหะ, CFTR modulator, PAH และการรักษา asthma/COPD · ยาทุกกลุ่มวางบนแผนที่เป้าหมายเดียวกัน",
+       "src": "Katzung 16e Ch 37–39, 41 · Pharmacotherapy 5e Ch 43–46",
+       "href": "endo/pharm-endo.html",
+       "thumb": "thumbs/pharm-endo.jpg",
+       "desc": "แผนที่กลุ่มยาต่อมไร้ท่อ: insulin, metformin, TZD, sulfonylurea, GLP-1/DPP-4, SGLT2, thionamide, levothyroxine, ยา pituitary (DDAVP, vaptans, GH, octreotide), corticosteroid, cinacalcet และการรักษา T2DM",
        "tags": [
         "pharmacology"
        ],
@@ -13699,234 +12852,1118 @@
          "map"
         ],
         [
-         "Pathogenesis & drug targets",
-         "targets"
+         "Endocrine drug target map",
+         "endomap"
         ],
         [
-         "β₂ agonists (SABA · LABA)",
-         "beta2"
+         "Insulin preparations",
+         "insulin"
         ],
         [
-         "Corticosteroids (ICS · systemic)",
-         "steroids"
+         "Metformin & pioglitazone",
+         "sensitizer"
         ],
         [
-         "Antimuscarinics (SAMA · LAMA)",
-         "antimusc"
+         "Sulfonylureas & meglitinides",
+         "secretagog"
         ],
         [
-         "Leukotriene modifiers",
-         "lt"
+         "GLP-1 agonists, DPP-4 inhibitors & pramlintide",
+         "incretin"
         ],
         [
-         "Monoclonal antibodies for severe asthma",
-         "biologics"
+         "SGLT2 & α-glucosidase inhibitors",
+         "glucose-other"
         ],
         [
-         "Methylxanthines & PDE4 inhibitors",
-         "pde"
+         "Thionamides",
+         "thionamide"
         ],
         [
-         "H₁ antihistamines & decongestants",
-         "antihist"
+         "Levothyroxine & liothyronine",
+         "thyroxine"
         ],
         [
-         "Cough & mucus",
-         "cough"
+         "Hypothalamic & pituitary drugs",
+         "pituitary"
         ],
         [
-         "Pulmonary arterial hypertension",
-         "pah"
+         "Glucocorticoids, fludrocortisone & adrenal inhibitors",
+         "adrenal"
         ],
         [
-         "Inhaled delivery & devices",
-         "delivery"
+         "Cinacalcet, sevelamer & cation exchange resins",
+         "calcium"
         ],
         [
-         "Mast cell stabilizers",
-         "cromolyn"
-        ],
-        [
-         "CFTR modulators (cystic fibrosis)",
-         "cftr"
-        ],
-        [
-         "Chronic asthma: stepwise therapy",
-         "chronicasthma"
-        ],
-        [
-         "Acute asthma exacerbation",
-         "acuteasthma"
-        ],
-        [
-         "Stable COPD: GOLD groups",
-         "stablecopd"
-        ],
-        [
-         "COPD exacerbation",
-         "copdexac"
+         "Type 2 diabetes treatment",
+         "dmrx"
         ]
        ],
        "ref": {
         "b": "katzung",
         "l": "K",
-        "ch": "Ch 20",
-        "sort": 20
+        "ch": "Ch 41",
+        "sort": 41
+       }
+      },
+      {
+       "id": "endo-physio-1",
+       "title": "Pituitary, Thyroid & Calcium Hormones",
+       "subs": [
+        "Physiology"
+       ],
+       "src": "Guyton & Hall Ch 74–76, 79 · Boron Ch 47–49, 52",
+       "href": "endo/endo-physio-1.html",
+       "thumb": "thumbs/endo-physio-1.jpg",
+       "desc": "Hypothalamic–pituitary axes, GH/IGF-1, ADH (V1/V2, osmolality curve), prolactin, การสังเคราะห์ thyroid hormone, TBG และ deiodinases, ฤทธิ์ 7 B's, PTH กับ CaSR, Ca²⁺ อิสระกับ pH/albumin, vitamin D, FGF23 และ calcitonin",
+       "tags": [
+        "physiology"
+       ],
+       "topics": [
+        [
+         "Topic map",
+         "map"
+        ],
+        [
+         "Hypothalamic–pituitary hormones",
+         "hp"
+        ],
+        [
+         "Growth hormone & IGF-1",
+         "gh"
+        ],
+        [
+         "Antidiuretic hormone (ADH)",
+         "adh"
+        ],
+        [
+         "Prolactin",
+         "prl"
+        ],
+        [
+         "Thyroid hormone synthesis",
+         "thsyn"
+        ],
+        [
+         "Thyroid axis, binding proteins & deiodinases",
+         "threg"
+        ],
+        [
+         "Thyroid hormone actions",
+         "thact"
+        ],
+        [
+         "Parathyroid hormone (PTH)",
+         "pth"
+        ],
+        [
+         "Calcium homeostasis: albumin & pH",
+         "ca"
+        ],
+        [
+         "Vitamin D & FGF23",
+         "vitd"
+        ],
+        [
+         "Calcitonin & Ca²⁺/PO₄³⁻ hormones compared",
+         "calcit"
+        ]
+       ],
+       "ref": {
+        "b": "guyton",
+        "l": "G",
+        "ch": "Ch 74–79",
+        "sort": 10
+       }
+      },
+      {
+       "id": "endo-physio-2",
+       "title": "Pancreas, Adrenal & Hormone Signaling",
+       "subs": [
+        "Physiology"
+       ],
+       "src": "Guyton & Hall Ch 71, 74, 77, 78 · Boron Ch 50, 51",
+       "href": "endo/endo-physio-2.html",
+       "thumb": "thumbs/endo-physio-2.jpg",
+       "desc": "Glucagon และการสลับ fed–fast, β cell หลั่ง insulin แบบปรับ glucose ได้, insulin receptor และ GLUTs, OGTT กับ incretin, steroidogenesis และ CAH แบบกดบล็อก enzyme, cortisol (A BIG FIB), ghrelin/leptin, signaling pathways, SHBG และ counter-regulatory hormones",
+       "tags": [
+        "physiology"
+       ],
+       "topics": [
+        [
+         "Topic map",
+         "map"
+        ],
+        [
+         "Glucagon & the fed–fasting switch",
+         "glucagon"
+        ],
+        [
+         "Insulin: synthesis & secretion",
+         "insulin"
+        ],
+        [
+         "Insulin actions & glucose transporters",
+         "insact"
+        ],
+        [
+         "Glucose–insulin dynamics: OGTT & incretins",
+         "ogtt"
+        ],
+        [
+         "Adrenal steroids & congenital adrenal hyperplasia",
+         "cah"
+        ],
+        [
+         "Cortisol",
+         "cortisol"
+        ],
+        [
+         "Appetite regulation",
+         "appetite"
+        ],
+        [
+         "Signaling pathways of endocrine hormones",
+         "signal"
+        ],
+        [
+         "Steroid hormone signaling & binding globulins",
+         "steroid"
+        ],
+        [
+         "Cortisol vs other stress & counter-regulatory hormones",
+         "stress"
+        ]
+       ],
+       "ref": {
+        "b": "guyton",
+        "l": "G",
+        "ch": "Ch 71–78",
+        "sort": 11
+       }
+      },
+      {
+       "id": "endo-patho-1",
+       "title": "Pituitary & Thyroid Pathology",
+       "subs": [
+        "Pathology"
+       ],
+       "src": "Robbins Ch 24 · First Aid Endocrine Pathology · Step 2 CK",
+       "href": "endo/endo-patho-1.html",
+       "thumb": "thumbs/endo-patho-1.jpg",
+       "desc": "pituitary adenoma และ hyperprolactinemia, SIADH, DI กับ water deprivation test, hypopituitarism (Sheehan, empty sella, apoplexy), acromegaly, hypo/hyperthyroid, การอ่าน TSH/T4, thyroiditis, Graves, thyrotoxicosis และ thyroid storm, goiter, มะเร็งไทรอยด์, work-up ก้อนไทรอยด์ · ส่วนเสริม craniopharyngioma",
+       "tags": [
+        "pathology"
+       ],
+       "topics": [
+        [
+         "Topic map",
+         "map"
+        ],
+        [
+         "Pituitary adenomas & hyperprolactinemia",
+         "pit-adenoma"
+        ],
+        [
+         "Syndrome of inappropriate ADH secretion",
+         "siadh"
+        ],
+        [
+         "Diabetes insipidus vs primary polydipsia",
+         "di"
+        ],
+        [
+         "Hypopituitarism, Sheehan syndrome & empty sella",
+         "hypopit"
+        ],
+        [
+         "Acromegaly & gigantism",
+         "acro"
+        ],
+        [
+         "Hypothyroidism vs hyperthyroidism",
+         "thy-func"
+        ],
+        [
+         "Thyroid function tests: reading the axis",
+         "thy-labs"
+        ],
+        [
+         "Thyroiditis: Hashimoto, painless, de Quervain & Riedel",
+         "thyroiditis"
+        ],
+        [
+         "Congenital hypothyroidism & other causes",
+         "cong-hypo"
+        ],
+        [
+         "Graves disease",
+         "graves"
+        ],
+        [
+         "Thyrotoxicosis: RAIU patterns, toxic nodules & thyroid storm",
+         "thyrotox"
+        ],
+        [
+         "Goiter & thyroid adenoma",
+         "goiter"
+        ],
+        [
+         "Thyroid cancers",
+         "thy-ca"
+        ],
+        [
+         "Thyroid nodule work-up",
+         "nodule-wu"
+        ],
+        [
+         "Craniopharyngioma & other sellar masses",
+         "sellar"
+        ]
+       ],
+       "ref": {
+        "b": "robbins",
+        "l": "R",
+        "ch": "Robbins Ch 24",
+        "sort": 12
+       }
+      },
+      {
+       "id": "endo-patho-2",
+       "title": "Parathyroid & Diabetes Pathology",
+       "subs": [
+        "Pathology"
+       ],
+       "src": "Robbins Ch 24 · First Aid Endocrine Pathology · Step 2 CK",
+       "href": "endo/endo-patho-2.html",
+       "thumb": "thumbs/endo-patho-2.jpg",
+       "desc": "แผนที่ PTH–Ca, hypoparathyroidism, PHP/PPHP, lab ของ hypocalcemia, 1°/2°/3° hyperparathyroidism, FHH, work-up hypercalcemia, เกณฑ์วินิจฉัย DM, กลไกขาด insulin, T1 vs T2, DKA vs HHS, ภาวะแทรกซ้อนเรื้อรัง, hypoglycemia · ส่วนเสริม diabetic nephropathy",
+       "tags": [
+        "pathology"
+       ],
+       "topics": [
+        [
+         "Topic map",
+         "map"
+        ],
+        [
+         "Diagnosing parathyroid disease",
+         "pth-map"
+        ],
+        [
+         "Hypoparathyroidism, PHP & PPHP",
+         "hypopara"
+        ],
+        [
+         "Lab values in hypocalcemic disorders",
+         "hypoca-labs"
+        ],
+        [
+         "Primary, secondary & tertiary hyperparathyroidism",
+         "hyperpara"
+        ],
+        [
+         "Familial hypocalciuric hypercalcemia",
+         "fhh"
+        ],
+        [
+         "Hypercalcemia work-up & acute care",
+         "hyperca-wu"
+        ],
+        [
+         "Diabetes mellitus: manifestations & diagnosis",
+         "dm-dx"
+        ],
+        [
+         "Insulin deficiency: the metabolic cascade",
+         "dm-meta"
+        ],
+        [
+         "Type 1 vs type 2 diabetes mellitus",
+         "t1-t2"
+        ],
+        [
+         "Hyperglycemic emergencies: DKA vs HHS",
+         "dka-hhs"
+        ],
+        [
+         "Chronic complications of diabetes",
+         "dm-comp"
+        ],
+        [
+         "Hypoglycemia in diabetes mellitus",
+         "hypogly"
+        ],
+        [
+         "Diabetic nephropathy & microangiopathy",
+         "dm-kidney"
+        ]
+       ],
+       "ref": {
+        "b": "robbins",
+        "l": "R",
+        "ch": "Robbins Ch 24",
+        "sort": 13
+       }
+      },
+      {
+       "id": "endo-patho-3",
+       "title": "Adrenal & Neuroendocrine Tumors",
+       "subs": [
+        "Pathology"
+       ],
+       "src": "Robbins Ch 24 · First Aid Endocrine Pathology · Harrison",
+       "href": "endo/endo-patho-3.html",
+       "thumb": "thumbs/endo-patho-3.jpg",
+       "desc": "Cushing syndrome และ work-up, adrenal insufficiency (Addison, 2°/3°, Waterhouse-Friderichsen), hyperaldosteronism, CAH, adrenal incidentaloma, neuroendocrine tumors, neuroblastoma, pheochromocytoma, MEN1/2A/2B, islet cell tumors, carcinoid, Zollinger-Ellison · ส่วนเสริม APS-1/APS-2",
+       "tags": [
+        "pathology"
+       ],
+       "topics": [
+        [
+         "Topic map",
+         "map"
+        ],
+        [
+         "Cushing syndrome: causes & findings",
+         "cushing"
+        ],
+        [
+         "Cushing syndrome work-up",
+         "cush-wu"
+        ],
+        [
+         "Adrenal insufficiency: primary, secondary & crisis",
+         "adrenal-insuf"
+        ],
+        [
+         "Hyperaldosteronism",
+         "aldo"
+        ],
+        [
+         "Congenital adrenal hyperplasias",
+         "cah"
+        ],
+        [
+         "Adrenal incidentaloma work-up",
+         "incidentaloma"
+        ],
+        [
+         "Neuroendocrine tumors: overview",
+         "net"
+        ],
+        [
+         "Neuroblastoma",
+         "neuroblastoma"
+        ],
+        [
+         "Pheochromocytoma",
+         "pheo"
+        ],
+        [
+         "Multiple endocrine neoplasias",
+         "men"
+        ],
+        [
+         "Pancreatic islet cell tumors",
+         "islet"
+        ],
+        [
+         "Carcinoid tumors & carcinoid syndrome",
+         "carcinoid"
+        ],
+        [
+         "Zollinger-Ellison syndrome",
+         "zes"
+        ],
+        [
+         "Autoimmune polyendocrine syndromes",
+         "aps"
+        ]
+       ],
+       "ref": {
+        "b": "robbins",
+        "l": "R",
+        "ch": "Robbins Ch 24",
+        "sort": 14
        }
       }
      ],
      "checklist": [
       {
-       "id": "pharm-resp:targets",
+       "id": "pharm-endo:endomap",
        "sub": "Pharmacology",
-       "t": "Pathogenesis & drug targets",
+       "t": "Endocrine drug target map",
        "link": {
-        "m": "pharm-resp",
-        "h": "targets"
+        "m": "pharm-endo",
+        "h": "endomap"
        }
       },
       {
-       "id": "pharm-resp:beta2",
+       "id": "pharm-endo:insulin",
        "sub": "Pharmacology",
-       "t": "β₂ agonists (SABA · LABA)",
+       "t": "Insulin preparations",
        "link": {
-        "m": "pharm-resp",
-        "h": "beta2"
+        "m": "pharm-endo",
+        "h": "insulin"
        }
       },
       {
-       "id": "pharm-resp:steroids",
+       "id": "pharm-endo:sensitizer",
        "sub": "Pharmacology",
-       "t": "Corticosteroids (ICS · systemic)",
+       "t": "Metformin & pioglitazone",
        "link": {
-        "m": "pharm-resp",
-        "h": "steroids"
+        "m": "pharm-endo",
+        "h": "sensitizer"
        }
       },
       {
-       "id": "pharm-resp:antimusc",
+       "id": "pharm-endo:secretagog",
        "sub": "Pharmacology",
-       "t": "Antimuscarinics (SAMA · LAMA)",
+       "t": "Sulfonylureas & meglitinides",
        "link": {
-        "m": "pharm-resp",
-        "h": "antimusc"
+        "m": "pharm-endo",
+        "h": "secretagog"
        }
       },
       {
-       "id": "pharm-resp:lt",
+       "id": "pharm-endo:incretin",
        "sub": "Pharmacology",
-       "t": "Leukotriene modifiers",
+       "t": "GLP-1 agonists, DPP-4 inhibitors & pramlintide",
        "link": {
-        "m": "pharm-resp",
-        "h": "lt"
+        "m": "pharm-endo",
+        "h": "incretin"
        }
       },
       {
-       "id": "pharm-resp:biologics",
+       "id": "pharm-endo:glucose-other",
        "sub": "Pharmacology",
-       "t": "Monoclonal antibodies for severe asthma",
+       "t": "SGLT2 & α-glucosidase inhibitors",
        "link": {
-        "m": "pharm-resp",
-        "h": "biologics"
+        "m": "pharm-endo",
+        "h": "glucose-other"
        }
       },
       {
-       "id": "pharm-resp:pde",
+       "id": "pharm-endo:thionamide",
        "sub": "Pharmacology",
-       "t": "Methylxanthines & PDE4 inhibitors",
+       "t": "Thionamides",
        "link": {
-        "m": "pharm-resp",
-        "h": "pde"
+        "m": "pharm-endo",
+        "h": "thionamide"
        }
       },
       {
-       "id": "pharm-resp:antihist",
+       "id": "pharm-endo:thyroxine",
        "sub": "Pharmacology",
-       "t": "H₁ antihistamines & decongestants",
+       "t": "Levothyroxine & liothyronine",
        "link": {
-        "m": "pharm-resp",
-        "h": "antihist"
+        "m": "pharm-endo",
+        "h": "thyroxine"
        }
       },
       {
-       "id": "pharm-resp:cough",
+       "id": "pharm-endo:pituitary",
        "sub": "Pharmacology",
-       "t": "Cough & mucus",
+       "t": "Hypothalamic & pituitary drugs",
        "link": {
-        "m": "pharm-resp",
-        "h": "cough"
+        "m": "pharm-endo",
+        "h": "pituitary"
        }
       },
       {
-       "id": "pharm-resp:pah",
+       "id": "pharm-endo:adrenal",
        "sub": "Pharmacology",
-       "t": "Pulmonary arterial hypertension",
+       "t": "Glucocorticoids, fludrocortisone & adrenal inhibitors",
        "link": {
-        "m": "pharm-resp",
-        "h": "pah"
+        "m": "pharm-endo",
+        "h": "adrenal"
        }
       },
       {
-       "id": "pharm-resp:delivery",
+       "id": "pharm-endo:calcium",
        "sub": "Pharmacology",
-       "t": "Inhaled delivery & devices",
+       "t": "Cinacalcet, sevelamer & cation exchange resins",
        "link": {
-        "m": "pharm-resp",
-        "h": "delivery"
+        "m": "pharm-endo",
+        "h": "calcium"
        }
       },
       {
-       "id": "pharm-resp:cromolyn",
+       "id": "pharm-endo:dmrx",
        "sub": "Pharmacology",
-       "t": "Mast cell stabilizers",
+       "t": "Type 2 diabetes treatment",
        "link": {
-        "m": "pharm-resp",
-        "h": "cromolyn"
+        "m": "pharm-endo",
+        "h": "dmrx"
        }
       },
       {
-       "id": "pharm-resp:cftr",
-       "sub": "Pharmacology",
-       "t": "CFTR modulators (cystic fibrosis)",
+       "id": "endo-patho-1:pit-adenoma",
+       "sub": "Pathology",
+       "t": "Pituitary adenomas & hyperprolactinemia",
        "link": {
-        "m": "pharm-resp",
-        "h": "cftr"
+        "m": "endo-patho-1",
+        "h": "pit-adenoma"
        }
       },
       {
-       "id": "pharm-resp:chronicasthma",
-       "sub": "Pharmacology",
-       "t": "Chronic asthma: stepwise therapy",
+       "id": "endo-patho-1:siadh",
+       "sub": "Pathology",
+       "t": "Syndrome of inappropriate ADH secretion",
        "link": {
-        "m": "pharm-resp",
-        "h": "chronicasthma"
+        "m": "endo-patho-1",
+        "h": "siadh"
        }
       },
       {
-       "id": "pharm-resp:acuteasthma",
-       "sub": "Pharmacology",
-       "t": "Acute asthma exacerbation",
+       "id": "endo-patho-1:di",
+       "sub": "Pathology",
+       "t": "Diabetes insipidus vs primary polydipsia",
        "link": {
-        "m": "pharm-resp",
-        "h": "acuteasthma"
+        "m": "endo-patho-1",
+        "h": "di"
        }
       },
       {
-       "id": "pharm-resp:stablecopd",
-       "sub": "Pharmacology",
-       "t": "Stable COPD: GOLD groups",
+       "id": "endo-patho-1:hypopit",
+       "sub": "Pathology",
+       "t": "Hypopituitarism, Sheehan syndrome & empty sella",
        "link": {
-        "m": "pharm-resp",
-        "h": "stablecopd"
+        "m": "endo-patho-1",
+        "h": "hypopit"
        }
       },
       {
-       "id": "pharm-resp:copdexac",
-       "sub": "Pharmacology",
-       "t": "COPD exacerbation",
+       "id": "endo-patho-1:acro",
+       "sub": "Pathology",
+       "t": "Acromegaly & gigantism",
        "link": {
-        "m": "pharm-resp",
-        "h": "copdexac"
+        "m": "endo-patho-1",
+        "h": "acro"
+       }
+      },
+      {
+       "id": "endo-patho-1:thy-func",
+       "sub": "Pathology",
+       "t": "Hypothyroidism vs hyperthyroidism",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "thy-func"
+       }
+      },
+      {
+       "id": "endo-patho-1:thy-labs",
+       "sub": "Pathology",
+       "t": "Thyroid function tests: reading the axis",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "thy-labs"
+       }
+      },
+      {
+       "id": "endo-patho-1:thyroiditis",
+       "sub": "Pathology",
+       "t": "Thyroiditis: Hashimoto, painless, de Quervain & Riedel",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "thyroiditis"
+       }
+      },
+      {
+       "id": "endo-patho-1:cong-hypo",
+       "sub": "Pathology",
+       "t": "Congenital hypothyroidism & other causes",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "cong-hypo"
+       }
+      },
+      {
+       "id": "endo-patho-1:graves",
+       "sub": "Pathology",
+       "t": "Graves disease",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "graves"
+       }
+      },
+      {
+       "id": "endo-patho-1:thyrotox",
+       "sub": "Pathology",
+       "t": "Thyrotoxicosis: RAIU patterns, toxic nodules & thyroid storm",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "thyrotox"
+       }
+      },
+      {
+       "id": "endo-patho-1:goiter",
+       "sub": "Pathology",
+       "t": "Goiter & thyroid adenoma",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "goiter"
+       }
+      },
+      {
+       "id": "endo-patho-1:thy-ca",
+       "sub": "Pathology",
+       "t": "Thyroid cancers",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "thy-ca"
+       }
+      },
+      {
+       "id": "endo-patho-1:nodule-wu",
+       "sub": "Pathology",
+       "t": "Thyroid nodule work-up",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "nodule-wu"
+       }
+      },
+      {
+       "id": "endo-patho-1:sellar",
+       "sub": "Pathology",
+       "t": "Craniopharyngioma & other sellar masses",
+       "link": {
+        "m": "endo-patho-1",
+        "h": "sellar"
+       }
+      },
+      {
+       "id": "endo-patho-2:pth-map",
+       "sub": "Pathology",
+       "t": "Diagnosing parathyroid disease",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "pth-map"
+       }
+      },
+      {
+       "id": "endo-patho-2:hypopara",
+       "sub": "Pathology",
+       "t": "Hypoparathyroidism, PHP & PPHP",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "hypopara"
+       }
+      },
+      {
+       "id": "endo-patho-2:hypoca-labs",
+       "sub": "Pathology",
+       "t": "Lab values in hypocalcemic disorders",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "hypoca-labs"
+       }
+      },
+      {
+       "id": "endo-patho-2:hyperpara",
+       "sub": "Pathology",
+       "t": "Primary, secondary & tertiary hyperparathyroidism",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "hyperpara"
+       }
+      },
+      {
+       "id": "endo-patho-2:fhh",
+       "sub": "Pathology",
+       "t": "Familial hypocalciuric hypercalcemia",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "fhh"
+       }
+      },
+      {
+       "id": "endo-patho-2:hyperca-wu",
+       "sub": "Pathology",
+       "t": "Hypercalcemia work-up & acute care",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "hyperca-wu"
+       }
+      },
+      {
+       "id": "endo-patho-2:dm-dx",
+       "sub": "Pathology",
+       "t": "Diabetes mellitus: manifestations & diagnosis",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "dm-dx"
+       }
+      },
+      {
+       "id": "endo-patho-2:dm-meta",
+       "sub": "Pathology",
+       "t": "Insulin deficiency: the metabolic cascade",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "dm-meta"
+       }
+      },
+      {
+       "id": "endo-patho-2:t1-t2",
+       "sub": "Pathology",
+       "t": "Type 1 vs type 2 diabetes mellitus",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "t1-t2"
+       }
+      },
+      {
+       "id": "endo-patho-2:dka-hhs",
+       "sub": "Pathology",
+       "t": "Hyperglycemic emergencies: DKA vs HHS",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "dka-hhs"
+       }
+      },
+      {
+       "id": "endo-patho-2:dm-comp",
+       "sub": "Pathology",
+       "t": "Chronic complications of diabetes",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "dm-comp"
+       }
+      },
+      {
+       "id": "endo-patho-2:hypogly",
+       "sub": "Pathology",
+       "t": "Hypoglycemia in diabetes mellitus",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "hypogly"
+       }
+      },
+      {
+       "id": "endo-patho-2:dm-kidney",
+       "sub": "Pathology",
+       "t": "Diabetic nephropathy & microangiopathy",
+       "link": {
+        "m": "endo-patho-2",
+        "h": "dm-kidney"
+       }
+      },
+      {
+       "id": "endo-patho-3:cushing",
+       "sub": "Pathology",
+       "t": "Cushing syndrome: causes & findings",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "cushing"
+       }
+      },
+      {
+       "id": "endo-patho-3:cush-wu",
+       "sub": "Pathology",
+       "t": "Cushing syndrome work-up",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "cush-wu"
+       }
+      },
+      {
+       "id": "endo-patho-3:adrenal-insuf",
+       "sub": "Pathology",
+       "t": "Adrenal insufficiency: primary, secondary & crisis",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "adrenal-insuf"
+       }
+      },
+      {
+       "id": "endo-patho-3:aldo",
+       "sub": "Pathology",
+       "t": "Hyperaldosteronism",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "aldo"
+       }
+      },
+      {
+       "id": "endo-patho-3:cah",
+       "sub": "Pathology",
+       "t": "Congenital adrenal hyperplasias",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "cah"
+       }
+      },
+      {
+       "id": "endo-patho-3:incidentaloma",
+       "sub": "Pathology",
+       "t": "Adrenal incidentaloma work-up",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "incidentaloma"
+       }
+      },
+      {
+       "id": "endo-patho-3:net",
+       "sub": "Pathology",
+       "t": "Neuroendocrine tumors: overview",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "net"
+       }
+      },
+      {
+       "id": "endo-patho-3:neuroblastoma",
+       "sub": "Pathology",
+       "t": "Neuroblastoma",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "neuroblastoma"
+       }
+      },
+      {
+       "id": "endo-patho-3:pheo",
+       "sub": "Pathology",
+       "t": "Pheochromocytoma",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "pheo"
+       }
+      },
+      {
+       "id": "endo-patho-3:men",
+       "sub": "Pathology",
+       "t": "Multiple endocrine neoplasias",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "men"
+       }
+      },
+      {
+       "id": "endo-patho-3:islet",
+       "sub": "Pathology",
+       "t": "Pancreatic islet cell tumors",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "islet"
+       }
+      },
+      {
+       "id": "endo-patho-3:carcinoid",
+       "sub": "Pathology",
+       "t": "Carcinoid tumors & carcinoid syndrome",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "carcinoid"
+       }
+      },
+      {
+       "id": "endo-patho-3:zes",
+       "sub": "Pathology",
+       "t": "Zollinger-Ellison syndrome",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "zes"
+       }
+      },
+      {
+       "id": "endo-patho-3:aps",
+       "sub": "Pathology",
+       "t": "Autoimmune polyendocrine syndromes",
+       "link": {
+        "m": "endo-patho-3",
+        "h": "aps"
+       }
+      },
+      {
+       "id": "endo-physio-1:hp",
+       "sub": "Physiology",
+       "t": "Hypothalamic–pituitary hormones",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "hp"
+       }
+      },
+      {
+       "id": "endo-physio-1:gh",
+       "sub": "Physiology",
+       "t": "Growth hormone & IGF-1",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "gh"
+       }
+      },
+      {
+       "id": "endo-physio-1:adh",
+       "sub": "Physiology",
+       "t": "Antidiuretic hormone (ADH)",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "adh"
+       }
+      },
+      {
+       "id": "endo-physio-1:prl",
+       "sub": "Physiology",
+       "t": "Prolactin",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "prl"
+       }
+      },
+      {
+       "id": "endo-physio-1:thsyn",
+       "sub": "Physiology",
+       "t": "Thyroid hormone synthesis",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "thsyn"
+       }
+      },
+      {
+       "id": "endo-physio-1:threg",
+       "sub": "Physiology",
+       "t": "Thyroid axis, binding proteins & deiodinases",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "threg"
+       }
+      },
+      {
+       "id": "endo-physio-1:thact",
+       "sub": "Physiology",
+       "t": "Thyroid hormone actions",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "thact"
+       }
+      },
+      {
+       "id": "endo-physio-1:pth",
+       "sub": "Physiology",
+       "t": "Parathyroid hormone (PTH)",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "pth"
+       }
+      },
+      {
+       "id": "endo-physio-1:ca",
+       "sub": "Physiology",
+       "t": "Calcium homeostasis: albumin & pH",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "ca"
+       }
+      },
+      {
+       "id": "endo-physio-1:vitd",
+       "sub": "Physiology",
+       "t": "Vitamin D & FGF23",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "vitd"
+       }
+      },
+      {
+       "id": "endo-physio-1:calcit",
+       "sub": "Physiology",
+       "t": "Calcitonin & Ca²⁺/PO₄³⁻ hormones compared",
+       "link": {
+        "m": "endo-physio-1",
+        "h": "calcit"
+       }
+      },
+      {
+       "id": "endo-physio-2:glucagon",
+       "sub": "Physiology",
+       "t": "Glucagon & the fed–fasting switch",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "glucagon"
+       }
+      },
+      {
+       "id": "endo-physio-2:insulin",
+       "sub": "Physiology",
+       "t": "Insulin: synthesis & secretion",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "insulin"
+       }
+      },
+      {
+       "id": "endo-physio-2:insact",
+       "sub": "Physiology",
+       "t": "Insulin actions & glucose transporters",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "insact"
+       }
+      },
+      {
+       "id": "endo-physio-2:ogtt",
+       "sub": "Physiology",
+       "t": "Glucose–insulin dynamics: OGTT & incretins",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "ogtt"
+       }
+      },
+      {
+       "id": "endo-physio-2:cah",
+       "sub": "Physiology",
+       "t": "Adrenal steroids & congenital adrenal hyperplasia",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "cah"
+       }
+      },
+      {
+       "id": "endo-physio-2:cortisol",
+       "sub": "Physiology",
+       "t": "Cortisol",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "cortisol"
+       }
+      },
+      {
+       "id": "endo-physio-2:appetite",
+       "sub": "Physiology",
+       "t": "Appetite regulation",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "appetite"
+       }
+      },
+      {
+       "id": "endo-physio-2:signal",
+       "sub": "Physiology",
+       "t": "Signaling pathways of endocrine hormones",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "signal"
+       }
+      },
+      {
+       "id": "endo-physio-2:steroid",
+       "sub": "Physiology",
+       "t": "Steroid hormone signaling & binding globulins",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "steroid"
+       }
+      },
+      {
+       "id": "endo-physio-2:stress",
+       "sub": "Physiology",
+       "t": "Cortisol vs other stress & counter-regulatory hormones",
+       "link": {
+        "m": "endo-physio-2",
+        "h": "stress"
        }
       }
      ],

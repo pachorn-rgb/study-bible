@@ -1,0 +1,296 @@
+{
+ "topics": {
+  "pharm-msk:psobio": [
+   {
+    "q": "Ustekinumab targets:",
+    "o": [
+     "p19 subunit of IL-23 only",
+     "p40 subunit of IL-12/IL-23",
+     "TNF-α (soluble and membrane)",
+     "IL-17 receptor A"
+    ],
+    "a": 1,
+    "e": "Used in psoriasis and Crohn disease; guselkumab targets IL-23 p19."
+   },
+   {
+    "q": "Secukinumab targets:",
+    "o": [
+     "IL-12/23",
+     "IgE",
+     "IL-17A",
+     "IL-6"
+    ],
+    "a": 2,
+    "e": "May worsen IBD."
+   },
+   {
+    "q": "A 34-year-old man has extensive plaque psoriasis not controlled by topical therapy. He also has Crohn disease. Which biologic should be avoided?",
+    "o": [
+     "Ustekinumab",
+     "Infliximab",
+     "Adalimumab",
+     "Secukinumab"
+    ],
+    "a": 3,
+    "e": "IL-17A inhibitors such as secukinumab can trigger or worsen inflammatory bowel disease. Ustekinumab and anti-TNF agents treat both psoriasis and Crohn disease.",
+    "d": 3
+   }
+  ],
+  "pharm-msk:imiq": [
+   {
+    "q": "Imiquimod works by:",
+    "o": [
+     "Calcineurin inhibition in T cells",
+     "Toll-like receptor 7 agonism",
+     "Microtubule polymerization inhibition",
+     "Thymidylate synthase inhibition"
+    ],
+    "a": 1,
+    "e": "Stimulates a local immune response; used for genital warts, actinic keratosis and superficial BCC."
+   },
+   {
+    "q": "Topical 5-fluorouracil is used for:",
+    "o": [
+     "Nodulocystic acne",
+     "Actinic keratosis",
+     "Plaque psoriasis",
+     "Segmental vitiligo"
+    ],
+    "a": 1,
+    "e": "Thymidylate synthase inhibitor."
+   },
+   {
+    "q": "A 27-year-old woman has multiple soft, flesh-colored, cauliflower-like anogenital papules caused by HPV types 6 and 11. She is prescribed a topical immune response modifier that she applies herself. Its mechanism is:",
+    "o": [
+     "Binding tubulin to arrest mitosis",
+     "Thymidylate synthase inhibition",
+     "Calcineurin inhibition in T cells",
+     "Toll-like receptor 7 agonism → IFN-α"
+    ],
+    "a": 3,
+    "e": "Imiquimod activates TLR7, inducing interferon-α and a local antiviral immune response against condylomata. Thymidylate synthase inhibition is 5-fluorouracil.",
+    "d": 3
+   }
+  ],
+  "pharm-msk:skinmap": [
+   {
+    "q": "Isotretinoin targets:",
+    "o": [
+     "Keratinocyte IL-17 signaling",
+     "Melanocyte pigment production",
+     "Sebaceous gland activity",
+     "Dermal mast cell degranulation"
+    ],
+    "a": 2,
+    "e": "Oral retinoid for severe nodulocystic acne."
+   },
+   {
+    "q": "Calcipotriene in psoriasis is a:",
+    "o": [
+     "Retinoid",
+     "Calcineurin inhibitor",
+     "Vitamin D analog",
+     "Steroid"
+    ],
+    "a": 2,
+    "e": "Inhibits keratinocyte proliferation."
+   },
+   {
+    "q": "A 30-year-old man has well-demarcated erythematous plaques with silvery scale on his elbows and knees. He is prescribed topical calcipotriene. Excessive use over large areas can cause:",
+    "o": [
+     "Teratogenicity",
+     "Hypercalcemia",
+     "Hypokalemia",
+     "Skin atrophy"
+    ],
+    "a": 1,
+    "e": "Calcipotriene is a vitamin D analog; extensive application can raise serum calcium. Skin atrophy is the classic effect of potent topical steroids.",
+    "d": 3
+   }
+  ],
+  "pharm-msk:tcs": [
+   {
+    "q": "Adverse effect of long-term potent topical steroids:",
+    "o": [
+     "Hyperpigmentation only",
+     "Hypertrichosis",
+     "Alopecia",
+     "Skin atrophy and striae"
+    ],
+    "a": 3,
+    "e": "Avoid potent steroids on face and skin folds."
+   },
+   {
+    "q": "Topical calcineurin inhibitors (tacrolimus) are useful on the face because:",
+    "o": [
+     "They do not cause skin atrophy",
+     "They lighten hyperpigmented skin",
+     "They are cheaper than topical steroids",
+     "They also act as topical antibiotics"
+    ],
+    "a": 0,
+    "e": "Steroid-sparing for atopic dermatitis."
+   },
+   {
+    "q": "A 6-year-old boy has recurrent itchy, lichenified eczema on his eyelids and face. His mother wants to avoid steroid-induced skin thinning. The preferred topical agent acts by:",
+    "o": [
+     "Binding glucocorticoid receptors, ↓ NF-κB",
+     "Inhibiting calcineurin and IL-2 transcription",
+     "Inhibiting mTOR and IL-2 signaling",
+     "Agonism at toll-like receptor 7"
+    ],
+    "a": 1,
+    "e": "Topical tacrolimus/pimecrolimus inhibit calcineurin and do not cause atrophy, making them ideal for facial atopic dermatitis. Glucocorticoid receptor agonism is the steroid mechanism.",
+    "d": 3
+   }
+  ],
+  "pharm-msk:acne": [
+   {
+    "q": "Isotretinoin is teratogenic and requires:",
+    "o": [
+     "A single pregnancy test at baseline only",
+     "No testing if using oral contraceptives",
+     "Two contraceptive methods + pregnancy tests",
+     "Only baseline liver function tests"
+    ],
+    "a": 2,
+    "e": "iPLEDGE program; also monitor lipids and LFTs."
+   },
+   {
+    "q": "Benzoyl peroxide works by:",
+    "o": [
+     "Suppressing sebaceous gland output",
+     "Antibacterial action against C. acnes",
+     "Blocking androgen receptors in the skin",
+     "Agonism at nuclear retinoic acid receptors"
+    ],
+    "a": 1,
+    "e": "Reduces resistance when combined with topical antibiotics."
+   },
+   {
+    "q": "A 17-year-old girl has severe nodulocystic acne with scarring despite oral doxycycline and topical retinoids. She is started on oral isotretinoin with two forms of contraception and monthly pregnancy tests. Which other labs must be monitored?",
+    "o": [
+     "Serum potassium and creatinine",
+     "Serum calcium and PTH level",
+     "Fasting lipids and liver enzymes",
+     "CBC and TPMT enzyme activity"
+    ],
+    "a": 2,
+    "e": "Isotretinoin raises triglycerides and can elevate transaminases. TPMT is checked before azathioprine, not retinoids.",
+    "d": 2
+   }
+  ],
+  "pharm-msk:psotop": [
+   {
+    "q": "Methotrexate in psoriasis requires monitoring for:",
+    "o": [
+     "Hypercalcemia and kidney stones",
+     "Ototoxicity and vestibular loss",
+     "Hepatotoxicity and myelosuppression",
+     "Retinopathy and visual field loss"
+    ],
+    "a": 2,
+    "e": "Weekly dosing with folic acid."
+   },
+   {
+    "q": "Acitretin is contraindicated in:",
+    "o": [
+     "Patients with nail psoriasis",
+     "Adults older than 65 years",
+     "Women who may become pregnant",
+     "Patients with type 2 diabetes"
+    ],
+    "a": 2,
+    "e": "Prolonged teratogenicity — pregnancy must be avoided for years after use."
+   },
+   {
+    "q": "A 35-year-old woman has a few well-demarcated, silvery-scaled plaques on her elbows and knees covering about 2% of body surface area. No joint symptoms. Most appropriate initial therapy?",
+    "o": [
+     "Oral isotretinoin",
+     "Topical corticosteroid",
+     "Topical mupirocin ointment",
+     "Oral methotrexate"
+    ],
+    "a": 1,
+    "e": "Limited plaque psoriasis is treated first with topical corticosteroids (± a vitamin D analog). Systemic methotrexate is reserved for extensive disease or arthritis.",
+    "d": 2
+   }
+  ]
+ },
+ "boss": {
+  "title": {
+   "th": "เคสใหญ่: ผื่นหนาเป็นปื้นที่ศอกและเข่า",
+   "en": "Boss case: Thick plaques on the elbows and knees"
+  },
+  "case": "ชายอายุ 34 ปี มีผื่นหนาเป็นปื้นสีแดง ขอบชัด มีสะเก็ดสีเงินที่ศอก เข่าและหนังศีรษะ เป็นมา 3 ปี ลามคลุมพื้นที่ผิวราว 12% ของร่างกาย เคยใช้ยาทาที่ได้จากคลินิกแล้วดีขึ้นชั่วคราว ตรวจเล็บพบ pitting และข้อนิ้วมือข้างขวาสองข้อบวมเจ็บ",
+  "pass": 4,
+  "qs": [
+   {
+    "q": "ผื่นแบบนี้เกิดจากแกน cytokine ใดเป็นหลัก",
+    "o": [
+     "IL-23 จาก dendritic cell กระตุ้น Th17 ให้สร้าง IL-17 แล้ว keratinocyte แบ่งตัวมากผิดปกติ",
+     "IL-4 และ IL-13 จาก Th2 ทำให้ IgE สูงขึ้นและ barrier ของผิวหนังเสียหน้าที่ไป",
+     "TNF-alpha จาก macrophage ทำให้ synovium หนาตัวแล้วลามไปทำลาย cartilage กับกระดูก",
+     "IFN-gamma จาก Th1 กระตุ้น macrophage ให้ล้อม antigen ไว้เป็น granuloma ในชั้น dermis"
+    ],
+    "a": 0,
+    "e": "psoriasis เดินตามแกน IL-23 → Th17 → IL-17 ซึ่งทำให้ keratinocyte proliferate มากเกิน จึงเป็นเหตุที่ biologic กลุ่มนี้เล็ง IL-23 กับ IL-17 โดยตรง"
+   },
+   {
+    "q": "ยาทาตัวใดที่ยับยั้ง keratinocyte proliferation โดยตรง และต้องระวัง hypercalcemia ถ้าใช้ปริมาณมาก",
+    "o": [
+     "Calcipotriene ซึ่งเป็น vitamin D analog",
+     "Clobetasol propionate ซึ่งเป็น topical corticosteroid ระดับ super-high potency",
+     "Tazarotene ซึ่งเป็น topical retinoid ที่ปรับ differentiation ของ keratinocyte",
+     "Imiquimod ซึ่งเป็น TLR7 agonist ที่กระตุ้นภูมิคุ้มกันเฉพาะที่ให้สร้าง interferon"
+    ],
+    "a": 0,
+    "e": "calcipotriene เป็น vitamin D analog ที่ยับยั้งการแบ่งตัวของ keratinocyte · ถ้าทาพื้นที่กว้างหรือมากเกินจะดูดซึมจนเกิด hypercalcemia ได้"
+   },
+   {
+    "q": "ถ้าจะใช้ topical corticosteroid ที่ใบหน้าและข้อพับของ patient รายนี้ หลักการเลือกคือข้อใด",
+    "o": [
+     "เลือกตัวที่อ่อนที่สุดที่ยังได้ผล เพราะผิวบางทำให้ดูดซึมมากและเกิด atrophy ง่าย",
+     "เลือกตัวที่แรงที่สุดในช่วงสั้น ๆ เพราะผื่นที่ใบหน้ามักดื้อกว่าผื่นที่ลำตัวอย่างชัดเจน",
+     "เลือกตัวความแรงปานกลางแล้วปิดทับด้วย occlusive dressing เพื่อให้ยาซึมเข้าไปได้สม่ำเสมอ",
+     "เลี่ยง corticosteroid ทุกความแรงที่ใบหน้า แล้วใช้ calcipotriene เพียงอย่างเดียวแทนทั้งหมด"
+    ],
+    "a": 0,
+    "e": "stratum corneum ที่ใบหน้ากับข้อพับบาง การดูดซึมจึงสูง · ใช้ตัวอ่อนที่สุดที่ได้ผลเพื่อเลี่ยง skin atrophy, striae, telangiectasia และ perioral dermatitis"
+   },
+   {
+    "q": "patient เคยได้ prednisolone กินจากคลินิกแล้วดีขึ้นเร็ว ข้อใดคือเหตุที่ไม่ควรใช้ systemic steroid ใน psoriasis",
+    "o": [
+     "หยุดยาแล้ว psoriasis กำเริบรุนแรง และอาจเปลี่ยนเป็น pustular psoriasis ได้",
+     "systemic steroid ไม่ซึมเข้าไปถึงชั้น epidermis จึงไม่มีผลต่อ keratinocyte ที่แบ่งตัวมากเกิน",
+     "systemic steroid ไปเสริมแกน IL-23 กับ Th17 โดยตรง จึงทำให้ plaque หนาตัวขึ้นกว่าเดิม",
+     "systemic steroid ทำให้เกิด hypercalcemia ซึ่งเป็นภาวะแทรกซ้อนเดียวกับ calcipotriene ที่ใช้มากเกิน"
+    ],
+    "a": 0,
+    "e": "การหยุด systemic steroid ใน psoriasis ทำให้ flare รุนแรง และมีรายงานเปลี่ยนเป็น pustular psoriasis · จึงหลีกเลี่ยงใน psoriasis"
+   },
+   {
+    "q": "patient มีข้อนิ้วบวมเจ็บร่วมด้วยและผื่นคลุมพื้นที่กว้าง ข้อใดคือสิ่งที่ต้องตรวจก่อนเริ่ม biologic",
+    "o": [
+     "คัดกรอง tuberculosis",
+     "วัดระดับ calcium ใน serum และตรวจการทำงานของ kidney ซ้ำอีกครั้งก่อนให้ยาเข็มแรก",
+     "ตรวจ lipid profile และระดับ transaminase เพื่อประเมินความเสี่ยงก่อนเริ่มการรักษาระยะยาว",
+     "ตรวจ glucose-6-phosphate dehydrogenase เพื่อเลี่ยง hemolysis จาก biologic ที่จะได้รับ"
+    ],
+    "a": 0,
+    "e": "biologic ที่เล็ง IL-12/23, IL-23 และ IL-17A ทุกตัวต้องคัดกรอง TB ก่อนเริ่ม เพราะเพิ่มความเสี่ยงของ infection รวมถึงการกำเริบของ latent TB"
+   },
+   {
+    "q": "ถ้าเลือก biologic ที่เล็ง IL-17A ผลข้างเคียงที่จำเพาะต่อกลุ่มนี้คือข้อใด",
+    "o": [
+     "Candidiasis",
+     "Hypercalcemia ที่เกิดจากการดูดซึมของยาเข้าสู่กระแสเลือดมากกว่าที่คาดไว้ในระยะแรก",
+     "Skin atrophy กับ striae ในบริเวณที่ได้รับยาติดต่อกันเป็นเวลานานหลายเดือน",
+     "Teratogenicity ที่คงอยู่นานหลังหยุดยา จึงต้องคุมกำเนิดต่อเนื่องเป็นเวลาหลายปี"
+    ],
+    "a": 0,
+    "e": "IL-17A จำเป็นต่อการป้องกัน Candida ที่ผิวหนังและ mucosa · การยับยั้ง IL-17A ด้วย secukinumab หรือ ixekizumab จึงสัมพันธ์กับ candidiasis โดยเฉพาะ"
+   }
+  ]
+ }
+}

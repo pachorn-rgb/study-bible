@@ -36,7 +36,16 @@ Every release (sw.js VERSION bump) needs a matching entry at the top of `docs/ch
 The app shows unseen entries on open and the full history in Settings › มีอะไรใหม่. `check.js` fails if the newest entry ≠ VERSION.
 
 ## Style
-- Chapters and headings follow First Aid (USMLE) order; extra content goes in a "เสริม" group.
+- **Chapter order and chapter names follow the Thai Medical Council criteria (เกณฑ์ความรู้ความสามารถ 4/2567)**:
+  ส่วน ก หมวด 1 = the basic-science chapters (B1.1–B1.9), หมวด 2 = the organ systems in TMC order —
+  B2 Hematopoietic and lymphoreticular · B3 Central and peripheral nervous system · B4 Skin and related
+  connective tissue · B5 Musculoskeletal system and connective tissue · B6 Respiratory · B7 Cardiovascular ·
+  B8 Gastrointestinal · B9 Kidney and urinary · B10 Reproductive and perinatal · B11 Endocrine, nutrition
+  and metabolic disorders. Psychiatry stays a chapter of its own, placed after the nervous system.
+- **Headings inside an atlas** still follow First Aid (USMLE) order; extra content goes in a "เสริม" group.
+- Chapter ids in `library.json` are load-bearing: review progress, the Mistake Bank and `docs/q/<chapter>.json`
+  are keyed off checklist item ids (`<module>:<hash>`), so a topic may be moved between chapters only by
+  changing its `link.m`, never its `id` — changing an id orphans the user's stars.
 - Same theme and standard across all atlases; no lecturer names anywhere.
 - Polished, bug-free and fast beats more features.
 

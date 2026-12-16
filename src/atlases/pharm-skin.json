@@ -1,0 +1,43 @@
+{
+ "id": "pharm-skin",
+ "sys": "Skin",
+ "title_tag": "Skin Pharmacology",
+ "eyebrow": "Skin and related connective tissue · Pharmacology",
+ "h1": "Skin Pharmacology",
+ "lede": "เริ่มจากแผนที่เป้าหมายของยาในชั้นผิวหนังด้านล่าง แล้วแตะเข้าไปในแต่ละกลุ่ม · เนื้อหาจาก Katzung (บท 61) และ Pharmacotherapy",
+ "sources": [
+  [
+   "katzung",
+   "K",
+   "Katzung 16e · Ch 61"
+  ],
+  [
+   "pt",
+   "PT",
+   "Pharmacotherapy 5e · Ch 64–65"
+  ],
+  [
+   "gen",
+   "Gen",
+   "ความรู้ทั่วไปที่ใช้เติม"
+  ]
+ ],
+ "lib": {
+  "cid": "skin",
+  "folder": "skin",
+  "title": "Skin Pharmacology",
+  "subs": [
+   "Pharmacology"
+  ],
+  "src": "Katzung 16e Ch 61 · Pharmacotherapy 5e Ch 64–65",
+  "desc": "แผนที่เป้าหมายของยาในชั้นผิวหนัง, topical corticosteroid พร้อมระดับความแรงและ ADR, ยา acne ตั้งแต่ retinoid ถึง isotretinoin, psoriasis ทั้ง topical systemic และ phototherapy, imiquimod กับยา actinic keratosis และ biologics ที่เล็งแกน IL-23 ถึง Th17 ถึง IL-17",
+  "ch": "Ch 61",
+  "sort": 61,
+  "refb": "katzung",
+  "refl": "K",
+  "tags": [
+   "pharmacology"
+  ]
+ },
+ "kind": "pharm"
+}
